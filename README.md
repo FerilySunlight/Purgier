@@ -44,7 +44,13 @@ Every feature is described in [docs/features.md](docs/features.md).
 
 ## Install
 
-Purgier needs macOS 13 or later. There are no ready-made builds yet, so build it with Xcode 26 or later:
+Purgier needs macOS 13 or later, on Apple silicon or Intel.
+
+1. Download `Purgier-1.0.0.dmg` from [Releases](https://github.com/GrazySmash/Purgier/releases), open it and drag Purgier to Applications.
+2. Open Purgier. macOS says it can't check the app, because Purgier isn't notarized by Apple. Choose **Done**.
+3. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to Purgier. This is needed once for each version.
+
+Or build it yourself with Xcode 26 or later:
 
 ```bash
 git clone https://github.com/GrazySmash/Purgier.git
@@ -53,7 +59,7 @@ xcodebuild -project purge.xcodeproj -scheme purge -configuration Release -derive
 open build/Build/Products/Release
 ```
 
-Then drag `Purgier.app` to Applications. It is signed only for your own Mac, so macOS asks for Full Disk Access again after each rebuild.
+Then drag `Purgier.app` to Applications. macOS asks for Full Disk Access again after each new version or rebuild.
 
 **Full Disk Access is optional.** Without it, File Search leaves out Desktop, Documents, Downloads, media folders and other drives, and Large Files and the App Uninstaller stay locked.
 

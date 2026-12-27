@@ -199,9 +199,18 @@ GitHub about your repositories.
 
 ## Verifying your download
 
-There are no ready-made builds yet. Build Purgier from this repo, as
-[README.md](README.md#install) says. That copy is signed only for your own Mac
-and is not notarized. A `Purgier.app` from anywhere else didn't come from here.
+Download Purgier only from this repo's
+[releases page](https://github.com/GrazySmash/Purgier/releases). Each DMG has a
+`.sha256` file. Put both in one folder and run this there:
+
+```bash
+shasum -a 256 -c Purgier-*.dmg.sha256
+```
+
+`OK` means the file is the one that was published. The app is not signed by an
+Apple developer or notarized, so macOS can't tell you who made it and asks you
+to allow it in System Settings. If you'd rather not trust a ready-made build,
+build Purgier from this repo, as [README.md](README.md#install) says.
 
 ## Supported versions
 
