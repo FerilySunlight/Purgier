@@ -2,7 +2,7 @@ import Testing
 @testable import Purge
 
 @MainActor
-@Suite("WindowCloseQuitter quits only when the user closes Purge in on-demand mode")
+@Suite("WindowCloseQuitter quits only when the user closes Purgier in on-demand mode")
 struct WindowCloseQuitterTests {
 
     @Test("Closing the only window on demand quits")
@@ -17,7 +17,7 @@ struct WindowCloseQuitterTests {
         )
     }
 
-    @Test("In the menu bar mode, closing the window keeps Purge running")
+    @Test("In the menu bar mode, closing the window keeps Purgier running")
     func menuBarModeKeepsRunning() {
         #expect(
             !WindowCloseQuitter.shouldQuit(
@@ -31,7 +31,7 @@ struct WindowCloseQuitterTests {
 
     /// The watcher-launch case: the suppressor closes the first window, and a
     /// review may be about to open a new one.
-    @Test("A window Purge closes itself never quits")
+    @Test("A window Purgier closes itself never quits")
     func purgeCloseDoesNotQuit() {
         #expect(
             !WindowCloseQuitter.shouldQuit(

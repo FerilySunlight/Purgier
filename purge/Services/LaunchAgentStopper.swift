@@ -23,7 +23,7 @@ nonisolated enum LaunchAgentStopper {
 
     static func stop(label: String, uid: uid_t = getuid(), runner: Runner = liveRunner) -> Outcome {
         guard let output = runner(launchctlPath, ["bootout", "gui/\(uid)/\(label)"]) else {
-            return .failed(String(localized: "Purge couldn't run launchctl."))
+            return .failed(String(localized: "Purgier couldn't run launchctl."))
         }
         if output.succeeded { return .stopped }
         if !output.timedOut, notLoadedStatuses.contains(output.status) { return .notLoaded }
@@ -39,7 +39,7 @@ nonisolated enum LaunchAgentStopper {
     /// not loaded: this plist's job isn't running.
     static func stop(label: String, loadedFrom plist: URL, uid: uid_t = getuid(), runner: Runner = liveRunner) -> Outcome {
         guard let output = runner(launchctlPath, ["print", "gui/\(uid)/\(label)"]) else {
-            return .failed(String(localized: "Purge couldn't run launchctl."))
+            return .failed(String(localized: "Purgier couldn't run launchctl."))
         }
         if !output.succeeded {
             if !output.timedOut, notLoadedStatuses.contains(output.status) { return .notLoaded }

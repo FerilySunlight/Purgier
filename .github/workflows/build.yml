@@ -43,7 +43,7 @@ permissions:
 # then use.
 #
 # The compiler sees absolute paths, so every path stays fixed. GitHub always
-# checks the repo out at /Users/runner/work/purge-app/purge-app, and DerivedData
+# checks the repo out at /Users/runner/work/Purgier/Purgier, and DerivedData
 # goes to the folder below. Each job runs on its own machine, so both jobs use
 # the same path.
 #

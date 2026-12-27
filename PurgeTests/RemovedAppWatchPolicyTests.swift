@@ -398,7 +398,7 @@ struct RemovedAppWatchPolicyTests {
             removedByPurge: false
         ))
         #expect(!RemovedAppWatchPolicy.shouldOfferReview(
-            for: makeApp(name: "Purge", bundlePath: "/Applications/Purge.app", bundleID: "io.getpurge.app"),
+            for: makeApp(name: "Purgier", bundlePath: "/Applications/Purge.app", bundleID: "io.getpurge.app"),
             bundleStillExists: false,
             installedBundleIDs: [],
             otherCopyExists: false,
@@ -525,7 +525,7 @@ struct RemovedAppWatchPolicyTests {
         #expect(RemovedAppWatchPolicy.agentHome(launched: 10, previous: nil, current: 20) == .settling)
     }
 
-    @Test("An agent whose Purge was trashed or deleted goes quiet rather than restarting")
+    @Test("An agent whose Purgier was trashed or deleted goes quiet rather than restarting")
     func agentGoesDormantWhenItsPurgeIsGone() {
         #expect(RemovedAppWatchPolicy.agentHome(launched: 10, previous: 10, current: nil) == .settling)
         #expect(RemovedAppWatchPolicy.agentHome(launched: 10, previous: nil, current: nil) == .gone)
@@ -539,7 +539,7 @@ struct RemovedAppWatchPolicyTests {
         #expect(RemovedAppWatchPolicy.agentHome(launched: nil, previous: nil, current: nil) == .unchanged)
     }
 
-    @Test("An agent from another Purge copy is stale, the owner's own agent is not")
+    @Test("An agent from another Purgier copy is stale, the owner's own agent is not")
     func agentStaleWhenOwnerIsAnotherCopy() {
         let installed = "/Applications/Purge.app/Contents/MacOS/io.getpurge.watch"
         let xcode = "/Users/me/Library/Developer/Xcode/DerivedData/purge-abc/Build/Products/Debug/Purge.app/Contents/MacOS/io.getpurge.watch"

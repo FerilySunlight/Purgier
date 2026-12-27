@@ -1036,7 +1036,7 @@ struct AppleIntelligenceModelStoreTests {
             sources: [.appleSubscription("a_language_en"), .alias("GenerativeEdit.CleanUp"), .byName(2), .catalog])
         #expect(Store.sourceLines([request]) == [
             "photosCleanup from Apple's subscription a_language_en, usage alias GenerativeEdit.CleanUp, "
-                + "2 models by name, Purge's built-in list",
+                + "2 models by name, Purgier's built-in list",
         ])
     }
 
@@ -1117,7 +1117,7 @@ struct AppleIntelligenceModelStoreTests {
         #expect(AppleIntelligenceWorker.connectionProblem(domain: NSCocoaErrorDomain, code: 4099)
             == String(localized: "macOS's asset service couldn't be reached"))
         #expect(AppleIntelligenceWorker.connectionProblem(domain: NSCocoaErrorDomain, code: 4101)
-            == String(localized: "macOS's asset service sent an answer Purge couldn't read"))
+            == String(localized: "macOS's asset service sent an answer Purgier couldn't read"))
         #expect(AppleIntelligenceWorker.connectionProblem(domain: NSCocoaErrorDomain, code: 260) == nil)
         #expect(AppleIntelligenceWorker.connectionProblem(domain: "com.apple.UnifiedAssetFramework", code: 4097) == nil)
         #expect(AppleIntelligenceWorker.connectionProblem(domain: nil, code: nil) == nil)
@@ -1137,7 +1137,7 @@ struct AppleIntelligenceModelStoreTests {
         #expect(line == "reset com.apple.modelcatalog: \(Self.droppedText)")
         let details = AppleIntelligenceWorker.details(
             [line, "reset b: y"], purge: "1.14.1 (42)", system: "Version 27.3 (Build 26C5035r)")
-        #expect(details == "Purge 1.14.1 (42), macOS Version 27.3 (Build 26C5035r)\n\n\(line)\n\nreset b: y")
+        #expect(details == "Purgier 1.14.1 (42), macOS Version 27.3 (Build 26C5035r)\n\n\(line)\n\nreset b: y")
         #expect(AppleIntelligenceWorker.details([]) == nil)
     }
 
@@ -1201,7 +1201,7 @@ struct AppleIntelligenceModelStoreTests {
         #expect(left == 2)
         #expect(reason == String(localized: "macOS's asset service stopped before it answered"))
         let text = try #require(details)
-        #expect(text.hasPrefix("Purge "))
+        #expect(text.hasPrefix("Purgier "))
         #expect(text.contains("reset \(catalog[0].name): \(Self.droppedText)"))
         #expect(text.contains("reset \(catalog[1].name): \(Self.droppedText)"))
         #expect(text.contains("reset \(catalog[1].name) (try 3): \(Self.droppedText)"))
@@ -1749,7 +1749,7 @@ struct AppleIntelligenceModelStoreTests {
     @Test func detailsEndWithTheServiceLog() {
         let details = AppleIntelligenceWorker.details(
             ["reset a: x"], serviceLog: ["l1", "l2"], purge: "1.15.0 (43)", system: "Version 27.3")
-        #expect(details == "Purge 1.15.0 (43), macOS Version 27.3\n\nreset a: x\n\nassetsubscriptiond log:\nl1\nl2")
+        #expect(details == "Purgier 1.15.0 (43), macOS Version 27.3\n\nreset a: x\n\nassetsubscriptiond log:\nl1\nl2")
     }
 
     /// Cancel shows a second before the wait begins. A click in that second

@@ -7,7 +7,7 @@ import Testing
 /// a macOS change to look at before users find it. Add one per build in
 /// `PurgeTests/Fixtures/AppleIntelligence/<macOS>-<build>.json`, and read
 /// `scripts/diff-ai-fingerprint.py`'s output against the one before it.
-@Suite("Every recorded macOS build still works with Purge's Apple Intelligence code")
+@Suite("Every recorded macOS build still works with Purgier's Apple Intelligence code")
 struct AppleIntelligenceFingerprintTests {
     static let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
         .appendingPathComponent("Fixtures/AppleIntelligence")

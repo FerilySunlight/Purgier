@@ -184,6 +184,7 @@ final class PurgeStore: ObservableObject {
         case devTools = "Dev Tools"
         case largeFiles = "Large Files"
         case uninstaller = "App Uninstaller"
+        case fileSearch = "File Search"
         case settings = "Settings"
         case about = "About"
 
@@ -196,6 +197,7 @@ final class PurgeStore: ObservableObject {
             case .devTools: return "hammer"
             case .largeFiles: return "tray.full"
             case .uninstaller: return "trash"
+            case .fileSearch: return "magnifyingglass.circle"
             case .settings: return "gearshape"
             case .about: return "info.circle"
             }
@@ -205,10 +207,12 @@ final class PurgeStore: ObservableObject {
         /// caches it can clean, and the user's own things it only helps review.
         static let cleanTabs: [Tab] = [.appCaches, .devTools]
         static let reviewTabs: [Tab] = [.largeFiles, .uninstaller]
+        /// Only shows files; nothing here cleans or removes.
+        static let findTabs: [Tab] = [.fileSearch]
         static let utilityTabs: [Tab] = [.settings, .about]
 
-        /// The tabs ⌘1 … ⌘5 switch to, in sidebar order. Settings has ⌘, already.
-        static let keyboardTabs: [Tab] = [.overview] + cleanTabs + reviewTabs
+        /// The tabs ⌘1 … ⌘6 switch to, in sidebar order. Settings has ⌘, already.
+        static let keyboardTabs: [Tab] = [.overview] + cleanTabs + reviewTabs + findTabs
     }
 
     enum ScanPhase: Equatable {
@@ -1396,7 +1400,7 @@ final class PurgeStore: ObservableObject {
     /// show again. Callers claim `isDeleting` with no await after this check.
     private func claimConfirmedCleanOrExplain() -> Bool {
         guard !isDeleting else {
-            errorMessage = String(localized: "Purge is already cleaning. Wait for it to finish, then try again.")
+            errorMessage = String(localized: "Purgier is already cleaning. Wait for it to finish, then try again.")
             return false
         }
         return true
@@ -1869,7 +1873,7 @@ final class PurgeStore: ObservableObject {
     /// to the Trash. Anything in the cleanup that is deleted permanently was named
     /// in the sheet's permanent note, so the alert doesn't repeat it (#508).
     var highRiskDeletionSecondConfirmMessage: String {
-        String(localized: "Purge doesn't know what these folders are for. They go to the Trash, so you can put them back, but check nothing depends on them first.")
+        String(localized: "Purgier doesn't know what these folders are for. They go to the Trash, so you can put them back, but check nothing depends on them first.")
     }
 
     /// The ids of the picks `FileDeleter.deleteItems` deletes permanently instead of
@@ -4096,7 +4100,7 @@ final class PurgeStore: ObservableObject {
         guard !isDeleting else {
             removedAppReviewHeldForAnotherClean = true
             removedAppLeftoverPlan = nil
-            errorMessage = String(localized: "Purge is already cleaning. This review will open again when it's done.")
+            errorMessage = String(localized: "Purgier is already cleaning. This review will open again when it's done.")
             return
         }
         removedAppLeftoverPlan = nil
@@ -4269,8 +4273,8 @@ final class PurgeStore: ObservableObject {
     /// A tool Go installed is one file, not a folder (#578).
     private static func commandLineToolMoveFailure(_ tool: StandaloneCommandLineTool) -> String {
         tool.install.isGoInstall
-            ? String(localized: "Purge couldn't move this file to the Trash.")
-            : String(localized: "Purge couldn't move this folder to the Trash.")
+            ? String(localized: "Purgier couldn't move this file to the Trash.")
+            : String(localized: "Purgier couldn't move this folder to the Trash.")
     }
 
     func toggleCommandLineToolSelected(id: String) {
@@ -4562,7 +4566,7 @@ final class PurgeStore: ObservableObject {
             case .notLoaded:
                 continue
             case .failed(let message):
-                return refuse(.message(String(localized: "Purge couldn't stop the background job \(job.label): \(message)")))
+                return refuse(.message(String(localized: "Purgier couldn't stop the background job \(job.label): \(message)")))
             }
         }
         var began = Date()
@@ -4582,7 +4586,7 @@ final class PurgeStore: ObservableObject {
             let users = BuildCacheInUseOwners.users(for: holders, listedFrom: began)
             return refuse(.inUse(users))
         case .unavailable:
-            return refuse(.message(String(localized: "Purge couldn't check whether these tools are in use, so it left them alone. Try again in a moment.")))
+            return refuse(.message(String(localized: "Purgier couldn't check whether these tools are in use, so it left them alone. Try again in a moment.")))
         }
     }
 
@@ -4592,8 +4596,8 @@ final class PurgeStore: ObservableObject {
     nonisolated static func commandLineToolInUseMessage(_ names: [String]) -> String {
         let list = ListFormatter.localizedString(byJoining: Array(names.prefix(3)))
         return names.count == 1
-            ? String(localized: "Quit \(list) first. It is using files Purge is about to remove.")
-            : String(localized: "Quit \(list) first. They are using files Purge is about to remove.")
+            ? String(localized: "Quit \(list) first. It is using files Purgier is about to remove.")
+            : String(localized: "Quit \(list) first. They are using files Purgier is about to remove.")
     }
 
     /// Starts the stopped jobs again, and what to say about it.
@@ -4601,12 +4605,12 @@ final class PurgeStore: ObservableObject {
         guard !jobs.isEmpty else { return nil }
         let notStarted = jobs.filter { !LaunchAgentStopper.start(plist: $0.plist) }.map(\.label)
         if notStarted.isEmpty {
-            return .init(text: String(localized: "Purge started the background jobs it had stopped again."), allStarted: true)
+            return .init(text: String(localized: "Purgier started the background jobs it had stopped again."), allStarted: true)
         }
         let labels = ListFormatter.localizedString(byJoining: notStarted)
         let note = notStarted.count == 1
-            ? String(localized: "Purge couldn't start \(labels) again. It starts again when you next log in.")
-            : String(localized: "Purge couldn't start \(labels) again. They start again when you next log in.")
+            ? String(localized: "Purgier couldn't start \(labels) again. It starts again when you next log in.")
+            : String(localized: "Purgier couldn't start \(labels) again. They start again when you next log in.")
         return .init(text: note, allStarted: false)
     }
 
@@ -4942,21 +4946,21 @@ final class PurgeStore: ObservableObject {
     private static func homebrewFallbackNote(name: String, reason: HomebrewFallbackReason, movedToTrash: Bool) -> String {
         switch (reason, movedToTrash) {
         case (.notListed, true):
-            return String(localized: "Homebrew no longer lists \(name), so Purge moved it to the Trash instead.")
+            return String(localized: "Homebrew no longer lists \(name), so Purgier moved it to the Trash instead.")
         case (.notListed, false):
             return String(localized: "Homebrew no longer lists \(name).")
         case (.refused(let message), true):
-            return String(localized: "Homebrew couldn't remove \(name), so Purge moved it to the Trash instead. Homebrew said: \(message)")
+            return String(localized: "Homebrew couldn't remove \(name), so Purgier moved it to the Trash instead. Homebrew said: \(message)")
         case (.refused(let message), false):
             return String(localized: "Homebrew couldn't remove \(name). Homebrew said: \(message)")
         case (.stillPresent, true):
-            return String(localized: "Homebrew finished but \(name) was still there, so Purge moved it to the Trash instead.")
+            return String(localized: "Homebrew finished but \(name) was still there, so Purgier moved it to the Trash instead.")
         case (.stillPresent, false):
             return String(localized: "Homebrew finished but \(name) was still there.")
         case (.managerMissing, true):
-            return String(localized: "Purge couldn't find Homebrew, so it moved \(name) to the Trash instead.")
+            return String(localized: "Purgier couldn't find Homebrew, so it moved \(name) to the Trash instead.")
         case (.managerMissing, false):
-            return String(localized: "Purge couldn't find Homebrew to remove \(name).")
+            return String(localized: "Purgier couldn't find Homebrew to remove \(name).")
         }
     }
 
@@ -6296,7 +6300,7 @@ final class PurgeStore: ObservableObject {
             return String(localized: "Automatic cleaning was turned off, so nothing moved.")
         }
         guard !summary.skippedForAnotherClean else {
-            return String(localized: "Purge is already cleaning. Wait for it to finish, then try again.")
+            return String(localized: "Purgier is already cleaning. Wait for it to finish, then try again.")
         }
         return nil
     }
@@ -7010,7 +7014,7 @@ final class PurgeStore: ObservableObject {
             guard published.safetyInfo.level.canSurfaceInScanResults else {
                 #if DEBUG
                 for location in published.locations {
-                    print("[Purge] Dropped ineligible scan result (\(published.safetyInfo.level.rawValue)): \(location.path.path)")
+                    print("[Purgier] Dropped ineligible scan result (\(published.safetyInfo.level.rawValue)): \(location.path.path)")
                 }
                 #endif
                 return nil
@@ -7598,7 +7602,7 @@ final class PurgeStore: ObservableObject {
     /// not be written, the user hears that it lasts only until Purge quits (#185).
     private func writeExclusion(path: URL, displayName: String) {
         guard !ExcludedPathsStore.write(path: path, displayName: displayName) else { return }
-        errorMessage = String(localized: "Purge couldn't save your exclusions. This change lasts until Purge quits.")
+        errorMessage = String(localized: "Purgier couldn't save your exclusions. This change lasts until Purgier quits.")
     }
 
     /// Subtracts every location from future scans and drops the row. Only removes paths
@@ -7676,7 +7680,7 @@ final class PurgeStore: ObservableObject {
     /// mounts or unmounts the image, which brought the runtime back (#178).
     func excludeFromScans(_ runtime: SimulatorRuntime) {
         if !ExcludedSimulatorRuntimesStore.write(runtime) {
-            errorMessage = String(localized: "Purge couldn't save your exclusions. This change lasts until Purge quits.")
+            errorMessage = String(localized: "Purgier couldn't save your exclusions. This change lasts until Purgier quits.")
         }
         refreshExcludedPaths()
 
@@ -7724,7 +7728,7 @@ final class PurgeStore: ObservableObject {
     /// passes the normal allowlist gate.
     func removeExclusion(path: URL) {
         if !ExcludedPathsStore.remove(path: path) {
-            errorMessage = String(localized: "Purge couldn't save your exclusions. This change lasts until Purge quits.")
+            errorMessage = String(localized: "Purgier couldn't save your exclusions. This change lasts until Purgier quits.")
         }
         refreshExcludedPaths()
     }
@@ -7733,7 +7737,7 @@ final class PurgeStore: ObservableObject {
     /// still lists it as deletable.
     func removeSimulatorRuntimeExclusion(imageID: String) {
         if !ExcludedSimulatorRuntimesStore.remove(imageID: imageID) {
-            errorMessage = String(localized: "Purge couldn't save your exclusions. This change lasts until Purge quits.")
+            errorMessage = String(localized: "Purgier couldn't save your exclusions. This change lasts until Purgier quits.")
         }
         refreshExcludedPaths()
     }

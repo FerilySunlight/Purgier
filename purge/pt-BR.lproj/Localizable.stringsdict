@@ -843,10 +843,10 @@
 			<string>Não foi possível remover %lld itens</string>
 		</dict>
 	</dict>
-	<key>Purge kept %lld items to stay on the safe side.</key>
+	<key>Purgier kept %lld items to stay on the safe side.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
-		<string>Por segurança, o Purge manteve %#@n@.</string>
+		<string>Por segurança, o Purgier manteve %#@n@.</string>
 		<key>n</key>
 		<dict>
 			<key>NSStringFormatSpecTypeKey</key>

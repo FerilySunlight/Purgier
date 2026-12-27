@@ -766,7 +766,7 @@ private struct OverviewSnapshotRow: View {
         } else if showsDiskUtility {
             Button("Open Disk Utility") { Self.openDiskUtility() }
                 .buttonStyle(.purge(.secondary, size: .small))
-                .help(String(localized: "Purge keeps the newest snapshot, every one kept from a backup, and any that is in use or that macOS protects. Time Machine may still need those. To delete them too, choose View > Show APFS Snapshots in Disk Utility."))
+                .help(String(localized: "Purgier keeps the newest snapshot, every one kept from a backup, and any that is in use or that macOS protects. Time Machine may still need those. To delete them too, choose View > Show APFS Snapshots in Disk Utility."))
         }
     }
 
@@ -927,7 +927,7 @@ private struct OverviewSnapshotConfirmation: View {
                 Text(count == 1 ? LocalizedStringKey("Remove 1 Time Machine snapshot?") : LocalizedStringKey("Remove \(count) Time Machine snapshots?"))
                     .font(AppStyle.Typography.sectionTitle)
                     .foregroundStyle(AppColors.textPrimary)
-                Text("Purge keeps the newest snapshot, every one kept from a backup, and any that is in use or that macOS protects. Time Machine may still need those. Backups on your backup disk aren't touched.")
+                Text("Purgier keeps the newest snapshot, every one kept from a backup, and any that is in use or that macOS protects. Time Machine may still need those. Backups on your backup disk aren't touched.")
                     .font(AppStyle.Typography.callout)
                     .foregroundStyle(AppColors.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)

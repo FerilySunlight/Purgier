@@ -22,7 +22,6 @@ Before you start, read the newest entries in `docs/safety-notes.md`. They show t
 
 5. **What else reads this?**
    - `purge/Resources/explanations.json` and its zh-Hans text in `purge/zh-Hans.lproj/Explanations.strings`
-   - the purgemac.com/safety page, which is built from `DeletionSafetyPolicy.swift`, `explanations.json`, and `ProjectArtifactCatalog.swift`
    - `PurgeTests/AllowlistAuditTests.swift` and `PurgeTests/DeletionSafetyPolicyTests.swift`
    - claims in `README.md` and `SECURITY.md`
 

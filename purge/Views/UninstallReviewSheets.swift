@@ -105,7 +105,7 @@ struct UninstallReviewSheet: View {
     /// both buttons share (#508).
     static func introText(for plan: UninstallPlan) -> String {
         if homebrewCandidates(in: plan).isEmpty {
-            return String(localized: "Purge moves each app and the items you keep ticked to the Trash. Nothing is deleted permanently, so you can put anything back if you change your mind.")
+            return String(localized: "Purgier moves each app and the items you keep ticked to the Trash. Nothing is deleted permanently, so you can put anything back if you change your mind.")
         }
         return String(localized: "Ticked leftovers that are still there afterwards go to the Trash either way.")
     }
@@ -182,7 +182,7 @@ struct UninstallReviewSheet: View {
             .padding(.horizontal, AppStyle.Spacing.small)
 
             if appPlan.wrappedValue.quitsAppFirst {
-                RemovalRowNote(String(localized: "Purge quits \(app.name) first."))
+                RemovalRowNote(String(localized: "Purgier quits \(app.name) first."))
                     .padding(.horizontal, AppStyle.Spacing.small)
             }
 

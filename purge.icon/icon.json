@@ -1,6 +1,6 @@
 {
   "fill" : {
-    "automatic-gradient" : "extended-srgb:0.00000,0.53333,1.00000,1.00000"
+    "automatic-gradient" : "extended-srgb:0.42000,0.30000,0.95000,1.00000"
   },
   "groups" : [
     {
@@ -16,8 +16,8 @@
           ],
           "glass" : true,
           "hidden" : false,
-          "image-name" : "p 2.svg",
-          "name" : "p 2"
+          "image-name" : "glass.svg",
+          "name" : "glass"
         }
       ],
       "shadow" : {

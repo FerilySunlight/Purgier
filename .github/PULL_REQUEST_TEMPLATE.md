@@ -8,7 +8,7 @@
 
 ## Blast radius
 
-<!-- What could this change affect outside the diff? If it changes what Purge can delete, say why that is safe and which test proves it. Delete this section for docs-only changes. -->
+<!-- What could this change affect outside the diff? If it changes what Purgier can delete, say why that is safe and which test proves it. Delete this section for docs-only changes. -->
 
 ## Verification
 
@@ -16,7 +16,7 @@
 
 ## Screenshots
 
-<!-- For UI changes, before/after screenshots in dark mode. Don't commit them, CI refuses images outside the app's own folders. With write access to jithin-sabu/purge-screenshots, run scripts/publish-screenshots.sh <issue> <shots> and paste the links it prints. Without it, drag the images into this description. Delete this section if not applicable. -->
+<!-- For UI changes, before/after screenshots in dark mode. Don't commit them, CI refuses images outside the app's own folders. Drag the images into this description. Delete this section if not applicable. -->
 
 ## Checklist
 

@@ -249,7 +249,7 @@
 "Temporary data for Family Sharing. Nothing is lost, but family and sharing settings may take a moment to re-sync." = "家人共享的临时数据。不会丢失内容，但家庭与共享设置可能需要片刻重新同步。";
 
 /* purge-app */
-"Purge App" = "Purge 应用";
+"Purge App" = "Purgier 应用";
 "This is temporary data created by the Purge app itself. It is safe to delete." = "Purge 应用自身创建的临时数据。可以安全删除。";
 
 /* sentry */
@@ -1196,7 +1196,7 @@
 
 /* nvm-node-version */
 "nvm Node.js Version" = "nvm Node.js 版本";
-"An older Node.js from nvm. No alias, .nvmrc Purge found, global package or npm config uses it. The newest of each major stays. nvm install brings it back." = "nvm 安装的较旧 Node.js。没有别名、Purge 找到的 .nvmrc、全局包或 npm 配置在用它。每个主版本的最新版会保留。用 nvm install 可以装回来。";
+"An older Node.js from nvm. No alias, .nvmrc Purgier found, global package or npm config uses it. The newest of each major stays. nvm install brings it back." = "nvm 安装的较旧 Node.js。没有别名、Purgier 找到的 .nvmrc、全局包或 npm 配置在用它。每个主版本的最新版会保留。用 nvm install 可以装回来。";
 
 /* nvm-download-cache */
 "nvm Download Cache" = "nvm 下载缓存";
@@ -1245,7 +1245,7 @@
 
 /* vite-plus-node-version */
 "Vite+ Node.js Version" = "Vite+ Node.js 版本";
-"An older Node.js from Vite+. No default, pin Purge found, global tool or npm config uses it. The newest of each major stays. vp env install brings it back." = "Vite+ 安装的较旧 Node.js。没有默认版本、Purge 找到的版本固定、全局工具或 npm 配置在用它。每个主版本的最新版会保留。用 vp env install 可以装回来。";
+"An older Node.js from Vite+. No default, pin Purgier found, global tool or npm config uses it. The newest of each major stays. vp env install brings it back." = "Vite+ 安装的较旧 Node.js。没有默认版本、Purgier 找到的版本固定、全局工具或 npm 配置在用它。每个主版本的最新版会保留。用 vp env install 可以装回来。";
 
 /* vite-plus-node-install-leftovers */
 "Unfinished Vite+ Node Downloads" = "未完成的 Vite+ Node 下载";
@@ -1253,14 +1253,14 @@
 
 /* rustup-toolchain */
 "rustup Rust Toolchain" = "rustup Rust 工具链";
-"An older Rust toolchain from rustup. Not the default, and no override or rust-toolchain file Purge found names it. rustup toolchain install brings it back." = "rustup 安装的较旧 Rust 工具链。它不是默认工具链，也没有目录覆盖或 Purge 找到的 rust-toolchain 文件指定它。用 rustup toolchain install 可以装回来。";
+"An older Rust toolchain from rustup. Not the default, and no override or rust-toolchain file Purgier found names it. rustup toolchain install brings it back." = "rustup 安装的较旧 Rust 工具链。它不是默认工具链，也没有目录覆盖或 Purgier 找到的 rust-toolchain 文件指定它。用 rustup toolchain install 可以装回来。";
 
 /* uv-python-version */
 "uv Python Version" = "uv Python 版本";
-"An older uv Python patch. No environment, .python-version or setting Purge found uses it. Tools that call it by path break until uv python install restores it." = "uv 保留的较旧 Python 补丁版本。Purge 找到的虚拟环境、.python-version 文件和设置都没有使用它。按路径调用它的工具会失效，直到用 uv python install 装回。";
+"An older uv Python patch. No environment, .python-version or setting Purgier found uses it. Tools that call it by path break until uv python install restores it." = "uv 保留的较旧 Python 补丁版本。Purgier 找到的虚拟环境、.python-version 文件和设置都没有使用它。按路径调用它的工具会失效，直到用 uv python install 装回。";
 /* pyenv-python-version */
 "pyenv Python Version" = "pyenv Python 版本";
-"A Python from pyenv, not run for 90 days and not the newest of its minor. No pin, venv or config Purge found uses it. pyenv install brings it back." = "pyenv 安装的 Python，90 天内没有运行过，也不是同一次版本号下最新的。Purge 找到的版本文件、虚拟环境或配置都没有使用它。用 pyenv install 可以装回来。";
+"A Python from pyenv, not run for 90 days and not the newest of its minor. No pin, venv or config Purgier found uses it. pyenv install brings it back." = "pyenv 安装的 Python，90 天内没有运行过，也不是同一次版本号下最新的。Purgier 找到的版本文件、虚拟环境或配置都没有使用它。用 pyenv install 可以装回来。";
 
 /* xcode-build-folder */
 "Xcode Build Files Elsewhere" = "其他位置的 Xcode 构建文件";

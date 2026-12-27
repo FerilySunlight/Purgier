@@ -54,7 +54,7 @@ struct AppLanguagePreferenceTests {
         #expect(preference.choice == .language("zh-Hans"))
     }
 
-    @Test("A saved language Purge doesn't ship shows as the one macOS falls back to")
+    @Test("A saved language Purgier doesn't ship shows as the one macOS falls back to")
     func unshippedLanguageShowsFallback() {
         #expect(AppLanguagePreference.choice(saved: ["fr"], shipped: shipped) == .language("en"))
         #expect(AppLanguagePreference.choice(saved: ["fr", "tr"], shipped: shipped) == .language("tr"))

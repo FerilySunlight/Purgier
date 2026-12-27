@@ -25,7 +25,7 @@ struct FinderServicePreferenceTests {
 
     @Test("The entry is keyed the way pbs keys it")
     func statusKeyFormat() {
-        #expect(key == "io.getpurge.app - Uninstall with Purge - uninstallWithPurge")
+        #expect(key == "io.getpurge.app - Uninstall with Purgier - uninstallWithPurge")
     }
 
     @Test("The constants match the service in Info.plist")

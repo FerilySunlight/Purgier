@@ -38,10 +38,10 @@ nonisolated enum PackageManagerUninstaller {
         // Nothing ran and the package is still there, so this is a failure
         // the row keeps, not a removal.
         if tool.manager == .pnpm, !PackageManagerToolScanner.pnpmStillOwnsAlone(tool) {
-            return .failed(String(localized: "pnpm's global packages changed since the scan, so Purge removed nothing. Scan again."))
+            return .failed(String(localized: "pnpm's global packages changed since the scan, so Purgier removed nothing. Scan again."))
         }
         guard let output = await runner(executable.path, tool.arguments, tool.environment) else {
-            return .failed(String(localized: "Purge couldn't start \(tool.manager.displayName)."))
+            return .failed(String(localized: "Purgier couldn't start \(tool.manager.displayName)."))
         }
         if output.timedOut {
             return .failed(String(localized: "\(tool.manager.displayName) didn't finish in time."))

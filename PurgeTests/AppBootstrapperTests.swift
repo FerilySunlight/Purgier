@@ -29,10 +29,11 @@ struct AppBootstrapperTests {
     /// Sparkle starts on every real launch and never in the test host.
     @Test
     func onlyTheTestHostLeavesSparkleStopped() {
-        #expect(PurgeUpdater.startsUpdater(environment: [:]))
-        #expect(PurgeUpdater.startsUpdater(environment: ["HOME": "/Users/x"]))
+        #expect(!PurgeUpdater.startsUpdater(environment: [:], hasOwnUpdateFeed: false))
+        #expect(PurgeUpdater.startsUpdater(environment: [:], hasOwnUpdateFeed: true))
+        #expect(PurgeUpdater.startsUpdater(environment: ["HOME": "/Users/x"], hasOwnUpdateFeed: true))
         for environment in Self.testHostEnvironments {
-            #expect(!PurgeUpdater.startsUpdater(environment: environment))
+            #expect(!PurgeUpdater.startsUpdater(environment: environment, hasOwnUpdateFeed: true))
         }
         #expect(!PurgeUpdater.startsUpdater(environment: ProcessInfo.processInfo.environment))
     }
@@ -44,7 +45,7 @@ struct AppBootstrapperTests {
         for environment in Self.testHostEnvironments + [[:], ["HOME": "/Users/x"]] {
             let expected = !TestHost.isActive(environment: environment)
             #expect(AppBootstrapper.runsAtLaunch(environment: environment) == expected)
-            #expect(PurgeUpdater.startsUpdater(environment: environment) == expected)
+            #expect(PurgeUpdater.startsUpdater(environment: environment, hasOwnUpdateFeed: true) == expected)
             #expect(ScheduledCleaningRegistrar.cleansOnActivation(environment: environment) == expected)
             #expect(RemovedAppMonitor.managesLiveAgent(environment: environment) == expected)
         }

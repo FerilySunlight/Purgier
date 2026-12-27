@@ -24,7 +24,7 @@ struct AppFoldersHeaderLink: View {
         }
         .buttonStyle(.plain)
         .onHover { isHovering = $0 }
-        .help("See which folders Purge lists apps from")
+        .help("See which folders Purgier lists apps from")
         .popover(isPresented: $isShowingPopover, arrowEdge: .bottom) {
             AppFoldersPopover(summary: summary) {
                 isShowingPopover = false
@@ -45,7 +45,7 @@ struct AppFoldersPopover: View {
     var body: some View {
         VStack(alignment: .leading, spacing: AppStyle.Spacing.xSmall) {
             HStack(spacing: AppStyle.Spacing.xSmall) {
-                Text("Purge lists apps from")
+                Text("Purgier lists apps from")
                     .font(AppStyle.Typography.metadata)
                     .foregroundStyle(AppColors.textSecondary)
                 Spacer(minLength: AppStyle.Spacing.xSmall)

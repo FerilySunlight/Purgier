@@ -274,7 +274,7 @@ struct UninstallView: View {
                         emptyState(
                             symbol: UninstallSection.commandLineTools.symbolName,
                             title: String(localized: "No command-line tools found"),
-                            detail: String(localized: "Purge looks for tools a script installed in your home folder, tools installed with Homebrew, npm, pnpm, pipx, uv, or Cargo, and programs go install left.")
+                            detail: String(localized: "Purgier looks for tools a script installed in your home folder, tools installed with Homebrew, npm, pnpm, pipx, uv, or Cargo, and programs go install left.")
                         )
                     } else {
                         // A scan that was stopped: opening the section asks again.
@@ -750,7 +750,7 @@ struct UninstallView: View {
     /// more of its name. Purge never lists itself (#330).
     nonisolated static func searchesForPurge(_ query: String) -> Bool {
         let typed = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        return typed.count >= 2 && "purge".hasPrefix(typed)
+        return typed.count >= 2 && "purgier".hasPrefix(typed)
     }
 
     /// The apps the search shows: the focused installation alone while the box
@@ -950,7 +950,7 @@ struct UninstallView: View {
                 emptyState(
                     symbol: "app.badge",
                     title: String(localized: "No apps found"),
-                    detail: String(localized: "Purge looks in Applications, your home Applications folder, the Applications folder on each drive, and folders you add in Settings.")
+                    detail: String(localized: "Purgier looks in Applications, your home Applications folder, the Applications folder on each drive, and folders you add in Settings.")
                 )
             } else {
                 ScanStatusPlaceholder(
@@ -979,9 +979,9 @@ struct UninstallView: View {
             // way out instead (#330).
             emptyState(
                 symbol: "trash",
-                title: String(localized: "Purge isn\u{2019}t listed here"),
+                title: String(localized: "Purgier isn\u{2019}t listed here"),
                 detail: nil,
-                action: (String(localized: "Uninstall Purge\u{2026}"), { store.presentSelfUninstall() }),
+                action: (String(localized: "Uninstall Purgier\u{2026}"), { store.presentSelfUninstall() }),
                 actionSymbol: nil
             )
         } else if filteredApps.isEmpty {
@@ -990,7 +990,7 @@ struct UninstallView: View {
             emptyState(
                 symbol: "magnifyingglass",
                 title: String(localized: "No app matches \u{201C}\(appSearchQuery)\u{201D}"),
-                detail: String(localized: "If it\u{2019}s on a drive or in another folder, add that folder and Purge lists it."),
+                detail: String(localized: "If it\u{2019}s on a drive or in another folder, add that folder and Purgier lists it."),
                 action: (String(localized: "Add folder\u{2026}"), addAppFolder)
             )
         } else {

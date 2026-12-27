@@ -560,11 +560,11 @@ final class AppleIntelligenceModelStore: ObservableObject {
                 // follows a translated sentence rather than stand alone (#187).
                 if mapping.ok {
                     lastOutcome = .notReady(
-                        String(localized: "This version of macOS names \(set.title) differently, so Purge left them alone."),
+                        String(localized: "This version of macOS names \(set.title) differently, so Purgier left them alone."),
                         details: nil)
                 } else {
                     lastOutcome = .notReady(
-                        String(localized: "Purge couldn't look up \(set.title), so it left them alone: \(mapping.problem)"),
+                        String(localized: "Purgier couldn't look up \(set.title), so it left them alone: \(mapping.problem)"),
                         details: AppleIntelligenceWorker.details([mapping.detailLine(op: "asset-type", subject: set.name)]))
                 }
                 return
@@ -593,7 +593,7 @@ final class AppleIntelligenceModelStore: ObservableObject {
         guard freshBlocks.isReadable else {
             phase = .idle
             lastOutcome = .notReady(
-                String(localized: "Purge couldn't read which downloads are blocked, so nothing was removed"), details: nil)
+                String(localized: "Purgier couldn't read which downloads are blocked, so nothing was removed"), details: nil)
             return
         }
         blocks = freshBlocks
@@ -606,7 +606,7 @@ final class AppleIntelligenceModelStore: ObservableObject {
                 replacedOutdatedProfile = replacesOutdated
             case .writeFailed(let message):
                 phase = .idle
-                lastOutcome = .notReady(String(localized: "Purge couldn't write the profile: \(message)"), details: nil)
+                lastOutcome = .notReady(String(localized: "Purgier couldn't write the profile: \(message)"), details: nil)
                 return
             case .notInstalled:
                 phase = .idle
@@ -1210,7 +1210,7 @@ final class AppleIntelligenceModelStore: ObservableObject {
             lastOutcome = .profileUpdated
         case .writeFailed(let message):
             phase = .idle
-            lastOutcome = .notReady(String(localized: "Purge couldn't write the profile: \(message)"), details: nil)
+            lastOutcome = .notReady(String(localized: "Purgier couldn't write the profile: \(message)"), details: nil)
         case .notInstalled:
             phase = .idle
             lastOutcome = waitCancelled ? nil : .profileNotUpdated

@@ -42,7 +42,7 @@ nonisolated enum ICloudDownloadDecision: Equatable, Sendable {
         case .removable:
             return ""
         case .outsideLargeFiles, .notAFile:
-            return "Purge can't keep this file only in iCloud."
+            return "Purgier can't keep this file only in iCloud."
         case .hasOtherLinks:
             return "This file is also linked from another place on this Mac."
         case .notInICloud:

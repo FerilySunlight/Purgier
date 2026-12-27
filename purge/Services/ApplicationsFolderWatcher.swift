@@ -87,7 +87,7 @@ final class ApplicationsFolderWatcher {
     /// Departures and what became of them, for the background agent only, so a
     /// report of Purge opening by itself can be traced (#464). Identifiers are
     /// public; paths stay private.
-    private static let log = Logger(subsystem: "io.getpurge.watch", category: "departures")
+    private static let log = Logger(subsystem: "io.github.grazysmash.purgier.watch", category: "departures")
     /// The last time anything changed under the roots, for the quiet period.
     private var lastActivity = ContinuousClock.now
     /// Event-only descriptors on each indexed bundle, keyed like `index.apps`.

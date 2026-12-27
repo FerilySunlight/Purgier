@@ -1295,7 +1295,7 @@ private struct EverythingElseStatus: View {
         VStack(spacing: AppStyle.Spacing.small) {
             Text("See what this space holds")
                 .font(AppStyle.Typography.sectionTitle)
-            Text("Purge walks your home folder and Library. It can take a few minutes, and nothing is changed.")
+            Text("Purgier walks your home folder and Library. It can take a few minutes, and nothing is changed.")
                 .font(AppStyle.Typography.callout)
                 .foregroundStyle(AppColors.textSecondary)
                 .multilineTextAlignment(.center)

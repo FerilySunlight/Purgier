@@ -43,7 +43,7 @@ struct LaunchdEnvironmentTests {
         #expect(LaunchdEnvironment.read(name, runner: runner(status: 1, stdout: "")) == .failed)
     }
 
-    @Test("launchd fills a name Purge started without, and never replaces one it has")
+    @Test("launchd fills a name Purgier started without, and never replaces one it has")
     func merging() {
         let launchd = ["OLLAMA_MODELS": "/Volumes/T7/models"]
         #expect(LaunchdEnvironment.merged(into: [:], launchd: launchd)["OLLAMA_MODELS"] == "/Volumes/T7/models")

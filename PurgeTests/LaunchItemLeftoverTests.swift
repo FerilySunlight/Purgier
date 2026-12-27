@@ -458,7 +458,7 @@ struct StartupItemCleanupTests {
         return url
     }
 
-    @Test("Only a labelled plist in the user's own launchd folders is a job Purge stops")
+    @Test("Only a labelled plist in the user's own launchd folders is a job Purgier stops")
     func userDomainJobsOnly() throws {
         let home = try makeHome()
         defer { try? fm.removeItem(at: home) }

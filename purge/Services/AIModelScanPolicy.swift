@@ -75,7 +75,7 @@ nonisolated enum AIModelScanPolicy {
             case .swiftTransformers:
                 return String(localized: "Model an app downloaded through the Hugging Face Hub. The next use downloads it again.")
             case .huggingFaceAppCache:
-                return String(localized: "Model an app downloaded into its Hugging Face cache. Purge can't change the app's own list of installed models, so the app may still show it as installed until it checks.")
+                return String(localized: "Model an app downloaded into its Hugging Face cache. Purgier can't change the app's own list of installed models, so the app may still show it as installed until it checks.")
             case .pyTorchHub:
                 return String(localized: "Model downloaded by PyTorch Hub. The next use downloads it again.")
             case .whisper:
@@ -91,7 +91,7 @@ nonisolated enum AIModelScanPolicy {
             case .chromeOnDeviceModel:
                 return String(localized: "Gemini Nano, the model Chrome downloads for its built-in AI features. Turn off On-device AI in Chrome's settings first, or Chrome may download it again. Turning it off also makes Chrome remove the model itself.")
             case .looseWeights:
-                return String(localized: "Model weights outside any model store Purge knows. The folder they sit in names the app that downloaded them, and that app may still list the model as installed.")
+                return String(localized: "Model weights outside any model store Purgier knows. The folder they sit in names the app that downloaded them, and that app may still list the model as installed.")
             }
         }
 

@@ -1,13 +1,9 @@
 import Darwin
 import Foundation
 
-/// Where "Report a bug" and "Request a feature" go (#401). They once opened
-/// `mailto:` links, which do nothing when no mail app handles them, such as
-/// when Chrome is the default for `mailto:`. They now open the repo's GitHub
-/// issue forms, and the email address stays on screen with a Copy button.
+/// Where "Report a bug" and "Request a feature" go: the GitHub issue forms of
+/// this repo (#401).
 enum FeedbackLinks {
-    static let emailAddress = "jithin@purgemac.com"
-
     /// Query names for the bug form's fields. GitHub issue forms take a
     /// field's value from the query parameter named after its `id` in
     /// `.github/ISSUE_TEMPLATE/bug_report.yml`.

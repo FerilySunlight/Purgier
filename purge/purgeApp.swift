@@ -271,7 +271,7 @@ struct PurgeCommands: Commands {
         // launch scan does, many times a second) SwiftUI resets the menu, the
         // alternate goes, and the open menu is left with a blank row at the bottom.
         CommandGroup(replacing: .appTermination) {
-            Button("Quit Purge") { NSApp.terminate(nil) }
+            Button("Quit Purgier") { NSApp.terminate(nil) }
                 .keyboardShortcut("q", modifiers: .command)
         }
     }
@@ -304,7 +304,7 @@ private struct UninstallPurgeMenuItem: View {
     @AppStorage(FirstRunGate.onboardingCompletedKey) private var hasCompletedOnboarding = false
 
     var body: some View {
-        Button("Uninstall Purge…") {
+        Button("Uninstall Purgier…") {
             IntentRouter.revealWindow()
             store.presentSelfUninstall()
         }
@@ -312,7 +312,7 @@ private struct UninstallPurgeMenuItem: View {
     }
 }
 
-/// View > Overview … App Uninstaller on ⌘1 … ⌘5. Brings the window back first
+/// View > Overview … File Search on ⌘1 … ⌘6. Brings the window back first
 /// and waits for onboarding, the same as Settings…
 private struct TabMenuItems: View {
     let store: PurgeStore

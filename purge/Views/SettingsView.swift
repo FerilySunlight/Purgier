@@ -171,7 +171,7 @@ struct SettingsView: View {
     private var generalGroup: some View {
         settingsGroup("General") {
             settingsToggleRow(
-                title: String(localized: "Keep Purge in the menu bar"),
+                title: String(localized: "Keep Purgier in the menu bar"),
                 caption: menuBarModeCaption,
                 captionAnimatesTextChanges: true,
                 isOn: Binding(
@@ -191,7 +191,7 @@ struct SettingsView: View {
                     settingsSectionDivider
 
                     settingsToggleRow(
-                        title: String(localized: "Launch Purge at login"),
+                        title: String(localized: "Launch Purgier at login"),
                         caption: String(localized: "Starts quietly in the menu bar."),
                         warning: loginItemFailure?.message,
                         isOn: launchAtLoginBinding
@@ -208,7 +208,7 @@ struct SettingsView: View {
                                 ? String(localized: "Quit from the menu bar, since ⌘Q won't work.")
                                 : nil,
                             info: String(localized: """
-                                Purge runs from the menu bar only. Click the menu bar icon to open \
+                                Purgier runs from the menu bar only. Click the menu bar icon to open \
                                 this window again. The app menu is gone while the Dock icon is \
                                 hidden, so ⌘Q won't quit. Use Quit in the menu bar dropdown.
                                 """),
@@ -223,10 +223,10 @@ struct SettingsView: View {
             settingsSectionDivider
 
             settingsToggleRow(
-                title: String(localized: "Scan when Purge opens"),
+                title: String(localized: "Scan when Purgier opens"),
                 caption: scansOnOpen ? nil : String(localized: "Each category scans when you open its tab."),
                 info: String(localized: """
-                    When this is off, Purge opens with the results of your last scan. The menu bar \
+                    When this is off, Purgier opens with the results of your last scan. The menu bar \
                     icon scans when you click it, and Scan Everything still scans every category. \
                     Scheduled cleans don't change.
                     """),
@@ -255,9 +255,9 @@ struct SettingsView: View {
             settingsPickerRow(
                 title: String(localized: "Language"),
                 info: String(localized: """
-                    Changes the language of Purge only. It's the same setting as Purge's \
+                    Changes the language of Purgier only. It's the same setting as Purgier's \
                     entry under Language & Region > Applications in System Settings. \
-                    Purge's layout runs right to left for Arabic only when your Mac itself uses Arabic.
+                    Purgier's layout runs right to left for Arabic only when your Mac itself uses Arabic.
                     """),
                 status: languageStatus,
                 selection: Binding(
@@ -277,7 +277,7 @@ struct SettingsView: View {
         guard language.needsRelaunch else { return nil }
         let name = AppLanguagePreference.nativeName(of: language.resolvedLanguage)
         return SettingsRowStatus(
-            text: String(localized: "Relaunch Purge to switch to \(name)."),
+            text: String(localized: "Relaunch Purgier to switch to \(name)."),
             tint: AppColors.statusCheckText,
             actionTitle: String(localized: "Relaunch Now"),
             isActionDisabled: store.isReviewingOrCleaning || store.isAnyScanRunning,
@@ -369,7 +369,7 @@ struct SettingsView: View {
                 settingsToggleRow(
                     title: String(localized: "Show pull requests from GitHub"),
                     caption: String(
-                        localized: "Marks each git worktree merged, closed or still open. Purge asks GitHub with your GitHub CLI (gh), which sends GitHub the names of your repositories."
+                        localized: "Marks each git worktree merged, closed or still open. Purgier asks GitHub with your GitHub CLI (gh), which sends GitHub the names of your repositories."
                     ),
                     isOn: $showsPullRequestsFromGitHub
                 )
@@ -411,13 +411,13 @@ struct SettingsView: View {
     private func autoCleanCaption(referenceDate: Date) -> String {
         guard prefs.isEnabled else {
             guard prefs.firstCleanApproved else {
-                return String(localized: "Moves Safe items to the Trash on a schedule. The first time, Purge lists them and waits for you.")
+                return String(localized: "Moves Safe items to the Trash on a schedule. The first time, Purgier lists them and waits for you.")
             }
             return String(localized: "Moves Safe items to the Trash on a schedule.")
         }
         let next = nextCleanDisplay(referenceDate: referenceDate).primary
         guard prefs.firstCleanApproved else {
-            return String(localized: "Moves Safe items to the Trash. Next: \(next). The first time, Purge lists them and waits for you.")
+            return String(localized: "Moves Safe items to the Trash. Next: \(next). The first time, Purgier lists them and waits for you.")
         }
         return String(localized: "Moves Safe items to the Trash. Next: \(next).")
     }
@@ -451,10 +451,10 @@ struct SettingsView: View {
                     title: String(localized: "Skip build folders in Time Machine"),
                     caption: buildFolderBackupCaption(backup),
                     info: String(localized: """
-                        Purge marks the build folders it finds in your projects, like node_modules, \
+                        Purgier marks the build folders it finds in your projects, like node_modules, \
                         .next and target, so Time Machine skips them. They rebuild from your project \
                         files. While this is on, new ones are marked after each scan. Turning it off \
-                        removes only the marks Purge added. Local snapshots still hold the whole \
+                        removes only the marks Purgier added. Local snapshots still hold the whole \
                         disk, so this doesn't make them smaller.
                         """),
                     warning: buildFolderBackupWarning(backup),
@@ -491,13 +491,13 @@ struct SettingsView: View {
         if let problem = backup.listProblem {
             switch problem {
             case .unreadable:
-                return String(localized: "Purge can’t read its list of marked folders, so it leaves every mark as it is.")
+                return String(localized: "Purgier can’t read its list of marked folders, so it leaves every mark as it is.")
             case .notSaved:
-                return String(localized: "Purge couldn’t save its list of marked folders. Check that your disk has free space.")
+                return String(localized: "Purgier couldn’t save its list of marked folders. Check that your disk has free space.")
             }
         }
         guard backup.failedToClearCount > 0 else { return nil }
-        return String(localized: "Some folders kept their mark. Purge tries again the next time you turn this off.")
+        return String(localized: "Some folders kept their mark. Purgier tries again the next time you turn this off.")
     }
 
     /// "1 file" or "N files", as Cleanup History and Large Files spell them.
@@ -555,7 +555,7 @@ struct SettingsView: View {
             title: String(localized: "Spotlight in project folders"),
             caption: String(localized: """
                 Spotlight indexes every file in these folders, and coding tools rewrite them all day. \
-                Purge can\u{2019}t change Spotlight\u{2019}s settings for you. Click Open Search Privacy, \
+                Purgier can\u{2019}t change Spotlight\u{2019}s settings for you. Click Open Search Privacy, \
                 click Search Privacy in System Settings, then drag the folder from Finder into the list.
                 """),
             onDone: { showSpotlightSheet = false }
@@ -646,7 +646,7 @@ struct SettingsView: View {
             // Named for what it answers, so nobody has to open it to learn what
             // it is for (#99).
             settingsLinkRow(
-                title: String(localized: "Where Purge looks for apps"),
+                title: String(localized: "Where Purgier looks for apps"),
                 caption: String(localized: "Applications, drives you plug in, and folders you add."),
                 value: appFoldersSummary
             ) {
@@ -668,19 +668,22 @@ struct SettingsView: View {
             )
             .onAppear { removedApps.refreshAgentStatus() }
 
-            settingsSectionDivider
+            // The helper trusts only an app signed by an Apple developer team.
+            if PurgeHelperConstants.isAvailable {
+                settingsSectionDivider
 
-            // A switch, like every other setting, so the control never changes shape
-            // between states. Turning it on registers the helper (which then waits on
-            // approval in System Settings); turning it off unregisters it.
-            settingsToggleRow(
-                title: Self.accountIsAdministrator
-                    ? String(localized: "Remove admin-locked apps without a password")
-                    : String(localized: "Remove admin-locked apps"),
-                info: helperCaption,
-                status: helperStatus,
-                isOn: helperEnabledBinding
-            )
+                // A switch, like every other setting, so the control never changes shape
+                // between states. Turning it on registers the helper (which then waits on
+                // approval in System Settings); turning it off unregisters it.
+                settingsToggleRow(
+                    title: Self.accountIsAdministrator
+                        ? String(localized: "Remove admin-locked apps without a password")
+                        : String(localized: "Remove admin-locked apps"),
+                    info: helperCaption,
+                    status: helperStatus,
+                    isOn: helperEnabledBinding
+                )
+            }
         }
     }
 
@@ -728,8 +731,8 @@ struct SettingsView: View {
     private var uninstallGroup: some View {
         settingsGroup("Uninstall") {
             settingsControlRow(
-                title: String(localized: "Uninstall Purge"),
-                caption: String(localized: "Turns off background items and moves Purge to the Trash.")
+                title: String(localized: "Uninstall Purgier"),
+                caption: String(localized: "Turns off background items and moves Purgier to the Trash.")
             ) {
                 Button {
                     store.presentSelfUninstall()
@@ -746,22 +749,24 @@ struct SettingsView: View {
 
     private var updatesAndHistoryGroup: some View {
         settingsGroup("Updates and History") {
-            settingsToggleRow(
-                title: String(localized: "Check for updates automatically"),
-                info: updatesSummary,
-                isOn: automaticUpdateChecksBinding
-            )
+            if PurgeUpdater.hasOwnUpdateFeed {
+                settingsToggleRow(
+                    title: String(localized: "Check for updates automatically"),
+                    info: updatesSummary,
+                    isOn: automaticUpdateChecksBinding
+                )
 
-            settingsSectionDivider
+                settingsSectionDivider
 
-            settingsToggleRow(
-                title: String(localized: "Install updates automatically"),
-                info: automaticInstallSummary,
-                isToggleDisabled: !updater.allowsAutomaticUpdates,
-                isOn: automaticUpdateDownloadsBinding
-            )
+                settingsToggleRow(
+                    title: String(localized: "Install updates automatically"),
+                    info: automaticInstallSummary,
+                    isToggleDisabled: !updater.allowsAutomaticUpdates,
+                    isOn: automaticUpdateDownloadsBinding
+                )
 
-            settingsSectionDivider
+                settingsSectionDivider
+            }
 
             // Ticks each minute so "Today" turns into "Yesterday" past midnight.
             TimelineView(.periodic(from: Date(), by: 60)) { context in
@@ -848,13 +853,13 @@ struct SettingsView: View {
             return String(localized: "Auto-clean is off, so nothing ran. Turn it on and try again.")
         }
         if summary.skippedForAnotherClean {
-            return String(localized: "Purge is already cleaning, or a review is open. Wait for it to finish, then try again.")
+            return String(localized: "Purgier is already cleaning, or a review is open. Wait for it to finish, then try again.")
         }
         if summary.failed {
             return String(localized: "The clean couldn't finish, so nothing was moved. Try again in a moment.")
         }
         if summary.movedNothingWithCacheInUse {
-            return String(localized: "Nothing moved. Something safe to clean was in use, or Purge couldn't check it.")
+            return String(localized: "Nothing moved. Something safe to clean was in use, or Purgier couldn't check it.")
         }
         if summary.deletedCount == 0 {
             return String(localized: """
@@ -924,8 +929,8 @@ struct SettingsView: View {
     /// since a sheet's state can't be set from outside.
     func appFoldersSheet(listing: AppFolderListing) -> some View {
         settingsSheet(
-            title: String(localized: "Where Purge looks for apps"),
-            caption: String(localized: "Purge lists apps from these folders. When you plug in a drive, the Applications folder at its top is added for as long as the drive stays connected."),
+            title: String(localized: "Where Purgier looks for apps"),
+            caption: String(localized: "Purgier lists apps from these folders. When you plug in a drive, the Applications folder at its top is added for as long as the drive stays connected."),
             onDone: { showAppFoldersSheet = false }
         ) {
             Button(action: chooseAppFolder) {
@@ -967,7 +972,7 @@ struct SettingsView: View {
     func scanFoldersSheet(entries: [ScanFolders.Entry]) -> some View {
         settingsSheet(
             title: String(localized: "Other folders to scan"),
-            caption: String(localized: "Purge already scans your home folders. Add an external drive or another folder to scan it too."),
+            caption: String(localized: "Purgier already scans your home folders. Add an external drive or another folder to scan it too."),
             onDone: { showScanFoldersSheet = false }
         ) {
             Button(action: chooseScanFolder) {
@@ -1096,14 +1101,14 @@ struct SettingsView: View {
     private var helperCaption: String {
         let caption = String(localized: """
         Some apps are installed under an administrator and can't be moved to the Trash on their \
-        own, and neither can the files a finished macOS update leaves behind. Purge asks you to \
+        own, and neither can the files a finished macOS update leaves behind. Purgier asks you to \
         enable its secure removal helper only when something needs it. Items still go to the \
         Trash, and you can turn it off here at any time.
         """)
         // A standard account is asked for an administrator's password on every
         // removal, so the switch can't promise "without a password" (#314).
         guard !Self.accountIsAdministrator else { return caption }
-        return caption + " " + String(localized: "Your account isn't an administrator, so Purge asks for an administrator's name and password each time.")
+        return caption + " " + String(localized: "Your account isn't an administrator, so Purgier asks for an administrator's name and password each time.")
     }
 
     /// The switch reads on for both `.on` and `.awaitingApproval`: once the user asks
@@ -1125,7 +1130,7 @@ struct SettingsView: View {
         case .failed:
             return String(localized: "Setup didn't complete. Turn it on again to retry.")
         case .off:
-            return String(localized: "Off. Purge will ask for approval the first time an app needs it.")
+            return String(localized: "Off. Purgier will ask for approval the first time an app needs it.")
         }
     }
 
@@ -1171,10 +1176,10 @@ struct SettingsView: View {
 
     private var finderServiceCaption: String {
         String(localized: """
-        Right-click an app in Finder and choose Uninstall with Purge. Purge opens \
+        Right-click an app in Finder and choose Uninstall with Purgier. Purgier opens \
         with that app and everything it left behind, ready to review. macOS keeps \
         this off until you turn it on here, or under System Settings > Keyboard > \
-        Keyboard Shortcuts > Services. Dropping an app on Purge's Dock icon does \
+        Keyboard Shortcuts > Services. Dropping an app on Purgier's Dock icon does \
         the same and needs no setup.
         """)
     }
@@ -1182,7 +1187,7 @@ struct SettingsView: View {
     private var deletedAppsCaption: String {
         String(localized: """
         When an app leaves one of its folders, like dragging it to the Trash in Finder, \
-        Purge opens with the files it left behind, even if Purge was quit. Nothing \
+        Purgier opens with the files it left behind, even if Purgier was quit. Nothing \
         moves until you confirm. A small background watcher stays on while this is \
         enabled; you can turn it off here at any time.
         """)
@@ -1191,16 +1196,16 @@ struct SettingsView: View {
     private func deletedAppsStatusMessage(_ health: WatcherHealth) -> String {
         switch health {
         case .off:
-            return String(localized: "Off. Apps deleted outside Purge are not noticed.")
+            return String(localized: "Off. Apps deleted outside Purgier are not noticed.")
         case .checking:
             return String(localized: "Checking the background watcher.")
         case .running:
-            return String(localized: "On. Purge is watching for deleted apps.")
+            return String(localized: "On. Purgier is watching for deleted apps.")
         case .notRunning:
             // A restart that does not stick means something outside Purge stops
             // the watcher, so point at the switch macOS keeps for it.
             return (health.problemMessage ?? "")
-                + String(localized: " If it stops again, check that Purge is switched on under Login Items in System Settings.")
+                + String(localized: " If it stops again, check that Purgier is switched on under Login Items in System Settings.")
         case .needsApproval, .failedToStart:
             return health.problemMessage ?? ""
         }
@@ -1208,15 +1213,15 @@ struct SettingsView: View {
 
     private var updatesSummary: String {
         String(localized: """
-        Purge checks once a day. When automatic installs are off, a new version opens the \
+        Purgier checks once a day. When automatic installs are off, a new version opens the \
         update window. Every download is signature-checked.
         """)
     }
 
     private var automaticInstallSummary: String {
         String(localized: """
-        New versions download in the background and install when Purge quits, or right away \
-        with Restart to Update in the Purge menu. When this is off, nothing is installed \
+        New versions download in the background and install when Purgier quits, or right away \
+        with Restart to Update in the Purgier menu. When this is off, nothing is installed \
         without your confirmation.
         """)
     }
@@ -1373,7 +1378,7 @@ struct SettingsView: View {
         Task {
             let saved = await Task.detached(priority: .userInitiated) { AppFolders.remove(path: row.path) }.value
             if !saved {
-                appFolderAlertTitle = String(localized: "Purge can\u{2019}t remove that folder")
+                appFolderAlertTitle = String(localized: "Purgier can\u{2019}t remove that folder")
                 appFolderMessage = AppFolderAdding.saveFailedMessage
             }
             await reloadAppFolders()
@@ -1411,7 +1416,7 @@ struct SettingsView: View {
         Task {
             let saved = await Task.detached(priority: .userInitiated) { ScanFolders.remove(path: entry.path) }.value
             if !saved {
-                scanFolderAlertTitle = String(localized: "Purge can\u{2019}t remove that folder")
+                scanFolderAlertTitle = String(localized: "Purgier can\u{2019}t remove that folder")
                 scanFolderMessage = AppFolderAdding.saveFailedMessage
             }
             await reloadScanFolders()
@@ -1462,7 +1467,7 @@ struct SettingsView: View {
             excludedSizeText(String(localized: "Not found"))
         case .unmeasurable:
             excludedSizeText(String(localized: "Can\u{2019}t measure"))
-                .help("Purge couldn\u{2019}t read this folder to measure it. It\u{2019}s still excluded.")
+                .help("Purgier couldn\u{2019}t read this folder to measure it. It\u{2019}s still excluded.")
         case nil:
             SkeletonBar(width: 56, height: 12)
                 .shimmering()
@@ -1532,7 +1537,7 @@ struct SettingsView: View {
         panel.canCreateDirectories = false
         panel.directoryURL = FileManager.default.homeDirectoryForCurrentUser
         panel.prompt = String(localized: "Exclude")
-        panel.message = String(localized: "Purge won\u{2019}t scan or clean anything inside the folders you choose.")
+        panel.message = String(localized: "Purgier won\u{2019}t scan or clean anything inside the folders you choose.")
         panel.begin { response in
             guard response == .OK else { return }
             store.excludeFoldersFromScans(panel.urls)
@@ -1800,7 +1805,7 @@ struct SettingsView: View {
     /// actual work is never deleted" and never named the Trash (#191).
     static func scheduleSummary(every: String) -> String {
         String(localized: """
-        \(every), Purge moves what Clean Safe Items would take to the Trash: Safe caches and \
+        \(every), Purgier moves what Clean Safe Items would take to the Trash: Safe caches and \
         Dev Tools items, and build and dependency folders, such as node_modules, in projects you \
         haven't used for a while. It never takes anything marked Check First, and you can put it \
         all back until you empty the Trash.

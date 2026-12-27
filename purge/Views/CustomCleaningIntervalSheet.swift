@@ -44,7 +44,7 @@ struct CustomCleaningIntervalSheet: View {
                     .font(AppStyle.Typography.pageTitle)
                     .foregroundStyle(AppColors.textPrimary)
 
-                Text("Pick your own interval. Purge will quietly clean the same safe items on that rhythm.")
+                Text("Pick your own interval. Purgier will quietly clean the same safe items on that rhythm.")
                     .font(AppStyle.Typography.callout)
                     .foregroundStyle(AppColors.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)

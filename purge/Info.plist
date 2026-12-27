@@ -21,10 +21,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>io.getpurge.app</string>
+			<string>io.github.grazysmash.purgier</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>purge</string>
+				<string>purgier</string>
 			</array>
 		</dict>
 	</array>
@@ -34,12 +34,12 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>Uninstall with Purge</string>
+				<string>Uninstall with Purgier</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>uninstallWithPurge</string>
 			<key>NSPortName</key>
-			<string>Purge</string>
+			<string>Purgier</string>
 			<key>NSSendFileTypes</key>
 			<array>
 				<string>com.apple.application-bundle</string>
@@ -47,13 +47,9 @@
 		</dict>
 	</array>
 	<key>SUEnableAutomaticChecks</key>
-	<true/>
+	<false/>
 	<key>SUEnableSystemProfiling</key>
 	<false/>
-	<key>SUFeedURL</key>
-	<string>https://updates.purgemac.com/appcast.xml</string>
-	<key>SUPublicEDKey</key>
-	<string>rkjBm25Uagl/vCfXNQ5DtKZSBhO8EDt29ucUJhF98qI=</string>
 	<key>SUScheduledCheckInterval</key>
 	<integer>86400</integer>
 </dict>

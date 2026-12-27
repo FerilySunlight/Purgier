@@ -10,7 +10,7 @@ struct ScanForJunkIntent: AppIntent {
     /// these keywords, so "free up space", "storage full" or "how much can I
     /// free" all find it.
     static let description = IntentDescription(
-        "Opens Purge on the Overview, scans for junk, and says how much is safe to clean in App Caches and Dev Tools. Nothing is cleaned until you confirm in Purge.",
+        "Opens Purgier on the Overview, scans for junk, and says how much is safe to clean in App Caches and Dev Tools. Nothing is cleaned until you confirm in Purgier.",
         searchKeywords: [
             // Words that name the junk go to Clean Safe Junk; this keeps the
             // ones that only ask how things stand, and the vague cleaning ones
@@ -46,9 +46,9 @@ extension IntentRouter.ScanOutcome {
     var dialog: String {
         switch self {
         case .needsSetup:
-            return String(localized: "Finish setting up Purge first.")
+            return String(localized: "Finish setting up Purgier first.")
         case .busyCleaning:
-            return String(localized: "Purge is cleaning right now. Scan again when it's done.")
+            return String(localized: "Purgier is cleaning right now. Scan again when it's done.")
         case .scanned(let bytes) where bytes > 0:
             return String(localized: "Found \(formatBytes(bytes)) of junk that's safe to clean.")
         case .scanned:

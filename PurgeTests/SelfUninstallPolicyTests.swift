@@ -5,9 +5,9 @@ import Testing
 /// The gate for Uninstall Purge (#330): the one place Purge moves its own files.
 /// Only this copy of Purge, as a real writable bundle, and only Purge's own data
 /// folders by exact path.
-@Suite("Uninstall Purge gate")
+@Suite("Uninstall Purgier gate")
 struct SelfUninstallPolicyTests {
-    private static let id = "io.getpurge.app"
+    private static let id = "io.github.grazysmash.purgier"
 
     private static func facts(
         path: String = "/Applications/Purge.app",
@@ -97,7 +97,7 @@ struct SelfUninstallPolicyTests {
         let folder = FileManager.default.temporaryDirectory
             .appendingPathComponent("purge-self-uninstall-\(UUID().uuidString)", isDirectory: true)
         defer { try? FileManager.default.removeItem(at: folder) }
-        let app = folder.appendingPathComponent("Purge.app", isDirectory: true)
+        let app = folder.appendingPathComponent("Purgier.app", isDirectory: true)
         try FileManager.default.createDirectory(at: app, withIntermediateDirectories: true)
 
         let facts = SelfUninstallPolicy.readFacts(of: app)
@@ -115,7 +115,7 @@ struct SelfUninstallPolicyTests {
         defer { try? FileManager.default.removeItem(at: folder) }
         let real = folder.appendingPathComponent("Real.app", isDirectory: true)
         try FileManager.default.createDirectory(at: real, withIntermediateDirectories: true)
-        let link = folder.appendingPathComponent("Purge.app")
+        let link = folder.appendingPathComponent("Purgier.app")
         try FileManager.default.createSymbolicLink(at: link, withDestinationURL: real)
 
         let facts = SelfUninstallPolicy.readFacts(of: link)
@@ -136,9 +136,9 @@ struct SelfUninstallPolicyTests {
     @Test func onlyPurgesOwnDataFoldersAreAccepted() {
         let folders = SelfUninstallPolicy.dataFolders(home: Self.home, bundleIdentifier: Self.id).map(\.path)
         #expect(folders == [
-            "/Users/me/Library/Application Support/io.getpurge.app",
-            "/Users/me/Library/Caches/io.getpurge.app",
-            "/Users/me/Library/HTTPStorages/io.getpurge.app"
+            "/Users/me/Library/Application Support/io.github.grazysmash.purgier",
+            "/Users/me/Library/Caches/io.github.grazysmash.purgier",
+            "/Users/me/Library/HTTPStorages/io.github.grazysmash.purgier"
         ])
         for path in folders {
             #expect(SelfUninstallPolicy.isOwnDataFolder(URL(fileURLWithPath: path), home: Self.home, bundleIdentifier: Self.id))
@@ -148,14 +148,14 @@ struct SelfUninstallPolicyTests {
     @Test func foldersInsideBesideOrAboveAreRefused() {
         let refused = [
             "/Users/me/Library/Application Support",
-            "/Users/me/Library/Application Support/io.getpurge.app/ledger",
-            "/Users/me/Library/Application Support/io.getpurge.app.other",
+            "/Users/me/Library/Application Support/io.github.grazysmash.purgier/ledger",
+            "/Users/me/Library/Application Support/io.github.grazysmash.purgier.other",
             "/Users/me/Library/Caches",
             "/Users/me/Library/Caches/com.example.other",
             "/Users/me/Library",
             "/Users/me",
-            "/Users/other/Library/Caches/io.getpurge.app",
-            "/Users/me/Library/Caches/io.getpurge.app/../com.apple.Safari"
+            "/Users/other/Library/Caches/io.github.grazysmash.purgier",
+            "/Users/me/Library/Caches/io.github.grazysmash.purgier/../com.apple.Safari"
         ]
         for path in refused {
             #expect(!SelfUninstallPolicy.isOwnDataFolder(URL(fileURLWithPath: path), home: Self.home, bundleIdentifier: Self.id), "\(path)")
@@ -170,7 +170,7 @@ struct SelfUninstallPolicyTests {
     }
 
     @Test func onlyReverseDNSBundleIdentifiersAreAccepted() {
-        for good in ["io.getpurge.app", "io.getpurge.app.e2e190", "com.example-1.a"] {
+        for good in ["io.github.grazysmash.purgier", "io.github.grazysmash.purgier.e2e190", "com.example-1.a"] {
             #expect(SelfUninstallPolicy.isValidBundleIdentifier(good), "\(good)")
         }
         for bad in ["", ".", "..", "io", "io..app", ".io.app", "io.app.", "io/app.x", "io.app/..", "io.ap p", "io.äpp"] {
@@ -188,19 +188,19 @@ struct SelfUninstallPolicyTests {
     }
 
     @Test func aDevBuildLeavesTheSharedApplicationSupportFolderAlone() {
-        let dev = "io.getpurge.app.shots"
+        let dev = "io.github.grazysmash.purgier.shots"
         let folders = SelfUninstallPolicy.dataFolders(home: Self.home, bundleIdentifier: dev).map(\.path)
         #expect(folders == [
-            "/Users/me/Library/Caches/io.getpurge.app.shots",
-            "/Users/me/Library/HTTPStorages/io.getpurge.app.shots"
+            "/Users/me/Library/Caches/io.github.grazysmash.purgier.shots",
+            "/Users/me/Library/HTTPStorages/io.github.grazysmash.purgier.shots"
         ])
-        let shared = URL(fileURLWithPath: "/Users/me/Library/Application Support/io.getpurge.app")
+        let shared = URL(fileURLWithPath: "/Users/me/Library/Application Support/io.github.grazysmash.purgier")
         #expect(!SelfUninstallPolicy.isOwnDataFolder(shared, home: Self.home, bundleIdentifier: dev))
     }
 
     @Test func preferencesFileIsNamedForTheBundle() {
         #expect(SelfUninstallPolicy.preferencesFile(home: Self.home, bundleIdentifier: Self.id).path
-            == "/Users/me/Library/Preferences/io.getpurge.app.plist")
+            == "/Users/me/Library/Preferences/io.github.grazysmash.purgier.plist")
     }
 
     // MARK: Other copies
@@ -247,14 +247,14 @@ struct SelfUninstallPolicyTests {
         SelfUninstallPolicy.moveAllOrNothing(items, trash: bin.trash, copy: bin.copy, putBack: bin.putBack)
     }
 
-    private static let support = URL(fileURLWithPath: "/Users/me/Library/Application Support/io.getpurge.app")
-    private static let caches = URL(fileURLWithPath: "/Users/me/Library/Caches/io.getpurge.app.c")
-    private static let prefs = URL(fileURLWithPath: "/Users/me/Library/Preferences/io.getpurge.app.plist")
+    private static let support = URL(fileURLWithPath: "/Users/me/Library/Application Support/io.github.grazysmash.purgier")
+    private static let caches = URL(fileURLWithPath: "/Users/me/Library/Caches/io.github.grazysmash.purgier.c")
+    private static let prefs = URL(fileURLWithPath: "/Users/me/Library/Preferences/io.github.grazysmash.purgier.plist")
 
     @Test func everythingMovesWhenNothingFails() {
         let bin = FakeBin()
         #expect(Self.run(bin, [.folder(Self.support), .folder(Self.caches), .copyOf(Self.prefs)]) == .moved)
-        #expect(bin.trashed.map(\.lastPathComponent) == ["io.getpurge.app", "io.getpurge.app.c", "io.getpurge.app.plist"])
+        #expect(bin.trashed.map(\.lastPathComponent) == ["io.github.grazysmash.purgier", "io.github.grazysmash.purgier.c", "io.github.grazysmash.purgier.plist"])
         // The preferences went as a copy; the original was never trashed.
         #expect(!bin.trashed.contains(Self.prefs))
         #expect(bin.putBack.isEmpty)
@@ -262,28 +262,28 @@ struct SelfUninstallPolicyTests {
 
     @Test func aLaterFailurePutsBackWhatAlreadyMoved() {
         let bin = FakeBin()
-        bin.failTrashing = ["io.getpurge.app.c"]
+        bin.failTrashing = ["io.github.grazysmash.purgier.c"]
         #expect(Self.run(bin, [.folder(Self.support), .folder(Self.caches), .copyOf(Self.prefs)]) == .failed)
         #expect(bin.putBack == [Self.support])
     }
 
     @Test func aFailedCopyPutsTheFoldersBack() {
         let bin = FakeBin()
-        bin.failTrashing = ["io.getpurge.app.plist"]
+        bin.failTrashing = ["io.github.grazysmash.purgier.plist"]
         #expect(Self.run(bin, [.folder(Self.support), .folder(Self.caches), .copyOf(Self.prefs)]) == .failed)
         #expect(bin.putBack == [Self.caches, Self.support])
     }
 
     @Test func whatCannotBePutBackIsReportedAsSplit() {
         let bin = FakeBin()
-        bin.failTrashing = ["io.getpurge.app.c"]
+        bin.failTrashing = ["io.github.grazysmash.purgier.c"]
         bin.failPutBack = true
         #expect(Self.run(bin, [.folder(Self.support), .folder(Self.caches)]) == .failedPartly)
     }
 
     @Test func aFirstFailureMovesNothing() {
         let bin = FakeBin()
-        bin.failTrashing = ["io.getpurge.app"]
+        bin.failTrashing = ["io.github.grazysmash.purgier"]
         #expect(Self.run(bin, [.folder(Self.support), .folder(Self.caches)]) == .failed)
         #expect(bin.trashed.isEmpty)
         #expect(bin.putBack.isEmpty)
@@ -292,7 +292,7 @@ struct SelfUninstallPolicyTests {
     // MARK: Uninstaller search
 
     @Test func searchingForPurgeInTheUninstallerIsRecognised() {
-        #expect(UninstallView.searchesForPurge("purge"))
+        #expect(UninstallView.searchesForPurge("purgier"))
         #expect(UninstallView.searchesForPurge("Pur"))
         #expect(UninstallView.searchesForPurge("  PU "))
         #expect(!UninstallView.searchesForPurge("p"))

@@ -63,19 +63,19 @@ nonisolated struct AppFolderListing: Equatable, Sendable {
         case .tooBroad:
             String(localized: "Choose the folder that holds your apps, not your home folder or a whole drive.")
         case .insideLibraryOrBundle:
-            String(localized: "Purge doesn't look for apps in Library, in hidden folders, or inside other apps.")
+            String(localized: "Purgier doesn't look for apps in Library, in hidden folders, or inside other apps.")
         case .throughLink:
             String(localized: "That folder is reached through an alias or link. Choose the folder it leads to.")
         case .notOnWritableLocalDisk:
-            String(localized: "Purge only lists apps on drives attached to this Mac that it can move files on, not network or read-only drives.")
+            String(localized: "Purgier only lists apps on drives attached to this Mac that it can move files on, not network or read-only drives.")
         case .holdsWholeDisk:
             String(localized: "That folder holds a copy of a Mac or of a home folder, or is inside one. Choose a folder with apps you use.")
         case .syncs:
             String(localized: "That folder syncs with iCloud Drive or another service, so moving an app from it to the Trash would remove it from your other devices too.")
         case .alreadyIncluded:
-            String(localized: "Purge already looks in that folder.")
+            String(localized: "Purgier already looks in that folder.")
         case .holdsAnotherFolder:
-            String(localized: "That folder holds one Purge already looks in. Remove that one first.")
+            String(localized: "That folder holds one Purgier already looks in. Remove that one first.")
         }
     }
 }

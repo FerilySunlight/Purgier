@@ -69,7 +69,7 @@ nonisolated enum SelfUninstallPolicy {
     // MARK: Data
 
     /// The released app's bundle ID, which names the Application Support folder.
-    static let releasedBundleIdentifier = "io.getpurge.app"
+    static let releasedBundleIdentifier = "io.github.grazysmash.purgier"
 
     /// Purge's own folders, moved only when the user ticks the box. The caches
     /// and web storage folders are named after the running bundle. Application

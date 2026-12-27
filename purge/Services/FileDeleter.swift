@@ -529,7 +529,7 @@ nonisolated final class FileDeleter: Sendable {
                         isUserVisible: true
                     ))
                 case .failed(let reason):
-                    NSLog("Purge: failed to delete simulator runtime %@ — %@", runtimeID, reason)
+                    NSLog("Purgier: failed to delete simulator runtime %@ — %@", runtimeID, reason)
                     failedItems.append(FailedDeletionItem(
                         path: url.path,
                         displayName: friendlyTitle,
@@ -1779,10 +1779,10 @@ nonisolated final class FileDeleter: Sendable {
             path: path,
             fullDiskAccessGranted: knownFullDiskAccess(cachedIn: &fullDiskAccess)
         ) else {
-            NSLog("Purge: item already gone, skipping %@", path)
+            NSLog("Purgier: item already gone, skipping %@", path)
             return
         }
-        NSLog("Purge: failed to delete %@ — %@", path, error.localizedDescription)
+        NSLog("Purgier: failed to delete %@ — %@", path, error.localizedDescription)
         failedItems.append(FailedDeletionItem(
             path: path,
             displayName: displayName,

@@ -376,7 +376,7 @@ nonisolated enum CoworkVMImageScanPolicy {
         case .inUse:
             return String(localized: "Something is using Claude's VM disk, so it can't be removed. Scan again once it closes.")
         case .cannotCheck:
-            return String(localized: "Purge couldn't check whether Claude's VM disk is in use, so it left it alone. Scan again in a moment.")
+            return String(localized: "Purgier couldn't check whether Claude's VM disk is in use, so it left it alone. Scan again in a moment.")
         }
     }
 }

@@ -1106,10 +1106,10 @@
 			<string>%lld عنصر</string>
 		</dict>
 	</dict>
-	<key>Purge kept %lld items to stay on the safe side.</key>
+	<key>Purgier kept %lld items to stay on the safe side.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
-		<string>أبقى Purge على %#@n@ احتياطًا للأمان.</string>
+		<string>أبقى Purgier على %#@n@ احتياطًا للأمان.</string>
 		<key>n</key>
 		<dict>
 			<key>NSStringFormatSpecTypeKey</key>

@@ -12,7 +12,7 @@ enum LargeFileMoveFolderPanel {
         panel.allowsMultipleSelection = false
         panel.canCreateDirectories = true
         panel.prompt = String(localized: "Move Here")
-        panel.message = String(localized: "Choose a folder on another drive. Purge copies the files there, checks each copy, then moves the originals to the Trash.")
+        panel.message = String(localized: "Choose a folder on another drive. Purgier copies the files there, checks each copy, then moves the originals to the Trash.")
         if let start { panel.directoryURL = start }
         let response = await panel.begin()
         guard response == .OK else { return nil }
@@ -197,7 +197,7 @@ private struct LargeFileMoveReview: View {
                 }
                 RemovalNotice(
                     tone: .info,
-                    lead: String(localized: "Purge copies each file, checks that the copy matches, then moves the original to the Trash. If the drive is unplugged or fills up, the original stays on this Mac."),
+                    lead: String(localized: "Purgier copies each file, checks that the copy matches, then moves the original to the Trash. If the drive is unplugged or fills up, the original stays on this Mac."),
                     detail: leftOutNote
                 )
             }

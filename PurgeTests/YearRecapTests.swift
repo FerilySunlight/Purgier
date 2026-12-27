@@ -550,12 +550,12 @@ struct YearRecapTests {
 
     @Test
     func thePostCarriesItsTextAndPurgesWebsite() throws {
-        let url = try #require(YearRecapShareImage.postURL(text: "Cleared 725 GB of junk off my Mac in 2026 with Purge."))
+        let url = try #require(YearRecapShareImage.postURL(text: "Cleared 725 GB of junk off my Mac in 2026 with Purgier."))
         let items = try #require(URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems)
         #expect(url.host == "x.com")
         // The website is in the text, two empty lines below the sentence.
         #expect(items.first { $0.name == "text" }?.value
-            == "Cleared 725 GB of junk off my Mac in 2026 with Purge.\n\n\nhttps://purgemac.com")
+            == "Cleared 725 GB of junk off my Mac in 2026 with Purgier.\n\n\nhttps://github.com/GrazySmash/Purgier")
         #expect(items.count == 1)
     }
 
@@ -855,11 +855,11 @@ struct YearRecapTests {
     }
 
     @Test
-    func thanksOnlyInTheFirstYear() {
+    func noThanksNoteInAFork() {
         let first = Self.heavyRecap()
         #expect(first.year == YearRecap.firstYear())
-        #expect(YearRecapView.showsThanks(for: first))
-        #expect(YearRecapView.screenCount(for: first) == first.facts.count + 3)
+        #expect(!YearRecapView.showsThanks(for: first))
+        #expect(YearRecapView.screenCount(for: first) == first.facts.count + 2)
         let later = YearRecap.compute(year: 2027, sessions: [], calendar: Self.utc)
         #expect(!YearRecapView.showsThanks(for: later))
         #expect(YearRecapView.screenCount(for: later) == later.facts.count + 2)

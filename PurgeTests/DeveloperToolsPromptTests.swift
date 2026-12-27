@@ -241,7 +241,7 @@ struct DeveloperToolsPromptTests {
         process.executableURL = URL(fileURLWithPath: "/usr/bin/git")
         process.arguments = [
             "-C", folder.path,
-            "-c", "user.name=Purge Tests",
+            "-c", "user.name=Purgier Tests",
             "-c", "user.email=tests@purge.invalid",
             "-c", "commit.gpgsign=false",
             "-c", "core.hooksPath=/dev/null",

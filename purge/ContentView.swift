@@ -378,6 +378,8 @@ struct ContentView: View {
                     ForEach(PurgeStore.Tab.cleanTabs) { navRow($0) }
                     sidebarSectionLabel("Review")
                     ForEach(PurgeStore.Tab.reviewTabs) { navRow($0) }
+                    sidebarSectionLabel("Find")
+                    ForEach(PurgeStore.Tab.findTabs) { navRow($0) }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -449,7 +451,7 @@ struct ContentView: View {
         case .devTools: categories = [.devTools]
         case .largeFiles: categories = [.largeFiles]
         case .uninstaller: categories = [.apps, .leftovers]
-        case .overview, .settings, .about: return .none
+        case .overview, .fileSearch, .settings, .about: return .none
         }
         let phases = categories.map(store.overviewPhase(for:))
         // The Uninstaller covers two scans. Once one is redone and the other still
@@ -508,6 +510,9 @@ struct ContentView: View {
             largeFilesTabBody
         case .uninstaller:
             uninstallerTabBody
+        case .fileSearch:
+            FileSearchView(isVisible: isLifecycleActive)
+                .underDetailPageHeader()
         case .settings:
             settingsTabBody
         }
@@ -787,6 +792,9 @@ struct ContentView: View {
                 )
             }
             return saved ?? uninstallerPageSubtitle
+        case .fileSearch:
+            // The count sits under the list, where it can change every second.
+            return nil
         case .settings:
             return nil
         case .about:

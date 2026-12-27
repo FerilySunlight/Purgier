@@ -310,7 +310,7 @@ extension AppleIntelligenceRecoveryPlanner.Source {
         case .alias(let alias): return "usage alias \(alias)"
         case .byName(let count): return "\(count) models by name"
         case .otherLanguage(let count): return "\(count) models of an earlier Siri language left out"
-        case .catalog: return "Purge's built-in list"
+        case .catalog: return "Purgier's built-in list"
         }
     }
 }

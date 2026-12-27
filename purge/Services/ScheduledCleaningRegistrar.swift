@@ -366,8 +366,8 @@ final class ScheduledCleaningRegistrar: ObservableObject {
         let content = UNMutableNotificationContent()
         content.title = String(localized: "Scheduled cleanup due")
         content.body = prefs.firstCleanApproved
-            ? String(localized: "Open Purge when you’re ready — safe items clear automatically soon after launch.")
-            : String(localized: "Open Purge to see what your first scheduled clean would move to the Trash. Nothing moves until you approve it.")
+            ? String(localized: "Open Purgier when you’re ready — safe items clear automatically soon after launch.")
+            : String(localized: "Open Purgier to see what your first scheduled clean would move to the Trash. Nothing moves until you approve it.")
         content.sound = .default
 
         // One-shot reminder anchored to the canonical next-clean date. Re-armed by

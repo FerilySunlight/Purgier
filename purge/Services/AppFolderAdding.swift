@@ -16,7 +16,7 @@ enum AppFolderAdding {
         panel.canCreateDirectories = false
         panel.directoryURL = directory ?? URL(fileURLWithPath: "/Volumes", isDirectory: true)
         panel.prompt = String(localized: "Add")
-        panel.message = String(localized: "Choose a folder that holds apps. Purge lists every app inside it in the App Uninstaller.")
+        panel.message = String(localized: "Choose a folder that holds apps. Purgier lists every app inside it in the App Uninstaller.")
         panel.begin { response in
             guard response == .OK, let folder = panel.url else { return }
             add(folder)
@@ -34,10 +34,10 @@ enum AppFolderAdding {
     }
 
     static var saveFailedMessage: String {
-        String(localized: "Purge couldn\u{2019}t save the folder list. Try again.")
+        String(localized: "Purgier couldn\u{2019}t save the folder list. Try again.")
     }
 
     static var refusalTitle: String {
-        String(localized: "Purge can\u{2019}t add that folder")
+        String(localized: "Purgier can\u{2019}t add that folder")
     }
 }

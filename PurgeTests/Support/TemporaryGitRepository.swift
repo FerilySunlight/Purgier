@@ -81,7 +81,7 @@ struct TemporaryGitRepository {
         process.executableURL = URL(fileURLWithPath: "/usr/bin/git")
         process.arguments = [
             "-C", (directory ?? repo).path,
-            "-c", "user.name=Purge Tests",
+            "-c", "user.name=Purgier Tests",
             "-c", "user.email=tests@purge.invalid",
             "-c", "commit.gpgsign=false",
             "-c", "init.defaultBranch=main",

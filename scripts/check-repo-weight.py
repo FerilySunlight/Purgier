@@ -4,8 +4,8 @@
 Every file ever committed stays in the history, so every full clone and fork
 downloads it for good. Removing a file later only lightens shallow checkouts,
 like CI's. By November 2026, 991 PR screenshots in
-docs/screenshots/ had added 163 MB in three months. PR screenshots now go to
-jithin-sabu/purge-screenshots through scripts/publish-screenshots.sh.
+docs/screenshots/ had added 163 MB in three months. PR screenshots go in
+the PR description.
 
 This reads the git index (what is committed or staged, which is what CI
 checks out), not the working tree, and fails on:
@@ -50,11 +50,9 @@ MAX_FILE = 1024 * 1024
 
 # Big files we need, each with the reason. Add one only when it can't be smaller.
 ALLOWED_LARGE = {
-    "Assets/dmg/VolumeIcon.icns": "the DMG volume icon; an .icns holds every size up to 1024 px",
-    "bin/sign_update": "Sparkle's signing tool, run by the release scripts",
 }
 
-SCREENSHOT_HINT = "Publish PR shots with scripts/publish-screenshots.sh and link them in the PR."
+SCREENSHOT_HINT = "Drag PR shots into the PR description."
 
 
 def tracked_files():

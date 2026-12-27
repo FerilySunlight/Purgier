@@ -100,7 +100,7 @@ struct ExternalUninstallRequestTests {
         #expect(refusal.detail.contains("Luminar Neo"))
     }
 
-    @Test("Add Folder is offered only for a folder Purge would take (#99)")
+    @Test("Add Folder is offered only for a folder Purgier would take (#99)")
     func addFolderOfferedOnlyWhenAllowed() throws {
         let base = FileManager.default.temporaryDirectory
             .appendingPathComponent("purge-offer-\(UUID().uuidString)", isDirectory: true)
@@ -169,10 +169,10 @@ struct ExternalUninstallRequestTests {
         #expect(outcome == .appleApp(name: "Safari"))
     }
 
-    @Test("Purge turns itself down even from inside Applications")
+    @Test("Purgier turns itself down even from inside Applications")
     func purgeItself() {
-        let app = applications.appendingPathComponent("Purge.app")
-        #expect(resolve([app], info: info(name: "Purge", bundleID: "io.getpurge.app")) == .purgeItself)
+        let app = applications.appendingPathComponent("Purgier.app")
+        #expect(resolve([app], info: info(name: "Purgier", bundleID: "io.getpurge.app")) == .purgeItself)
     }
 
     @Test("A selection with no app bundle is turned down")

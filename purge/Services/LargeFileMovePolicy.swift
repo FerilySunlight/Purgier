@@ -154,10 +154,10 @@ nonisolated enum LargeFileMovePolicy {
         return lstat(url.path, &info) == 0
     }
 
-    static let missingDestinationKey = "Purge can't find this folder. Pick another one."
+    static let missingDestinationKey = "Purgier can't find this folder. Pick another one."
     static let trashDestinationKey = "This folder is in the Trash. Pick another one."
-    static let readOnlyDestinationKey = "Purge can't write to this folder. Pick another one."
-    static let notLocalDiskKey = "This folder is on a network or virtual drive, so Purge can't be sure the copy is stored. Pick a folder on a drive connected to this Mac."
-    static let unknownSourceDiskKey = "Purge can't tell which disk these files are on, so it can't be sure moving them frees space."
+    static let readOnlyDestinationKey = "Purgier can't write to this folder. Pick another one."
+    static let notLocalDiskKey = "This folder is on a network or virtual drive, so Purgier can't be sure the copy is stored. Pick a folder on a drive connected to this Mac."
+    static let unknownSourceDiskKey = "Purgier can't tell which disk these files are on, so it can't be sure moving them frees space."
     static let sameDiskKey = "This folder is on the same disk as the files, so moving them frees no space. Pick a folder on another drive."
 }

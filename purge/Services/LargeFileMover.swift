@@ -589,18 +589,18 @@ nonisolated final class LargeFileMover: Sendable {
     }
 
     static let stoppedKey = "You stopped the move before this file was done."
-    static let missingKey = "Purge can't find this file anymore."
-    static let notMovableKey = "Purge moves only single files, so this one stays."
-    static let notEligibleKey = "Purge skipped this file for safety, so it stays."
+    static let missingKey = "Purgier can't find this file anymore."
+    static let notMovableKey = "Purgier moves only single files, so this one stays."
+    static let notEligibleKey = "Purgier skipped this file for safety, so it stays."
     static let noSpaceKey = "There isn't enough space on the drive for this file."
-    static let copyFailedKey = "Purge couldn't copy this file to the drive."
+    static let copyFailedKey = "Purgier couldn't copy this file to the drive."
     static let mismatchKey = "The copy on the drive didn't match the original, so the original stays."
-    static let changedKey = "This file changed while Purge copied it, so it stays."
-    static let copyChangedKey = "The copy on the drive changed after Purge checked it, so the original stays."
-    static let copyUnconfirmedKey = "Purge couldn't confirm the copy on the drive, so the original stays."
+    static let changedKey = "This file changed while Purgier copied it, so it stays."
+    static let copyChangedKey = "The copy on the drive changed after Purgier checked it, so the original stays."
+    static let copyUnconfirmedKey = "Purgier couldn't confirm the copy on the drive, so the original stays."
     static let copyGoneKey = "The copy on the drive is gone, so the original stays."
     static let trashFailedKey = "The copy is on the drive, but the original couldn't be moved to the Trash."
-    static let driveGoneKey = "Purge can't reach the folder on the drive. Check that the drive is still connected."
+    static let driveGoneKey = "Purgier can't reach the folder on the drive. Check that the drive is still connected."
     static let openInAppKey = ICloudDownloadRemover.openInAppReasonKey
     static let openCheckUnavailableKey = ICloudDownloadRemover.openCheckUnavailableReasonKey
 }

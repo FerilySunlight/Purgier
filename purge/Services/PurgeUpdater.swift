@@ -58,18 +58,30 @@ final class PurgeUpdater: NSObject, ObservableObject, SPUUpdaterDelegate {
             userDriverDelegate: nil
         )
         automaticallyChecksForUpdates = controller.updater.automaticallyChecksForUpdates
-        controller.updater.publisher(for: \.canCheckForUpdates)
-            .assign(to: &$canCheckForUpdates)
+        if Self.hasOwnUpdateFeed {
+            controller.updater.publisher(for: \.canCheckForUpdates)
+                .assign(to: &$canCheckForUpdates)
+        } else {
+            canCheckForUpdates = true
+        }
         controller.updater.publisher(for: \.automaticallyDownloadsUpdates)
             .assign(to: &$automaticallyDownloadsUpdates)
         controller.updater.publisher(for: \.allowsAutomaticUpdates)
             .assign(to: &$allowsAutomaticUpdates)
     }
 
-    /// False only in the unit-test host. A build run from Xcode checks for
-    /// updates like an installed one.
-    nonisolated static func startsUpdater(environment: [String: String]) -> Bool {
-        !TestHost.isActive(environment: environment)
+    /// Off in this fork: it has no update feed or signing key yet, and the
+    /// original Purge's would replace it with Purge. Until it does, checking for
+    /// updates opens the releases page.
+    nonisolated static let hasOwnUpdateFeed = false
+
+    /// Never in the unit-test host. A build run from Xcode checks for updates
+    /// like an installed one.
+    nonisolated static func startsUpdater(
+        environment: [String: String],
+        hasOwnUpdateFeed: Bool = PurgeUpdater.hasOwnUpdateFeed
+    ) -> Bool {
+        hasOwnUpdateFeed && !TestHost.isActive(environment: environment)
     }
 
     func setAutomaticallyChecksForUpdates(_ enabled: Bool) {
@@ -82,6 +94,10 @@ final class PurgeUpdater: NSObject, ObservableObject, SPUUpdaterDelegate {
     }
 
     func checkForUpdates() {
+        guard Self.hasOwnUpdateFeed else {
+            NSWorkspace.shared.open(AboutView.repoBaseURL.appendingPathComponent("releases"))
+            return
+        }
         guard controller.updater.canCheckForUpdates else { return }
         controller.updater.checkForUpdates()
     }
@@ -94,7 +110,7 @@ final class PurgeUpdater: NSObject, ObservableObject, SPUUpdaterDelegate {
 
     /// The title for the Restart to Update menu items and About row.
     static func restartTitle(forVersion version: String) -> String {
-        String(localized: "Restart to Update to Purge \(version)")
+        String(localized: "Restart to Update to Purgier \(version)")
     }
 
     // MARK: - SPUUpdaterDelegate
@@ -157,7 +173,7 @@ final class PurgeUpdater: NSObject, ObservableObject, SPUUpdaterDelegate {
 /// "No update found" is a normal result, never a failure: Sparkle reports it as
 /// `SUNoUpdateError` after the appcast has loaded.
 nonisolated enum UpdateFeed {
-    static let gitHubFallbackURL = "https://raw.githubusercontent.com/jithin-sabu/purge-app/main/appcast.xml"
+    static let gitHubFallbackURL = "https://raw.githubusercontent.com/GrazySmash/Purgier/main/appcast.xml"
 
     /// True while the next check should use `gitHubFallbackURL`.
     static let fallbackPendingKey = "updates.useGitHubFeedForNextCheck"

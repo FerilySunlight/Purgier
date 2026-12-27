@@ -36,8 +36,8 @@ nonisolated enum ExternalUninstallRequest {
         var refusalWithoutAddingFolder: (title: String, detail: String)? {
             guard case .outsideApplications(let name, _) = self else { return refusal }
             return (
-                String(localized: "\(name) isn't in a folder Purge lists apps from"),
-                String(localized: "Purge lists apps in Applications, on drives you plug in, and in folders you add. Put \(name) in a folder, then add that folder, or drag it to the Trash yourself.")
+                String(localized: "\(name) isn't in a folder Purgier lists apps from"),
+                String(localized: "Purgier lists apps in Applications, on drives you plug in, and in folders you add. Put \(name) in a folder, then add that folder, or drag it to the Trash yourself.")
             )
         }
 
@@ -49,33 +49,33 @@ nonisolated enum ExternalUninstallRequest {
             case .noApp:
                 return (
                     String(localized: "Choose an app to uninstall"),
-                    String(localized: "Purge uninstalls apps. Select an app in Finder and try again.")
+                    String(localized: "Purgier uninstalls apps. Select an app in Finder and try again.")
                 )
             case .severalApps:
                 return (
                     String(localized: "Choose one app"),
-                    String(localized: "Purge uninstalls one app at a time from Finder. To remove several at once, tick them in Purge's App Uninstaller.")
+                    String(localized: "Purgier uninstalls one app at a time from Finder. To remove several at once, tick them in Purgier's App Uninstaller.")
                 )
             case .outsideApplications(let name, let folder):
                 let folderName = (folder as NSString).lastPathComponent
                 return (
-                    String(localized: "\(name) isn't in a folder Purge lists apps from"),
-                    String(localized: "Purge lists apps in Applications, on drives you plug in, and in folders you add. Add \u{201C}\(folderName)\u{201D} to uninstall \(name) here, or drag it to the Trash yourself.")
+                    String(localized: "\(name) isn't in a folder Purgier lists apps from"),
+                    String(localized: "Purgier lists apps in Applications, on drives you plug in, and in folders you add. Add \u{201C}\(folderName)\u{201D} to uninstall \(name) here, or drag it to the Trash yourself.")
                 )
             case .insideAnotherApp(let name):
                 return (
                     String(localized: "\(name) is part of another app"),
-                    String(localized: "\(name) is inside another app or package, so Purge does not list it on its own. To remove it, uninstall the app it belongs to.")
+                    String(localized: "\(name) is inside another app or package, so Purgier does not list it on its own. To remove it, uninstall the app it belongs to.")
                 )
             case .appleApp(let name):
                 return (
                     String(localized: "\(name) is part of macOS"),
-                    String(localized: "Purge never removes Apple's built-in apps.")
+                    String(localized: "Purgier never removes Apple's built-in apps.")
                 )
             case .purgeItself:
                 return (
-                    String(localized: "Purge cannot uninstall itself"),
-                    String(localized: "To remove Purge, drag it from the Applications folder to the Trash.")
+                    String(localized: "Purgier cannot uninstall itself"),
+                    String(localized: "To remove Purgier, drag it from the Applications folder to the Trash.")
                 )
             }
         }

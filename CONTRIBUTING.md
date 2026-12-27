@@ -1,6 +1,8 @@
-# Contributing to Purge
+# Contributing to Purgier
 
-Thanks for taking the time to contribute. Purge is a solo, free, open-source
+Purgier is an unofficial fork of [Purge](https://github.com/jithin-sabu/purge-app). A bug that is also in Purge is best reported there.
+
+Thanks for taking the time to contribute. Purgier is a solo, free, open-source
 project, so outside help genuinely matters. This document covers how to
 report bugs, suggest features, and submit changes.
 
@@ -18,9 +20,9 @@ report bugs, suggest features, and submit changes.
 Open a [bug report](../../issues/new?template=bug_report.yml) and include:
 
 - What you did, what you expected, and what happened instead
-- Your macOS version and Purge version (About screen)
+- Your macOS version and Purgier version (About screen)
 - Screenshots or a screen recording if the issue is visual
-- Console/crash logs if Purge crashed
+- Console/crash logs if Purgier crashed
 
 Search [existing issues](../../issues) first to avoid duplicates. If you find
 a match, a 👍 or a comment with your details is more useful than a new issue.
@@ -28,8 +30,8 @@ a match, a 👍 or a comment with your details is more useful than a new issue.
 ## Suggesting a feature
 
 Open a [feature request](../../issues/new?template=feature_request.yml) and
-describe the problem you're trying to solve, not just the solution. Purge is
-intentionally scoped: files go to the Trash by default, Purge never empties
+describe the problem you're trying to solve, not just the solution. Purgier is
+intentionally scoped: files go to the Trash by default, Purgier never empties
 the Trash, and cleanup is allowlist-based. Simulators, simulator runtimes,
 Time Machine local snapshots, and the Apple Intelligence models are removed
 for good. Features that fit that model are more likely to land.
@@ -61,7 +63,7 @@ for good. Features that fit that model are more likely to land.
 
 ### A note on the deletion logic
 
-Purge's core promise is that it never deletes something it shouldn't. Any
+Purgier's core promise is that it never deletes something it shouldn't. Any
 change touching the safety allowlist, never-delete protections, or scanning
 logic will get extra scrutiny, and may take longer to review. That's by
 design — please don't take it personally.
@@ -76,13 +78,13 @@ The [README](README.md#build-from-source) has the short version. Here is the ful
 - **Xcode 26 or later** (from the Mac App Store). The project uses Swift 6.2 build settings (default actor isolation and approachable concurrency) and `@concurrent`, which need Xcode 26; earlier versions won't build it
 - [Node.js](https://nodejs.org) 18.17 through 18.x, 20.3 through 20.x, or 21 and later, with npm. Only needed if you want to regenerate brand icons, because the `sharp` package needs one of those versions
 
-Dependencies are resolved by Swift Package Manager when you first build. The only one is [Sparkle](https://github.com/sparkle-project/Sparkle), which handles in-app updates.
+Dependencies are resolved by Swift Package Manager when you first build. The only one is [Sparkle](https://github.com/sparkle-project/Sparkle), which is switched off until the fork has an update feed of its own.
 
 ### Step 1: Clone the repo
 
 ```bash
-git clone https://github.com/jithin-sabu/purge-app.git
-cd purge-app
+git clone https://github.com/GrazySmash/Purgier.git
+cd Purgier
 ```
 
 ### Step 2: Build and run
@@ -95,19 +97,19 @@ open purge.xcodeproj
 
 Then select the **purge** scheme and press **⌘R**.
 
-The project is set to sign with the developer's Developer ID certificate, which you won't have. In Xcode, open **Signing & Capabilities** for each target and choose your own team or **Sign to Run Locally**.
+The project signs the app to run on your own Mac, so you need no certificate.
 
-Or build straight from the command line, with signing turned off:
+Or build straight from the command line:
 
 ```bash
 # Build a Debug app
-xcodebuild -project purge.xcodeproj -scheme purge -configuration Debug build CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+xcodebuild -project purge.xcodeproj -scheme purge -configuration Debug build
 
 # Build a Release app
-xcodebuild -project purge.xcodeproj -scheme purge -configuration Release build CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO
+xcodebuild -project purge.xcodeproj -scheme purge -configuration Release build
 ```
 
-The built `Purge.app` is written under Xcode's DerivedData folder (the build output ends with its path). macOS treats each build without your signature as a new app, so Full Disk Access has to be granted again after a rebuild.
+The built `Purgier.app` is written under Xcode's DerivedData folder (the build output ends with its path). macOS treats each such build as a new app, so Full Disk Access has to be granted again after a rebuild.
 
 ### Optional: regenerate brand icons
 

@@ -186,7 +186,7 @@
 "Family Sharing Service" = "Aile Paylaşımı Servisi";
 "Temporary data for Family Sharing. Nothing is lost, but family and sharing settings may take a moment to re-sync." = "Aile Paylaşımı'nın geçici verileri. Hiçbir şey kaybolmaz ancak aile ve paylaşım ayarlarının yeniden eşitlenmesi biraz sürebilir.";
 
-"Purge App" = "Purge Uygulaması";
+"Purge App" = "Purgier Uygulaması";
 "This is temporary data created by the Purge app itself. It is safe to delete." = "Bu, Purge uygulamasının kendisinin oluşturduğu geçici verilerdir. Silmek güvenlidir.";
 
 "Sentry Error Reports" = "Sentry Hata Raporları";
@@ -899,7 +899,7 @@
 "Page and script caches of the browser Antigravity uses for web tasks, filled again as it loads pages. Sign-ins, history and extensions are left alone." = "Antigravity'nin web görevlerinde kullandığı tarayıcının sayfa ve betik önbellekleri; sayfa yükledikçe dolar. Girişler, geçmiş ve uzantılar kalır.";
 
 "nvm Node.js Version" = "nvm Node.js Sürümü";
-"An older Node.js from nvm. No alias, .nvmrc Purge found, global package or npm config uses it. The newest of each major stays. nvm install brings it back." = "nvm'den eski bir Node.js. Purge onu kullanan bir takma ad, .nvmrc, global paket ya da npm ayarı bulamadı. Ana sürümlerin en yenisi kalır. nvm install geri getirir.";
+"An older Node.js from nvm. No alias, .nvmrc Purgier found, global package or npm config uses it. The newest of each major stays. nvm install brings it back." = "nvm'den eski bir Node.js. Purgier onu kullanan bir takma ad, .nvmrc, global paket ya da npm ayarı bulamadı. Ana sürümlerin en yenisi kalır. nvm install geri getirir.";
 
 "nvm Download Cache" = "nvm İndirme Önbelleği";
 "Node.js downloads nvm keeps after installing a version. Installed versions are left alone. Safe to delete; nvm downloads a version again if you reinstall it." = "nvm'in bir sürümü yükledikten sonra tuttuğu Node.js indirmeleri. Yüklü sürümler kalır. Silmek güvenlidir; yeniden yüklerseniz nvm tekrar indirir.";
@@ -928,15 +928,15 @@
 "Swift Compiler Cache" = "Swift Derleyici Önbelleği";
 "Compiled model files the Swift compiler keeps. Safe to delete; they are built again when the compiler next needs them." = "Swift derleyicisinin tuttuğu derlenmiş model dosyaları. Silmek güvenlidir; derleyici bir sonraki ihtiyaç duyduğunda yeniden oluşturulurlar.";
 "Vite+ Node.js Version" = "Vite+ Node.js Sürümü";
-"An older Node.js from Vite+. No default, pin Purge found, global tool or npm config uses it. The newest of each major stays. vp env install brings it back." = "Vite+'tan eski bir Node.js. Purge onu kullanan bir varsayılan, sabitleme, global araç ya da npm ayarı bulamadı. Ana sürümlerin en yenisi kalır. vp env install geri getirir.";
+"An older Node.js from Vite+. No default, pin Purgier found, global tool or npm config uses it. The newest of each major stays. vp env install brings it back." = "Vite+'tan eski bir Node.js. Purgier onu kullanan varsayılan, sabitleme, global araç ya da npm ayarı bulamadı. Ana sürümlerin en yenisi kalır. vp env install geri getirir.";
 "Unfinished Vite+ Node Downloads" = "Yarım Kalmış Vite+ Node İndirmeleri";
 "Folders a stopped Vite+ install left while downloading Node.js. Only folders untouched for a day are listed. Installed versions stay." = "Node.js indirilirken durdurulan bir Vite+ kurulumunun bıraktığı klasörler. Yalnızca bir gündür dokunulmamış klasörler listelenir. Yüklü sürümler kalır.";
 "rustup Rust Toolchain" = "rustup Rust Araç Zinciri";
-"An older Rust toolchain from rustup. Not the default, and no override or rust-toolchain file Purge found names it. rustup toolchain install brings it back." = "rustup'tan eski bir Rust araç zinciri. Varsayılan değil; Purge onu anan bir override ya da rust-toolchain dosyası bulamadı. rustup toolchain install geri getirir.";
+"An older Rust toolchain from rustup. Not the default, and no override or rust-toolchain file Purgier found names it. rustup toolchain install brings it back." = "rustup'tan eski bir Rust araç zinciri. Varsayılan değil; Purgier onu anan bir override ya da rust-toolchain dosyası bulamadı. rustup toolchain install geri getirir.";
 "uv Python Version" = "uv Python Sürümü";
-"An older uv Python patch. No environment, .python-version or setting Purge found uses it. Tools that call it by path break until uv python install restores it." = "Eski uv Python yaması. Purge onu kullanan ortam, .python-version ya da ayar bulamadı. Yoluyla çağıran araçlar uv python install'a dek bozulur.";
+"An older uv Python patch. No environment, .python-version or setting Purgier found uses it. Tools that call it by path break until uv python install restores it." = "Eski uv Python yaması. Purgier onu kullanan ortam, .python-version ya da ayar bulamadı. Yoluyla çağıran araçlar uv python install'a dek bozulur.";
 "pyenv Python Version" = "pyenv Python Sürümü";
-"A Python from pyenv, not run for 90 days and not the newest of its minor. No pin, venv or config Purge found uses it. pyenv install brings it back." = "pyenv'den bir Python: 90 gündür çalışmadı, ara sürümünün en yenisi değil. Purge onu kullanan bir sabitleme, venv ya da ayar bulamadı. pyenv install geri getirir.";
+"A Python from pyenv, not run for 90 days and not the newest of its minor. No pin, venv or config Purgier found uses it. pyenv install brings it back." = "pyenv'den bir Python: 90 gündür çalışmadı, ara sürümünün en yenisi değil. Purgier onu kullanan bir sabitleme, venv ya da ayar bulamadı. pyenv install geri getirir.";
 
 /* xcode-build-folder */
 "Xcode Build Files Elsewhere" = "Başka Yerdeki Xcode Derleme Dosyaları";

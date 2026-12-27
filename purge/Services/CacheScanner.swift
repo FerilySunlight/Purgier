@@ -578,7 +578,7 @@ nonisolated final class CacheScanner {
     /// entry are older than the installed system, so a waiting update never shows.
     /// Cleaning goes through the root helper; see `FileDeleter.deleteItems`.
     private func macOSInstallLeftoverItems(access: ScanAccess, collectedPaths: inout Set<String>) -> [CacheItem] {
-        guard MacOSInstallLeftovers.isLeftover() else { return [] }
+        guard PurgeHelperConstants.isAvailable, MacOSInstallLeftovers.isLeftover() else { return [] }
         return MacOSInstallLeftovers.entries().compactMap { url in
             cacheItemAtDiscoveredPath(
                 url,

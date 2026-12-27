@@ -8,7 +8,7 @@ import Testing
 /// lists its blobs one by one, and its gate refuses them, because trashing one
 /// blob breaks every model that uses it. AI Models doesn't list such a store
 /// either. Every fixture is a throwaway home in the temporary folder.
-@Suite("An Ollama store Purge doesn't know stays out of Large Files")
+@Suite("An Ollama store Purgier doesn't know stays out of Large Files")
 struct OllamaStoreShapeTests {
     // MARK: - Fixtures
 

@@ -20,9 +20,9 @@ struct LockedFeatureView: View {
         var message: String {
             switch self {
             case .largeFiles:
-                return String(localized: "Big files tend to live in Downloads, Documents and Desktop, and macOS keeps those locked until you say Purge can look. Purge only ever shows them to you. It never cleans them on its own.")
+                return String(localized: "Big files tend to live in Downloads, Documents and Desktop, and macOS keeps those locked until you say Purgier can look. Purgier only ever shows them to you. It never cleans them on its own.")
             case .uninstaller:
-                return String(localized: "Apps leave settings and caches in folders macOS keeps locked. Without access, Purge would remove the app and leave all of that behind, so it waits until it can do the whole job.")
+                return String(localized: "Apps leave settings and caches in folders macOS keeps locked. Without access, Purgier would remove the app and leave all of that behind, so it waits until it can do the whole job.")
             }
         }
 
@@ -88,7 +88,7 @@ struct LookDeeperHeaderButton: View {
             }
         }
         .buttonStyle(.purge(.secondary))
-        .help("Some places are still locked. Let Purge look deeper.")
+        .help("Some places are still locked. Let Purgier look deeper.")
     }
 }
 
@@ -103,8 +103,8 @@ struct LimitedScanNotice: View {
             systemImage: "lock",
             iconColor: AppColors.textSecondary,
             title: String(localized: "Limited scan"),
-            subtitle: String(localized: "Let Purge look deeper"),
-            accessibilityLabel: String(localized: "Limited scan. Let Purge look deeper."),
+            subtitle: String(localized: "Let Purgier look deeper"),
+            accessibilityLabel: String(localized: "Limited scan. Let Purgier look deeper."),
             action: { store.isLookDeeperPresented = true }
         )
     }

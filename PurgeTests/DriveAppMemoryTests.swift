@@ -85,7 +85,7 @@ struct DriveAppMemoryTests {
         }
     }
 
-    @Test("A different drive with the same name does not make Purge forget an app")
+    @Test("A different drive with the same name does not make Purgier forget an app")
     func sameNameDriveKeepsTheApp() throws {
         let fixture = try Fixture()
         defer { fixture.remove() }

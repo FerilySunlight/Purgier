@@ -88,7 +88,7 @@ struct LookDeeperView: View {
   private var askingBody: some View {
     VStack(spacing: AppStyle.Spacing.large) {
       VStack(spacing: AppStyle.Spacing.small) {
-        OnboardingStepTitle(text: String(localized: "Want Purge to look deeper?"))
+        OnboardingStepTitle(text: String(localized: "Want Purgier to look deeper?"))
           .onboardingBlurIn(index: 0)
 
         Text(leadText)
@@ -125,12 +125,12 @@ struct LookDeeperView: View {
       .onboardingBlurIn(index: 3)
 
       VStack(spacing: AppStyle.Spacing.small) {
-        OnboardingPrimaryButton(title: String(localized: "Let Purge in"), systemImage: "arrow.up.forward", action: letPurgeIn)
+        OnboardingPrimaryButton(title: String(localized: "Let Purgier in"), systemImage: "arrow.up.forward", action: letPurgeIn)
         OnboardingSecondaryButton(title: String(localized: "Not now"), action: onNotNow)
           .keyboardShortcut(.cancelAction)
 
         if didOpenSettings {
-          Text("Turn on Purge in System Settings, then come back. If macOS offers to reopen Purge, go ahead.")
+          Text("Turn on Purgier in System Settings, then come back. If macOS offers to reopen Purgier, go ahead.")
             .font(AppStyle.Typography.metadata)
             .foregroundStyle(AppColors.textSecondary)
             .multilineTextAlignment(.center)
@@ -186,7 +186,7 @@ struct LookDeeperView: View {
           .foregroundStyle(AppColors.textSecondary)
           .onboardingBlurIn(index: findings.categories.count + 1)
       } else {
-        OnboardingStepTitle(text: String(localized: "Purge can see everything now"))
+        OnboardingStepTitle(text: String(localized: "Purgier can see everything now"))
           .onboardingBlurIn(index: 0)
         Text(Self.smallFindingsMessage(findings))
           .font(AppStyle.Typography.sectionTitle.weight(.regular))
@@ -206,10 +206,10 @@ struct LookDeeperView: View {
 
   static func smallFindingsMessage(_ findings: LockedPlacesFindings) -> String {
     if findings.isPartial {
-      return String(localized: "Large Files and the uninstaller are ready. Purge is still checking your projects, so more may turn up.")
+      return String(localized: "Large Files and the uninstaller are ready. Purgier is still checking your projects, so more may turn up.")
     }
     return findings.bytes > 0
-      ? String(localized: "Large Files and the uninstaller are ready, and Purge found a little more to clean too.")
+      ? String(localized: "Large Files and the uninstaller are ready, and Purgier found a little more to clean too.")
       : String(localized: "Large Files and the uninstaller are ready. Nothing big was hiding in the locked folders.")
   }
 

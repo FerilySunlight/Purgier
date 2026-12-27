@@ -767,7 +767,7 @@ struct ScanRowHold: Equatable {
 }
 
 struct LastScanRowMarker: View {
-    static let help = String(localized: "From the last scan. Purge is checking it again.")
+    static let help = String(localized: "From the last scan. Purgier is checking it again.")
 
     var body: some View {
         Image(systemName: "clock.arrow.circlepath")

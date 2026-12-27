@@ -49,7 +49,7 @@ nonisolated enum StartupItemCleanup {
     /// Apple's labels and Purge's own.
     static func isNeverStopped(_ label: String) -> Bool {
         let lower = label.lowercased()
-        return ["com.apple", "io.getpurge"].contains { lower == $0 || lower.hasPrefix($0 + ".") }
+        return ["com.apple", "io.getpurge", "io.github.grazysmash.purgier"].contains { lower == $0 || lower.hasPrefix($0 + ".") }
     }
 
     /// Stops each job and returns the ones launchd had loaded and stopped. A

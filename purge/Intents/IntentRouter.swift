@@ -232,12 +232,12 @@ final class IntentRouter {
             case .gone(let name):
                 return (
                     String(localized: "\(name) is no longer there"),
-                    String(localized: "Purge could not find \(name) where it was. It may have been moved or already removed.")
+                    String(localized: "Purgier could not find \(name) where it was. It may have been moved or already removed.")
                 )
             case .notListed(let name):
                 return (
-                    String(localized: "Purge could not find \(name) in its app list"),
-                    String(localized: "Purge's App Uninstaller lists apps in Applications, on drives you plug in, and in folders you add in Settings, and never Apple's built-in apps. Check where \(name) is installed and try again.")
+                    String(localized: "Purgier could not find \(name) in its app list"),
+                    String(localized: "Purgier's App Uninstaller lists apps in Applications, on drives you plug in, and in folders you add in Settings, and never Apple's built-in apps. Check where \(name) is installed and try again.")
                 )
             }
         }

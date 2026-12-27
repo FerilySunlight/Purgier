@@ -24,10 +24,10 @@ enum YearRecapCopy {
     static func title(year: Int) -> String { "\(year).zip" }
 
     static var tagline: String { String(localized: "A year of junk, compressed") }
-    static var brand: String { "Purge" }
+    static var brand: String { "Purgier" }
     /// Between the recap's name and Purge's, in the line under every screen.
     static var by: String { String(localized: "by") }
-    static var address: String { "purgemac.com" }
+    static var address: String { "github.com/GrazySmash/Purgier" }
 
     static func bandName(_ band: YearRecap.Band) -> String {
         switch band.kind {
@@ -198,10 +198,12 @@ enum YearRecapCopy {
 
     // MARK: Thank-you
 
+    static let hasNoteFromAuthor = false
+
     /// The note before the share screen, in the year Purge came out.
-    static var thanksHeadline: String { String(localized: "You were one of Purge's **first-year users.**") }
+    static var thanksHeadline: String { String(localized: "You were one of Purgier's **first-year users.**") }
     static var thanksStory: String {
-        String(localized: "Purge was not a finished product when it came out this year. You used it anyway with all the rough edges.")
+        String(localized: "Purgier was not a finished product when it came out this year. You used it anyway with all the rough edges.")
     }
     static var thanksClosing: String {
         String(localized: "Thank you for trusting it with your Mac, and for staying. There will only ever be one first year!")
@@ -212,12 +214,12 @@ enum YearRecapCopy {
     // MARK: Share
 
     static func shareCaption(year: Int) -> String {
-        String(localized: "of junk, cleared with Purge in \(String(year)).")
+        String(localized: "of junk, cleared with Purgier in \(String(year)).")
     }
 
     /// Under the total on the card that lists the biggest things.
     static func topCaption(year: Int) -> String {
-        String(localized: "of junk, cleared with Purge in \(String(year)). The biggest:")
+        String(localized: "of junk, cleared with Purgier in \(String(year)). The biggest:")
     }
 
     /// The names of the two cards, under their small pictures.
@@ -228,7 +230,7 @@ enum YearRecapCopy {
     /// file name: X turns "2026.zip" into a link to a website of that name.
     static func postText(_ recap: YearRecap) -> String {
         // The year by number: the recap can be posted the January after.
-        String(localized: "Cleared \(size(recap.headlineBytes)) of junk off my Mac in \(String(recap.year)) with Purge.")
+        String(localized: "Cleared \(size(recap.headlineBytes)) of junk off my Mac in \(String(recap.year)) with Purgier.")
     }
 
     // MARK: Reading

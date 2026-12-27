@@ -106,7 +106,7 @@ if [ "${1:-}" = --main ]; then
 
   # From the project itself, not from origin, which is your own copy in a fork.
   latest=refs/purge-tests/main
-  if ! git fetch -q https://github.com/jithin-sabu/purge-app.git "+refs/heads/main:$latest"; then
+  if ! git fetch -q https://github.com/GrazySmash/Purgier.git "+refs/heads/main:$latest"; then
     git rev-parse -q --verify "$latest" >/dev/null || { echo "Can't reach GitHub to get main." >&2; exit 1; }
     echo "Can't reach GitHub, so this uses the last main it fetched." >&2
   fi

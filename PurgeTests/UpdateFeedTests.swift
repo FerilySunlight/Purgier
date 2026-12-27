@@ -21,9 +21,9 @@ struct UpdateFeedTests {
     // MARK: - The shipped settings
 
     @Test
-    func infoPlistPointsAtUpdatesPurgemacWithProfilingOff() {
+    func infoPlistHasNoFeedOfTheOriginalPurge() {
         let info = Bundle.main.infoDictionary ?? [:]
-        #expect(info["SUFeedURL"] as? String == "https://updates.purgemac.com/appcast.xml")
+        #expect(info["SUFeedURL"] == nil && info["SUPublicEDKey"] == nil)
         #expect(info["SUEnableSystemProfiling"] as? Bool == false)
     }
 
@@ -32,7 +32,7 @@ struct UpdateFeedTests {
         let url = URL(string: UpdateFeed.gitHubFallbackURL)
         #expect(url?.scheme == "https")
         #expect(url?.host == "raw.githubusercontent.com")
-        #expect(url?.path == "/jithin-sabu/purge-app/main/appcast.xml")
+        #expect(url?.path == "/GrazySmash/Purgier/main/appcast.xml")
     }
 
     @Test

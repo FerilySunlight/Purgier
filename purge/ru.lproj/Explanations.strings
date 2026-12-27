@@ -19,7 +19,7 @@
 "All images, containers and volumes; some hold databases. To keep volumes, run docker --context desktop-linux system prune while Docker is open or quit Docker." = "Все образы, контейнеры, тома с базами. Тома сохранит docker --context desktop-linux system prune при открытом Docker. Или закройте Docker.";
 "An older Android NDK. Gradle downloads it again when a project needs it. A build without Gradle may fail until you reinstall it. The newest one stays." = "Старый Android NDK. Gradle скачает его, когда нужно проекту; сборка без Gradle может падать, пока не переустановите. Новейший остаётся.";
 "An older Android SDK platform. Gradle downloads it again when a project needs it, or reinstall it in the SDK Manager. The newest and those your projects name stay." = "Старая платформа Android SDK. Gradle скачает её для проекта, или поставьте её в SDK Manager. Новейшая и названные в проектах остаются.";
-"An older Node.js from nvm. No alias, .nvmrc Purge found, global package or npm config uses it. The newest of each major stays. nvm install brings it back." = "Node.js из nvm, не новейшая в своей ветке. Её не используют алиасы, найденные .nvmrc, глобальные пакеты, конфиг npm. Вернёт nvm install.";
+"An older Node.js from nvm. No alias, .nvmrc Purgier found, global package or npm config uses it. The newest of each major stays. nvm install brings it back." = "Node.js из nvm, не новейшая в своей ветке. Её не используют алиасы, найденные .nvmrc, глобальные пакеты, конфиг npm. Вернёт nvm install.";
 "Analysis results the Dart and Flutter language server keeps in ~/.dartServer so projects open faster. Safe to delete; the analyzer rebuilds them." = "Результаты анализа сервера Dart и Flutter в ~/.dartServer для быстрого открытия проектов. Можно удалить: анализатор создаст их заново.";
 "Android Build Cache" = "Кэш сборки Android";
 "Android Build Output" = "Результаты сборки Android";
@@ -309,7 +309,7 @@
 "Provider plugins and modules Terraform downloads for a workspace. Safe to delete and re-downloaded by terraform init." = "Плагины провайдеров и модули, скачанные Terraform для рабочей области. Можно удалить: terraform init скачает их заново.";
 "Proxyman Network Tool" = "Инструмент сетевой отладки Proxyman";
 "Puppeteer Browsers" = "Браузеры Puppeteer";
-"Purge App" = "Приложение Purge";
+"Purge App" = "Приложение Purgier";
 "Python Bytecode Cache" = "Кэш байт-кода Python";
 "Python Environment" = "Среда Python";
 "Python packages uv downloaded and built. uv gets them again when needed, but tools running through uvx can stop, and environments in symlink mode break." = "Пакеты Python, скачанные и собранные uv. uv получит их снова, но инструменты uvx могут встать, а окружения symlink сломаются.";
@@ -619,15 +619,15 @@
 "tox Environments" = "Окружения tox";
 "uv Package Cache" = "Кэш пакетов uv";
 "Vite+ Node.js Version" = "Версия Node.js в Vite+";
-"An older Node.js from Vite+. No default, pin Purge found, global tool or npm config uses it. The newest of each major stays. vp env install brings it back." = "Node.js из Vite+, не новейшая в ветке, не по умолчанию; её не используют найденные закрепления, инструменты, конфиг npm. Вернёт vp env install.";
+"An older Node.js from Vite+. No default, pin Purgier found, global tool or npm config uses it. The newest of each major stays. vp env install brings it back." = "Node.js из Vite+, не новейшая в ветке, не по умолчанию; её не используют найденные закрепления, инструменты, конфиг npm. Вернёт vp env install.";
 "Unfinished Vite+ Node Downloads" = "Незавершённые загрузки Node в Vite+";
 "Folders a stopped Vite+ install left while downloading Node.js. Only folders untouched for a day are listed. Installed versions stay." = "Папки прерванной загрузки Node.js в Vite+. Показаны только не тронутые сутки. Установленные версии остаются.";
 "rustup Rust Toolchain" = "Тулчейн Rust в rustup";
-"An older Rust toolchain from rustup. Not the default, and no override or rust-toolchain file Purge found names it. rustup toolchain install brings it back." = "Старый тулчейн Rust из rustup: не по умолчанию, не назван в найденных переопределениях и rust-toolchain. Вернёт rustup toolchain install.";
+"An older Rust toolchain from rustup. Not the default, and no override or rust-toolchain file Purgier found names it. rustup toolchain install brings it back." = "Старый тулчейн Rust из rustup: не по умолчанию, не назван в найденных переопределениях и rust-toolchain. Вернёт rustup toolchain install.";
 "uv Python Version" = "Версия Python в uv";
-"An older uv Python patch. No environment, .python-version or setting Purge found uses it. Tools that call it by path break until uv python install restores it." = "Старый патч Python от uv; найденные окружения, .python-version, настройки его не берут. Вызовы по пути сломаются до uv python install.";
+"An older uv Python patch. No environment, .python-version or setting Purgier found uses it. Tools that call it by path break until uv python install restores it." = "Старый патч Python от uv; найденные окружения, .python-version, настройки его не берут. Вызовы по пути сломаются до uv python install.";
 "pyenv Python Version" = "Версия Python в pyenv";
-"A Python from pyenv, not run for 90 days and not the newest of its minor. No pin, venv or config Purge found uses it. pyenv install brings it back." = "Python из pyenv: 90 дней без запуска, не новейший в минорной ветке. Не нужен найденным закреплениям, venv, конфигам. Вернёт pyenv install.";
+"A Python from pyenv, not run for 90 days and not the newest of its minor. No pin, venv or config Purgier found uses it. pyenv install brings it back." = "Python из pyenv: 90 дней без запуска, не новейший в минорной ветке. Не нужен найденным закреплениям, venv, конфигам. Вернёт pyenv install.";
 "Xcode Build Files Elsewhere" = "Файлы сборки Xcode в других папках";
 "Xcode makes these files again the next time you build the project." = "Xcode создаст эти файлы снова при следующей сборке проекта.";
 "Claude Cowork VM Disk" = "Диск ВМ Claude Cowork";

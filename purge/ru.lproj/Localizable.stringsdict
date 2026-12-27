@@ -922,10 +922,10 @@
 			<string>%lld элемента</string>
 		</dict>
 	</dict>
-	<key>Purge kept %lld items to stay on the safe side.</key>
+	<key>Purgier kept %lld items to stay on the safe side.</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
-		<string>В целях безопасности Purge оставил %#@n@.</string>
+		<string>В целях безопасности Purgier оставил %#@n@.</string>
 		<key>n</key>
 		<dict>
 			<key>NSStringFormatSpecTypeKey</key>

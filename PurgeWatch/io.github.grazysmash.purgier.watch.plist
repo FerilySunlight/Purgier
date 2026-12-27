@@ -3,17 +3,16 @@
 <plist version="1.0">
 <dict>
 	<key>Label</key>
-	<string>io.getpurge.helper</string>
+	<string>io.github.grazysmash.purgier.watch</string>
 	<key>BundleProgram</key>
-	<string>Contents/MacOS/io.getpurge.helper</string>
-	<key>MachServices</key>
-	<dict>
-		<key>io.getpurge.helper</key>
-		<true/>
-	</dict>
+	<string>Contents/MacOS/io.github.grazysmash.purgier.watch</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
 	<key>AssociatedBundleIdentifiers</key>
 	<array>
-		<string>io.getpurge.app</string>
+		<string>io.github.grazysmash.purgier</string>
 	</array>
 </dict>
 </plist>

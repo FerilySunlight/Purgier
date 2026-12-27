@@ -47,8 +47,8 @@ nonisolated enum RemovedAppHandoff {
             .contains { environment[$0] != nil }
     }()
 
-    static let launchURL = URL(string: "purge://removed-apps")!
-    static let agentPlistName = "io.getpurge.watch.plist"
+    static let launchURL = URL(string: "purgier://removed-apps")!
+    static let agentPlistName = "io.github.grazysmash.purgier.watch.plist"
     /// Long enough to cover an administrator password prompt left open before a
     /// root-owned bundle moves; the watcher reports the move when it happens.
     static let ignoreGrace: TimeInterval = 600
@@ -62,23 +62,23 @@ nonisolated enum RemovedAppHandoff {
     /// the registered one. Registering an agent that is already registered changes
     /// nothing, so without this a watcher started from an Xcode build, or from a
     /// copy since replaced, keeps running old code.
-    static let agentOwnerNotification = Notification.Name("io.getpurge.watch.owner")
+    static let agentOwnerNotification = Notification.Name("io.github.grazysmash.purgier.watch.owner")
 
     /// Posted by Purge to check the watcher is running. macOS can list the agent
     /// as allowed while nothing runs: it crashed, launchd gave up restarting it,
     /// or the user switched it off in System Settings. Only an answer proves it.
-    static let agentPingNotification = Notification.Name("io.getpurge.watch.ping")
+    static let agentPingNotification = Notification.Name("io.github.grazysmash.purgier.watch.ping")
     /// Posted by Purge when the user adds or removes an app folder (#99), so the
     /// watcher starts again on the new list.
-    static let appFoldersChangedNotification = Notification.Name("io.getpurge.watch.appFoldersChanged")
+    static let appFoldersChangedNotification = Notification.Name("io.github.grazysmash.purgier.watch.appFoldersChanged")
 
     /// The watcher's answer, sent only while it is watching. The object is the
     /// path of the agent executable that answered.
-    static let agentPongNotification = Notification.Name("io.getpurge.watch.pong")
+    static let agentPongNotification = Notification.Name("io.github.grazysmash.purgier.watch.pong")
 
     /// Where the agent executable sits inside a Purge bundle.
     static func agentExecutable(inApp appURL: URL) -> URL {
-        appURL.appendingPathComponent("Contents/MacOS/io.getpurge.watch")
+        appURL.appendingPathComponent("Contents/MacOS/io.github.grazysmash.purgier.watch")
     }
 
     private static var pendingFolder: URL {

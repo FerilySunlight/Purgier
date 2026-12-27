@@ -42,19 +42,19 @@ enum ScanFolderAdding {
         case .tooBroad:
             String(localized: "Choose a folder or a drive, not your home folder.")
         case .insideLibraryOrBundle:
-            String(localized: "Purge doesn\u{2019}t scan Library, hidden folders, or the inside of apps and packages.")
+            String(localized: "Purgier doesn\u{2019}t scan Library, hidden folders, or the inside of apps and packages.")
         case .throughLink:
             String(localized: "That folder is reached through an alias or link. Choose the folder it leads to.")
         case .notOnWritableLocalDisk:
-            String(localized: "Purge only scans drives attached to this Mac that it can move files on, not network, cloud or read-only drives.")
+            String(localized: "Purgier only scans drives attached to this Mac that it can move files on, not network, cloud or read-only drives.")
         case .holdsWholeDisk:
             String(localized: "That folder holds a copy of a Mac, a home folder or a Time Machine backup, or is inside one.")
         case .syncs:
             String(localized: "That folder syncs with iCloud Drive or another service, so moving a file from it to the Trash would remove it from your other devices too.")
         case .alreadyIncluded:
-            String(localized: "Purge already scans that folder.")
+            String(localized: "Purgier already scans that folder.")
         case .holdsAnotherFolder:
-            String(localized: "That folder holds one Purge already scans.")
+            String(localized: "That folder holds one Purgier already scans.")
         }
     }
 }

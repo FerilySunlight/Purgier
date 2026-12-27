@@ -9,7 +9,7 @@ import AppKit
 struct CleanSafeJunkIntent: AppIntent {
     static let title: LocalizedStringResource = "Clean Safe Junk"
     static let description = IntentDescription(
-        "Scans for junk and moves the Safe items in App Caches and Dev Tools to the Trash, like Clean in Purge's menu bar. Check First items and build caches in use are left alone.",
+        "Scans for junk and moves the Safe items in App Caches and Dev Tools to the Trash, like Clean in Purgier's menu bar. Check First items and build caches in use are left alone.",
         searchKeywords: [
             "clean", "clean junk", "clean safe junk",
             "clear junk", "clear cache", "clear caches", "delete junk", "remove junk",
@@ -39,9 +39,9 @@ extension IntentRouter.CleanOutcome {
     var dialog: String {
         switch self {
         case .needsSetup:
-            return String(localized: "Finish setting up Purge first.")
+            return String(localized: "Finish setting up Purgier first.")
         case .busyCleaning:
-            return String(localized: "Purge is already cleaning.")
+            return String(localized: "Purgier is already cleaning.")
         case .nothingToClean:
             return String(localized: "No junk to clean right now.")
         case .stopped:
@@ -49,9 +49,9 @@ extension IntentRouter.CleanOutcome {
         case .cleaned(let bytes, let failedCount) where bytes > 0:
             return String(localized: "Moved \(formatBytes(bytes)) of junk to the Trash.") + Self.failureNote(failedCount)
         case .nothingMovedWithCacheInUse:
-            return String(localized: "Nothing moved. Something safe to clean was in use, or Purge couldn't check it.")
+            return String(localized: "Nothing moved. Something safe to clean was in use, or Purgier couldn't check it.")
         case .cleaned:
-            return String(localized: "Purge couldn't move the junk to the Trash. Open Purge to see why.")
+            return String(localized: "Purgier couldn't move the junk to the Trash. Open Purgier to see why.")
         }
     }
 

@@ -68,9 +68,9 @@ nonisolated enum CleanFailureReason: String, Equatable, Error {
     var explanation: String {
         switch self {
         case .needsFullDiskAccess:
-            String(localized: "Purge needs Full Disk Access to remove this.")
+            String(localized: "Purgier needs Full Disk Access to remove this.")
         case .needsAdministrator:
-            String(localized: "This app was installed by an administrator, so macOS won't let it be moved on its own. Set up secure removal once and Purge can finish it.")
+            String(localized: "This app was installed by an administrator, so macOS won't let it be moved on its own. Set up secure removal once and Purgier can finish it.")
         case .needsAdministratorAccount:
             String(localized: "An administrator installed this, so removing it takes an administrator's name and password.")
         case .inUse:
@@ -78,21 +78,21 @@ nonisolated enum CleanFailureReason: String, Equatable, Error {
         case .systemProtected:
             String(localized: "macOS protects this one and won't let it be removed.")
         case .safetySkipped:
-            String(localized: "Purge left this one alone to stay on the safe side.")
+            String(localized: "Purgier left this one alone to stay on the safe side.")
         case .cacheInUse:
-            String(localized: "An app or tool is using this, so Purge left it alone.")
+            String(localized: "An app or tool is using this, so Purgier left it alone.")
         case .cacheNotChecked:
-            String(localized: "Purge couldn't check whether an app or tool is using this, so it left it alone.")
+            String(localized: "Purgier couldn't check whether an app or tool is using this, so it left it alone.")
         case .keptForOtherApp:
-            String(localized: "Another app you still have installed uses this too, so Purge kept it.")
+            String(localized: "Another app you still have installed uses this too, so Purgier kept it.")
         case .xcodeLicenseNotAccepted:
             String(localized: "Open Xcode once to accept its license, then try again.")
         case .simulatorServiceNeedsRestart:
             String(localized: "Apple's simulator service is out of date. Restart your Mac, then clean again.")
         case .simulatorToolsMissing:
-            String(localized: "Apple's simulator tools aren't working on this Mac, so Purge can't remove simulators. Reinstalling Xcode fixes this.")
+            String(localized: "Apple's simulator tools aren't working on this Mac, so Purgier can't remove simulators. Reinstalling Xcode fixes this.")
         case .moveInFinder:
-            String(localized: "macOS won't let Purge move this app from where it is. Drag it to the Trash in Finder, then retry to remove what it left behind.")
+            String(localized: "macOS won't let Purgier move this app from where it is. Drag it to the Trash in Finder, then retry to remove what it left behind.")
         case .unknown:
             String(localized: "This one couldn't be removed. Try again.")
         }

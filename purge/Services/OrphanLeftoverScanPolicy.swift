@@ -736,6 +736,7 @@ enum OrphanLeftoverScanPolicy {
         for id in ids {
             if id == "com.apple" || isAppleIdentifier(id) { return nil }
             if id == "io.getpurge" || id.hasPrefix("io.getpurge.") || protected.contains(id) { return nil }
+            if id.hasPrefix("io.github.grazysmash.purgier.") { return nil }
             if installed.ownsByApp(bundleID: id) { return nil }
         }
         let label = job.label?.isEmpty == false ? job.label! : stem
@@ -758,7 +759,7 @@ enum OrphanLeftoverScanPolicy {
         var info = stat()
         guard lstat(tool.path, &info) == 0, (info.st_mode & S_IFMT) == S_IFREG else { return nil }
         let name = tool.lastPathComponent.lowercased()
-        guard name != "com.apple", !isAppleIdentifier(name), !name.hasPrefix("io.getpurge"),
+        guard name != "com.apple", !isAppleIdentifier(name), !name.hasPrefix("io.getpurge"), !name.hasPrefix("io.github.grazysmash.purgier"),
               !installed.ownsByApp(bundleID: name) else { return nil }
         guard LaunchJobPlist.everyPlistReads(in: jobRoots) else { return nil }
         let starters = LaunchJobPlist.plists(startingProgramAt: tool, in: jobRoots)

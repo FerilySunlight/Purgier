@@ -12,11 +12,11 @@ struct AppBrandMark: View {
                 .frame(width: iconSize, height: iconSize)
                 .clipShape(RoundedRectangle(cornerRadius: AppStyle.Radius.xs, style: .continuous))
 
-            Text("Purge")
+            Text("Purgier")
                 .font(AppStyle.Typography.sectionTitle)
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Purge")
+        .accessibilityLabel("Purgier")
     }
 }
 
@@ -698,8 +698,8 @@ enum CleaningQuitGuard {
     /// Returns `true` when the user chooses to interrupt the clean anyway.
     static func confirmInterruption() -> Bool {
         let alert = NSAlert()
-        alert.messageText = String(localized: "Purge is still cleaning")
-        alert.informativeText = String(localized: "Purge is still cleaning. Quitting now may leave some items partially removed.")
+        alert.messageText = String(localized: "Purgier is still cleaning")
+        alert.informativeText = String(localized: "Purgier is still cleaning. Quitting now may leave some items partially removed.")
         alert.alertStyle = .warning
         alert.addButton(withTitle: String(localized: "Quit Anyway"))
         alert.addButton(withTitle: String(localized: "Keep Cleaning"))

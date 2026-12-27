@@ -44,7 +44,7 @@ struct SelfUninstallSheet: View {
     private var content: some View {
         switch model.phase {
         case .reading:
-            SelfUninstallHero(icon: .app, title: String(localized: "Uninstall Purge?"))
+            SelfUninstallHero(icon: .app, title: String(localized: "Uninstall Purgier?"))
             ProgressView()
                 .controlSize(.small)
                 .frame(maxWidth: .infinity)
@@ -55,7 +55,7 @@ struct SelfUninstallSheet: View {
         case .confirm:
             confirm
         case .working:
-            SelfUninstallHero(icon: .app, title: String(localized: "Uninstalling Purge"))
+            SelfUninstallHero(icon: .app, title: String(localized: "Uninstalling Purgier"))
             stepList
             buttons {
                 Spacer()
@@ -66,7 +66,7 @@ struct SelfUninstallSheet: View {
                 .disabled(model.isStopping || model.hasStartedMoving)
             }
         case .stepFailed:
-            SelfUninstallHero(icon: .failed, title: failureTitle, subtitle: String(localized: "Purge wasn’t moved."))
+            SelfUninstallHero(icon: .failed, title: failureTitle, subtitle: String(localized: "Purgier wasn’t moved."))
             stepList
             buttons {
                 if model.dataIsSplit || model.failedSteps.allSatisfy({ $0.kind != .data }) {
@@ -90,7 +90,7 @@ struct SelfUninstallSheet: View {
         case .couldNotMove(let problem):
             SelfUninstallHero(
                 icon: .warning,
-                title: String(localized: "Move Purge to the Trash yourself"),
+                title: String(localized: "Move Purgier to the Trash yourself"),
                 subtitle: Self.reason(for: problem)
             )
             buttons {
@@ -110,10 +110,10 @@ struct SelfUninstallSheet: View {
     private var confirm: some View {
         SelfUninstallHero(
             icon: .app,
-            title: String(localized: "Uninstall Purge?"),
+            title: String(localized: "Uninstall Purgier?"),
             subtitle: model.partsOn.isEmpty
-                ? String(localized: "Moves Purge to the Trash.")
-                : String(localized: "Turns these off, then moves Purge to the Trash.")
+                ? String(localized: "Moves Purgier to the Trash.")
+                : String(localized: "Turns these off, then moves Purgier to the Trash.")
         )
         if !model.partsOn.isEmpty {
             SelfUninstallFactList {
@@ -131,7 +131,7 @@ struct SelfUninstallSheet: View {
             .toggleStyle(.checkbox)
             .disabled(!model.mayMoveData)
             if !model.mayMoveData {
-                RemovalRowNote(String(localized: "Another copy of Purge is on this Mac, so they stay."), tone: .info)
+                RemovalRowNote(String(localized: "Another copy of Purgier is on this Mac, so they stay."), tone: .info)
                     .padding(.leading, AppStyle.Spacing.large)
             }
         }
@@ -160,7 +160,7 @@ struct SelfUninstallSheet: View {
     private var done: some View {
         SelfUninstallHero(
             icon: .done,
-            title: String(localized: "Purge is in the Trash"),
+            title: String(localized: "Purgier is in the Trash"),
             subtitle: model.movedData ? String(localized: "Settings and history too.") : nil
         )
         let stillOn = model.failedSteps
@@ -182,7 +182,7 @@ struct SelfUninstallSheet: View {
                     Text("Full Disk Access")
                         .font(AppStyle.Typography.rowTitle)
                         .foregroundStyle(AppColors.textPrimary)
-                    Text("Remove Purge from the list in System Settings.")
+                    Text("Remove Purgier from the list in System Settings.")
                         .font(AppStyle.Typography.callout)
                         .foregroundStyle(AppColors.textSecondary)
                 }
@@ -291,7 +291,7 @@ struct SelfUninstallSheet: View {
         case .part(.loginItem): return String(localized: "Launch at login")
         case .part(.timeMachineMarks): return String(localized: "Skip build folders in Time Machine")
         case .data: return String(localized: "Settings and history")
-        case .app: return String(localized: "Move Purge to the Trash")
+        case .app: return String(localized: "Move Purgier to the Trash")
         }
     }
 
@@ -329,10 +329,10 @@ struct SelfUninstallSheet: View {
 
     static func reason(for problem: SelfUninstallMoveProblem) -> String {
         switch problem {
-        case .readOnlyVolume: return String(localized: "Purge is running from a disk image.")
-        case .translocated: return String(localized: "Purge is running from a temporary copy.")
-        case .notThisApp: return String(localized: "Purge couldn’t confirm this copy is its own.")
-        case .refusedByMacOS: return String(localized: "macOS didn’t let Purge move itself.")
+        case .readOnlyVolume: return String(localized: "Purgier is running from a disk image.")
+        case .translocated: return String(localized: "Purgier is running from a temporary copy.")
+        case .notThisApp: return String(localized: "Purgier couldn’t confirm this copy is its own.")
+        case .refusedByMacOS: return String(localized: "macOS didn’t let Purgier move itself.")
         }
     }
 }

@@ -19,7 +19,7 @@
 "All images, containers and volumes; some hold databases. To keep volumes, run docker --context desktop-linux system prune while Docker is open or quit Docker." = "كل الصور والحاويات ووحدات التخزين، وبعضها فيه قواعد بيانات. لإبقاء وحدات التخزين شغّل docker --context desktop-linux system prune وDocker يعمل، أو أنهِه.";
 "An older Android NDK. Gradle downloads it again when a project needs it. A build without Gradle may fail until you reinstall it. The newest one stays." = "إصدار أقدم من Android NDK. ينزّله Gradle مجددًا حين يحتاجه مشروع. قد يفشل البناء بدون Gradle حتى تعيد تثبيته. يبقى الإصدار الأحدث.";
 "An older Android SDK platform. Gradle downloads it again when a project needs it, or reinstall it in the SDK Manager. The newest and those your projects name stay." = "منصة Android SDK أقدم. ينزّلها Gradle مجددًا حين يحتاجها مشروع، أو أعد تثبيتها من SDK Manager. يبقى الأحدث وما تسمّيه مشاريعك.";
-"An older Node.js from nvm. No alias, .nvmrc Purge found, global package or npm config uses it. The newest of each major stays. nvm install brings it back." = "إصدار أقدم من Node.js عبر nvm. لا يستخدمه اسم مستعار أو ملف .nvmrc وجده Purge أو حزمة عامة أو إعداد npm. يبقى أحدث إصدار لكل رئيسي. يعيده nvm install.";
+"An older Node.js from nvm. No alias, .nvmrc Purgier found, global package or npm config uses it. The newest of each major stays. nvm install brings it back." = "إصدار أقدم من Node.js عبر nvm. لا يستخدمه اسم مستعار أو ملف .nvmrc وجده Purgier أو حزمة عامة أو إعداد npm. يبقى أحدث إصدار لكل رئيسي. يعيده nvm install.";
 "Analysis results the Dart and Flutter language server keeps in ~/.dartServer so projects open faster. Safe to delete; the analyzer rebuilds them." = "نتائج تحليل يحفظها خادم لغة Dart وFlutter في ‎~/.dartServer لتُفتح المشاريع أسرع. حذفها آمن؛ يعيد المحلّل إنشاءها.";
 "Android Build Cache" = "ذاكرة بناء Android المؤقتة";
 "Android Build Output" = "مخرجات بناء Android";
@@ -309,7 +309,7 @@
 "Provider plugins and modules Terraform downloads for a workspace. Safe to delete and re-downloaded by terraform init." = "إضافات المزوّدين والوحدات التي ينزّلها Terraform لمساحة العمل. آمنة للحذف ويعيد terraform init تنزيلها.";
 "Proxyman Network Tool" = "أداة الشبكة Proxyman";
 "Puppeteer Browsers" = "متصفحات Puppeteer";
-"Purge App" = "تطبيق Purge";
+"Purge App" = "تطبيق Purgier";
 "Python Bytecode Cache" = "ذاكرة Python المؤقتة للشيفرة الثنائية";
 "Python Environment" = "بيئة Python";
 "Python packages uv downloaded and built. uv gets them again when needed, but tools running through uvx can stop, and environments in symlink mode break." = "حزم Python التي نزّلها uv وبناها. يعيد uv جلبها عند الحاجة، لكن الأدوات العاملة عبر uvx قد تتوقف، وتتعطل البيئات في وضع الروابط الرمزية.";
@@ -619,15 +619,15 @@
 "tox Environments" = "بيئات tox";
 "uv Package Cache" = "ذاكرة حزم uv المؤقتة";
 "Vite+ Node.js Version" = "إصدار Node.js من Vite+";
-"An older Node.js from Vite+. No default, pin Purge found, global tool or npm config uses it. The newest of each major stays. vp env install brings it back." = "Node.js أقدم من Vite+. لا يستخدمه أي افتراضي أو تثبيت وجده Purge أو أداة عامة أو إعداد npm. يبقى الأحدث من كل إصدار رئيسي. يعيده vp env install.";
+"An older Node.js from Vite+. No default, pin Purgier found, global tool or npm config uses it. The newest of each major stays. vp env install brings it back." = "Node.js أقدم من Vite+. لا يستخدمه أي افتراضي أو تثبيت وجده Purgier أو أداة عامة أو إعداد npm. يبقى الأحدث من كل إصدار رئيسي. يعيده vp env install.";
 "Unfinished Vite+ Node Downloads" = "تنزيلات Node غير مكتملة من Vite+";
 "Folders a stopped Vite+ install left while downloading Node.js. Only folders untouched for a day are listed. Installed versions stay." = "مجلدات تركها تثبيت Vite+ متوقف أثناء تنزيل Node.js. تُعرض فقط المجلدات التي لم تُمسّ منذ يوم. تبقى الإصدارات المثبتة.";
 "rustup Rust Toolchain" = "سلسلة أدوات Rust من rustup";
-"An older Rust toolchain from rustup. Not the default, and no override or rust-toolchain file Purge found names it. rustup toolchain install brings it back." = "سلسلة أدوات Rust أقدم من rustup. ليست الافتراضية، ولا يسمّيها أي تجاوز أو ملف rust-toolchain وجده Purge. يعيدها rustup toolchain install.";
+"An older Rust toolchain from rustup. Not the default, and no override or rust-toolchain file Purgier found names it. rustup toolchain install brings it back." = "سلسلة أدوات Rust أقدم من rustup. ليست الافتراضية، ولا يسمّيها أي تجاوز أو ملف rust-toolchain وجده Purgier. يعيدها rustup toolchain install.";
 "uv Python Version" = "إصدار Python من uv";
-"An older uv Python patch. No environment, .python-version or setting Purge found uses it. Tools that call it by path break until uv python install restores it." = "إصدار تصحيحي أقدم من Python في uv. لا تستخدمه بيئة أو ملف .python-version أو إعداد وجده Purge. تتعطل الأدوات التي تستدعيه بمساره حتى يستعيده uv python install.";
+"An older uv Python patch. No environment, .python-version or setting Purgier found uses it. Tools that call it by path break until uv python install restores it." = "إصدار تصحيحي أقدم من Python في uv. لا تستخدمه بيئة أو ملف .python-version أو إعداد وجده Purgier. تتعطل الأدوات التي تستدعيه بمساره حتى يستعيده uv python install.";
 "pyenv Python Version" = "إصدار Python من pyenv";
-"A Python from pyenv, not run for 90 days and not the newest of its minor. No pin, venv or config Purge found uses it. pyenv install brings it back." = "إصدار Python من pyenv لم يُشغَّل منذ 90 يومًا وليس الأحدث في إصداره الفرعي. لا يستخدمه أي تثبيت أو venv أو إعداد وجده Purge. يعيده pyenv install.";
+"A Python from pyenv, not run for 90 days and not the newest of its minor. No pin, venv or config Purgier found uses it. pyenv install brings it back." = "إصدار Python من pyenv لم يُشغَّل منذ 90 يومًا وليس الأحدث في إصداره الفرعي. لا يستخدمه أي تثبيت أو venv أو إعداد وجده Purgier. يعيده pyenv install.";
 "Xcode Build Files Elsewhere" = "ملفات بناء Xcode في مواقع أخرى";
 "Xcode makes these files again the next time you build the project." = "يعيد Xcode إنشاء هذه الملفات في المرة القادمة التي تبني فيها المشروع.";
 "Claude Cowork VM Disk" = "قرص آلة Claude Cowork الافتراضية";

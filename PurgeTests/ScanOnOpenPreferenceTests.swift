@@ -4,7 +4,7 @@ import Testing
 
 /// Settings' Scan when Purge opens (#366), on the real store and queue.
 @MainActor
-@Suite("Scan when Purge opens")
+@Suite("Scan when Purgier opens")
 struct ScanOnOpenPreferenceTests {
     @Test("A missing setting counts as on")
     func onByDefault() {

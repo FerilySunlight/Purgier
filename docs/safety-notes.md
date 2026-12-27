@@ -1,5 +1,7 @@
 # Safety notes
 
+> These are the safety notes of [Purge](https://github.com/jithin-sabu/purge-app), the app Purgier is a fork of. Issue and pull request numbers are from its repository.
+
 Purge deletes files, so the times it got that wrong are worth writing down.
 This is the log. It has one entry for each time Purge removed, or could have
 removed, something it should not have. Entries marked "found internally" were

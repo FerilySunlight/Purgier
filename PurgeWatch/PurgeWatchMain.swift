@@ -29,7 +29,7 @@ enum PurgeWatchMain {
     private static var watcher: ApplicationsFolderWatcher?
     /// Shares its subsystem with the watcher's own lines, so one `log show`
     /// predicate gives a departure from start to end (#464).
-    private static let log = Logger(subsystem: "io.getpurge.watch", category: "agent")
+    private static let log = Logger(subsystem: "io.github.grazysmash.purgier.watch", category: "agent")
     /// The folders `watcher` was started on.
     private static var watchedRoots: [String] = []
 
@@ -69,11 +69,11 @@ enum PurgeWatchMain {
             otherCopyExists: RemovedAppWatchPolicy.otherCopyExists(of: departure.app),
             removedByPurge: RemovedAppHandoff.isIgnored(path: departure.app.id)
         ) else {
-            log.notice("\(id, privacy: .public) not offered: still installed, removed by Purge, or no identifier")
+            log.notice("\(id, privacy: .public) not offered: still installed, removed by Purgier, or no identifier")
             return
         }
         guard let bundleID = departure.app.bundleID, let appURL = containingApp() else { return }
-        log.notice("\(bundleID, privacy: .public) removed: opening Purge to review its leftovers")
+        log.notice("\(bundleID, privacy: .public) removed: opening Purgier to review its leftovers")
 
         RemovedAppHandoff.enqueue(
             RemovedAppHandoff.Record(

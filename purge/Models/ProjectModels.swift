@@ -207,13 +207,13 @@ nonisolated enum ProjectCheckFirstReason: Hashable {
     var summary: String {
         switch self {
         case .usedRecently:
-            return String(localized: "Worked on in the last 6 months, so Purge won't clean it without asking.")
+            return String(localized: "Worked on in the last 6 months, so Purgier won't clean it without asking.")
         case .recentBuildOutput:
-            return String(localized: "Worked on recently, so only its large build folders are listed, and Purge won't clean them without asking.")
+            return String(localized: "Worked on recently, so only its large build folders are listed, and Purgier won't clean them without asking.")
         case .tooBigToCheck:
-            return String(localized: "Too big to check for recent changes, so Purge won't clean it without asking.")
+            return String(localized: "Too big to check for recent changes, so Purgier won't clean it without asking.")
         case .addedFolder:
-            return String(localized: "In a folder you added, so Purge won't clean it without asking.")
+            return String(localized: "In a folder you added, so Purgier won't clean it without asking.")
         }
     }
 }

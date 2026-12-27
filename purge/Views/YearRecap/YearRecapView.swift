@@ -102,7 +102,9 @@ struct YearRecapView: View {
 
     /// The year Purge came out ends on a note of thanks. Later years do not.
     static func showsThanks(for recap: YearRecap) -> Bool {
-        recap.year == YearRecap.firstYear()
+        // The note is signed by the author of Purge, so a fork can't show it.
+        guard YearRecapCopy.hasNoteFromAuthor else { return false }
+        return recap.year == YearRecap.firstYear()
     }
 
     /// The cover, a screen per fact, the thank-you in its year, and the share screen.

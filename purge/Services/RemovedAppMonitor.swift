@@ -378,7 +378,7 @@ final class RemovedAppMonitor: ObservableObject {
     /// Handles `purge://removed-apps` from the background agent. The URL carries
     /// nothing; it only says a record is waiting.
     func handleOpenURL(_ url: URL) {
-        guard url.scheme == "purge" else { return }
+        guard url.scheme == "purgier" else { return }
         let host = url.host ?? url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
         guard host == "removed-apps" else { return }
         guard isEnabled else {
@@ -965,11 +965,11 @@ nonisolated enum WatcherHealth: Equatable, Sendable {
     var problemMessage: String? {
         switch self {
         case .needsApproval:
-            return String(localized: "macOS is stopping Purge from running in the background. In System Settings, open Login Items and switch Purge on.")
+            return String(localized: "macOS is stopping Purgier from running in the background. In System Settings, open Login Items and switch Purgier on.")
         case .notRunning:
-            return String(localized: "Purge's background watcher isn't running, so deleted apps go unnoticed.")
+            return String(localized: "Purgier's background watcher isn't running, so deleted apps go unnoticed.")
         case .failedToStart:
-            return String(localized: "Purge couldn't start its background watcher, so deleted apps go unnoticed.")
+            return String(localized: "Purgier couldn't start its background watcher, so deleted apps go unnoticed.")
         case .off, .checking, .running:
             return nil
         }

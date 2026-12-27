@@ -292,7 +292,7 @@ struct SafeCleanupCelebrationOverlay: View {
             }
 
             if session.phase == .complete, session.someTrashedCopiesWereGone {
-                trashNote("Some items were no longer in the Trash, so Purge left them alone.")
+                trashNote("Some items were no longer in the Trash, so Purgier left them alone.")
             }
 
             footerButtons
@@ -542,9 +542,9 @@ struct SafeCleanupCelebrationOverlay: View {
 
     private var skippedSubtitle: String {
         if otherFailures.count == 1, let only = otherFailures.first {
-            return String(localized: "Purge kept \(only.displayName) to stay on the safe side.")
+            return String(localized: "Purgier kept \(only.displayName) to stay on the safe side.")
         }
-        return String(localized: "Purge kept \(otherFailures.count) items to stay on the safe side.")
+        return String(localized: "Purgier kept \(otherFailures.count) items to stay on the safe side.")
     }
 
     /// What sits under a top-anchored header: the permission panel when locked
@@ -1194,7 +1194,7 @@ struct SafeCleanupCelebrationOverlay: View {
     /// quiet line under Done (see `SupportNudge.showsFooterLink`), never both. Any failure keeps both away: that screen has
     /// other work to do.
     private func resolveSupportNudge() {
-        guard allowsSupportNudge, supportMilestoneBytes == nil, supportFooterLine == nil,
+        guard SupportNudge.showsAfterCleans, allowsSupportNudge, supportMilestoneBytes == nil, supportFooterLine == nil,
               session.failedItems.isEmpty else { return }
         if let milestone = SupportNudge.milestone(
             lifetimeBytes: store.totalMovedToTrashBytes,
@@ -1352,7 +1352,7 @@ private struct SupportNudgeCard: View {
                 .foregroundStyle(AppColors.textSecondary)
                 .accessibilityHidden(true)
 
-            Text("Over \(formatBytes(milestoneBytes)) cleaned up with Purge")
+            Text("Over \(formatBytes(milestoneBytes)) cleaned up with Purgier")
                 .font(AppStyle.Typography.rowTitle.numbers)
                 .foregroundStyle(AppColors.textPrimary)
 

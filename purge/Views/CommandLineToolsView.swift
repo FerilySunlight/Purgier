@@ -572,11 +572,11 @@ struct CommandLineToolReviewSheet: View {
     private var introText: String? {
         var lines: [String] = []
         if plan.tools.contains(where: { !$0.install.isGoInstall }) {
-            lines.append(String(localized: "Each tool's folder and the commands that start it go to the Trash, with the settings, keys and history inside. Purge checks nothing is using them first."))
+            lines.append(String(localized: "Each tool's folder and the commands that start it go to the Trash, with the settings, keys and history inside. Purgier checks nothing is using them first."))
         }
         // A tool Go installed is one program, with no folder of its own (#578).
         if plan.tools.contains(where: \.install.isGoInstall) {
-            lines.append(String(localized: "A tool Go installed is one program file, and only that file goes to the Trash. Purge checks nothing is using it first."))
+            lines.append(String(localized: "A tool Go installed is one program file, and only that file goes to the Trash. Purgier checks nothing is using it first."))
         }
         return lines.isEmpty ? nil : lines.joined(separator: " ")
     }
@@ -668,7 +668,7 @@ struct CommandLineToolReviewSheet: View {
                 RemovalRowNote(settingsLine(tool.settingsFiles))
             }
             ForEach(tool.install.launchAgents, id: \.label) { job in
-                RemovalRowNote(String(localized: "Purge stops the background job \(job.label) first."))
+                RemovalRowNote(String(localized: "Purgier stops the background job \(job.label) first."))
             }
             if !tool.install.kept.isEmpty {
                 let kept = ListFormatter.localizedString(byJoining: tool.install.kept.map { displayDirectoryPath(for: $0) })
@@ -702,7 +702,7 @@ struct CommandLineToolReviewSheet: View {
                 }
             }
             if !tool.canRun {
-                RemovalRowNote(String(localized: "Purge couldn't find \(tool.manager.displayName) on this Mac. Copy the command and run it in Terminal."))
+                RemovalRowNote(String(localized: "Purgier couldn't find \(tool.manager.displayName) on this Mac. Copy the command and run it in Terminal."))
             }
             if case .failed(let message) = plan.state(of: tool.id) {
                 Text(message)

@@ -555,7 +555,7 @@ struct XcodeBuildFolderTests {
         #expect(!Policy.isProjectGone(gone.path))
     }
 
-    @Test("a project Purge may not look at is never called gone")
+    @Test("a project Purgier may not look at is never called gone")
     func unknownProjectIsNotCalledGone() {
         let text = XcodeBuildFolderScanPolicy.explanation(
             project: "App", lastBuilt: nil, projectExists: nil, rebuildNote: "Note."

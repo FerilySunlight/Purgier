@@ -26,7 +26,7 @@ struct MenuBarStatusIcon: View {
 
     static let image: NSImage = {
         guard let image = NSImage(named: "MenuBarIcon")?.copy() as? NSImage else {
-            return NSImage(systemSymbolName: "paintbrush.fill", accessibilityDescription: "Purge")!
+            return NSImage(systemSymbolName: "paintbrush.fill", accessibilityDescription: "Purgier")!
         }
         let ratio = image.size.height / max(image.size.width, 1)
         image.size = NSSize(width: barHeight / ratio, height: barHeight)
@@ -191,7 +191,7 @@ struct MenuBarContentView: View {
             MenuTextRow(title: String(localized: "Scan Caches & Dev Tools"), isEnabled: canScan) {
                 model.scanNow()
             }
-            MenuTextRow(title: String(localized: "Open Purge")) {
+            MenuTextRow(title: String(localized: "Open Purgier")) {
                 openPurge()
             }
             CheckForUpdatesRow(updater: updater)

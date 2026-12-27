@@ -9,8 +9,6 @@ struct AboutView: View {
     /// Counts rapid taps on the app icon; reaching the threshold toggles developer mode.
     @State private var iconTapCount = 0
     @State private var devModeFlash: String? = nil
-    @State private var copiedEmailAddress = false
-    @State private var copiedResetWork: DispatchWorkItem?
     var showsPageHeader = true
     /// When true, the parent owns scrolling and the macOS 26 progressive scroll-edge blur.
     var usesExternalScrollContainer = false
@@ -40,10 +38,7 @@ struct AboutView: View {
         VStack(alignment: .leading, spacing: AppStyle.Spacing.large) {
             appIdentitySection
             lifetimeStatsSection
-            VStack(alignment: .leading, spacing: AppStyle.Spacing.xSmall) {
-                actionCardSection
-                emailFallbackLine
-            }
+            actionCardSection
             footerSection
         }
         .frame(maxWidth: 560)
@@ -73,7 +68,7 @@ struct AboutView: View {
                 .contentShape(Rectangle())
                 .onTapGesture { registerIconTap() }
 
-            Text("Purge")
+            Text("Purgier")
                 .font(AppStyle.Typography.title)
 
             if let devModeFlash {
@@ -218,7 +213,7 @@ struct AboutView: View {
 
                 InsetCardDivider()
 
-                AboutActionRow(icon: "cup.and.saucer.fill", label: String(localized: "Buy me a coffee")) {
+                AboutActionRow(icon: "cup.and.saucer.fill", label: String(localized: "Buy the author of Purge a coffee")) {
                     // Counts as having seen the ask, so cleanups stop mentioning it.
                     SupportNudge.recordLinkOpened()
                     NSWorkspace.shared.open(SupportNudge.url)
@@ -227,69 +222,15 @@ struct AboutView: View {
         }
     }
 
-    /// Report a bug and Request a feature open GitHub, so people without a
-    /// GitHub account get the address to write to instead (#401).
-    private var emailFallbackLine: some View {
-        HStack(spacing: AppStyle.Spacing.xSmall) {
-            Text(String(localized: "No GitHub account? Email \(FeedbackLinks.emailAddress)"))
-                .font(AppStyle.Typography.metadata)
-                .foregroundStyle(AppColors.textSecondary)
-                .textSelection(.enabled)
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-            Button(copiedEmailAddress ? String(localized: "Copied") : String(localized: "Copy")) {
-                copyEmailAddress()
-            }
-            .buttonStyle(.purge(.secondary, size: .small))
-            .accessibilityLabel(String(localized: "Copy email address"))
-        }
-        .padding(.horizontal, AppStyle.Spacing.medium)
-        .onDisappear { copiedResetWork?.cancel() }
-    }
-
-    /// Shows "Copied" only when the clipboard took the address, for two
-    /// seconds after the latest click, and tells VoiceOver too.
-    private func copyEmailAddress() {
-        copiedResetWork?.cancel()
-        guard FinderReveal.copyText(FeedbackLinks.emailAddress) else {
-            // An earlier copy's "Copied" would be wrong now.
-            copiedEmailAddress = false
-            return
-        }
-        copiedEmailAddress = true
-        let announcer: NSObject = NSApp.keyWindow ?? NSApp
-        NSAccessibility.post(
-            element: announcer,
-            notification: .announcementRequested,
-            userInfo: [
-                .announcement: String(localized: "Copied"),
-                .priority: NSAccessibilityPriorityLevel.high.rawValue,
-            ]
-        )
-        let reset = DispatchWorkItem { copiedEmailAddress = false }
-        copiedResetWork = reset
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: reset)
-    }
-
     private var footerSection: some View {
         VStack(spacing: AppStyle.Spacing.xxSmallPlus) {
-            HStack(spacing: AppStyle.Spacing.xxSmall) {
-                Text("Made with")
+            Button {
+                NSWorkspace.shared.open(Self.originalRepoURL)
+            } label: {
+                Text("Unofficial fork of Purge by Jithin Sabu")
                     .foregroundStyle(AppColors.textSecondary)
-                Image(systemName: "heart.fill")
-                    .foregroundStyle(AppColors.statusDangerText)
-                Text("by")
-                    .foregroundStyle(AppColors.textSecondary)
-                Button {
-                    NSWorkspace.shared.open(xProfileURL)
-                } label: {
-                    Text("Jithin")
-                        .fontWeight(.medium)
-                        .foregroundStyle(AppColors.textPrimary)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Jithin on X")
             }
+            .buttonStyle(.plain)
             .font(AppStyle.Typography.metadata)
 
             Text(figures: footerVersionText, style: AppStyle.Typography.metadata)
@@ -343,11 +284,10 @@ struct AboutView: View {
         return formatter
     }()
 
-    private var xProfileURL: URL {
-        URL(string: "https://x.com/sabu_jithin")!
-    }
+    /// The app this one is a fork of.
+    static let originalRepoURL = URL(string: "https://github.com/jithin-sabu/purge-app")!
 
-    static let repoBaseURL = URL(string: "https://github.com/jithin-sabu/purge-app")!
+    static let repoBaseURL = URL(string: "https://github.com/GrazySmash/Purgier")!
 
     static var allowlistPolicyURL: URL {
         allowlistPolicyURL(version: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String)
@@ -398,7 +338,7 @@ private struct LifetimeSizeComparisonChip: View {
 private struct AboutAllowlistSummaryBlock: View {
     var body: some View {
         VStack(alignment: .leading, spacing: AppStyle.Spacing.small) {
-            Text("what purge can clean")
+            Text("what purgier can clean")
                 .font(AppStyle.Typography.metadata.weight(.semibold))
                 .foregroundStyle(AppColors.textSecondary)
                 .textCase(.uppercase)

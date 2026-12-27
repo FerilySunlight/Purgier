@@ -1,6 +1,6 @@
 # Security Policy
 
-Purge is an open-source macOS app that deletes files, so security and safety
+Purgier is an open-source macOS app that deletes files, so security and safety
 are the whole point. This document explains how the app protects you, what it
 runs as root, what it sends off your Mac, and how to report a problem.
 
@@ -9,7 +9,7 @@ runs as root, what it sends off your Mac, and how to report a problem.
 If you find a security issue, a safety gap in the deletion logic, or a path
 that could be deleted when it shouldn't be, please report it.
 
-- Open a [private security advisory](https://github.com/jithin-sabu/purge-app/security/advisories/new), or
+- Open a [private security advisory](https://github.com/GrazySmash/Purgier/security/advisories/new), or
 - Email the maintainer at the address listed on the GitHub profile.
 
 Please do not open a public issue for a security or data-loss vulnerability
@@ -18,19 +18,19 @@ until it has been addressed. For non-security bugs, a normal issue is fine.
 I aim to respond within a few days. This is a solo, free project, so please be
 patient, but safety reports get priority over everything else.
 
-## How Purge protects you
+## How Purgier protects you
 
 - **Trash by default.** Files and folders are moved to the macOS Trash, so
-  you can put them back until you empty it yourself. Purge has no button that
+  you can put them back until you empty it yourself. Purgier has no button that
   empties the Trash. If you turn on a switch in Settings, which is off until
   you do, the finished screen of a clean you start can delete for good what
-  that clean moved to your Trash, once you confirm. Purge
+  that clean moved to your Trash, once you confirm. Purgier
   remembers each item's identity on disk, not only its name, and leaves alone
   anything you put back or replaced. Past that it works like Empty Trash: an
   item is deleted even when an app still has it open, or when something was
   written or added to it after the clean. A file or folder with a locked or
   protected part stays whole, and the screen lists it with the reason. A
-  folder that Purge empties entry by entry is judged entry by entry, so its
+  folder that Purgier empties entry by entry is judged entry by entry, so its
   other entries can be deleted while a locked one stays. This needs Full
   Disk Access.
   Some removals are for good from the start. iOS simulators
@@ -38,7 +38,7 @@ patient, but safety reports get priority over everything else.
   Toolchain goes through `xcodebuild -deleteComponent`, and Xcode downloads it
   again when a project needs it. Time Machine local
   snapshots go through `diskutil apfs deleteSnapshot`, one snapshot at a time
-  on the startup disk; Purge asks first and keeps the newest snapshot, every
+  on the startup disk; Purgier asks first and keeps the newest snapshot, every
   one kept from a backup, and any that is in use or that macOS protects. The
   Apple
   Intelligence models on macOS 27 are released through Apple's own asset
@@ -49,11 +49,11 @@ patient, but safety reports get priority over everything else.
   steps (services, helper tools, installer receipts) permanently too; the
   review sheet says so, and a cask app has a Move All to Trash button to take
   the Trash route instead. Docker Desktop's data
-  folder goes to the Trash. Purge does not run `docker system prune`.
+  folder goes to the Trash. Purgier does not run `docker system prune`.
   Keep Only in iCloud in Large Files (Finder's Remove Download) deletes
   nothing: it drops the copy of an iCloud file on this Mac through
   `FileManager.evictUbiquitousItem(at:)`, and the file stays in iCloud and in
-  its folder. Purge does it only for a file you picked that is fully
+  its folder. Purgier does it only for a file you picked that is fully
   uploaded, has no sync conflict, is not set to Keep Downloaded, has not
   changed for five minutes and is not open in an app.
 - **Allowlist-based deletion.** Only paths that match an explicit safety
@@ -62,7 +62,7 @@ patient, but safety reports get priority over everything else.
 - **Never-delete protections.** Critical locations are blocked outright, and
   certain protected folders are only ever cleaned by their contents, never
   removed themselves.
-- **You choose what goes.** Purge shows what is reclaimable and you select
+- **You choose what goes.** Purgier shows what is reclaimable and you select
   what to clear. The only thing that runs on its own is scheduled cleaning,
   which is off until you turn it on and only clears items marked Safe. The
   first scheduled clean lists what it would move and waits for you to approve
@@ -70,24 +70,26 @@ patient, but safety reports get priority over everything else.
 - **Open source.** The full deletion logic, including the allowlist, is in this
   repo for you to read or build from source yourself.
 
-The full list of what Purge will never touch, every location it is allowed to
-clean, and the Safe or Check First label on each item are on the
-[safety page](https://purgemac.com/safety). The page is generated from the
-app's source at build time, so it always matches the release it names.
+The full list of what Purgier will never touch, every location it is allowed to
+clean, and the Safe or Check First label on each item are in
+[`DeletionSafetyPolicy.swift`](purge/Services/DeletionSafetyPolicy.swift) and
+[`explanations.json`](purge/Resources/explanations.json).
 
-When Purge has removed something it should not have, or could have, the
+When Purgier has removed something it should not have, or could have, the
 incident, the fix and what would have caught it earlier are written up in
 [docs/safety-notes.md](docs/safety-notes.md). Entries are added only when
 something real happens.
 
 ## What runs as root
 
-Purge has one privileged helper, `io.getpurge.helper`. It is not set up when
-you install the app. Purge asks you to enable it only when something you chose
+The code has one privileged helper, which **this fork switches off**
+(`PurgeHelperConstants.isAvailable`), because it only works in an app signed by
+an Apple developer team. This is how it works in Purge. It is not set up when
+you install the app. Purgier asks you to enable it only when something you chose
 to remove can't be moved without it: an app an administrator installed, or the
 files a finished macOS update left in `/System/Volumes/Data/macOS Install Data`. macOS
 then asks you to approve it under Login Items in System Settings. You can turn
-it off at any time in Purge under Settings > Protected App Removal, or in Login
+it off at any time in Purgier under Settings > Protected App Removal, or in Login
 Items.
 
 The helper does one thing: it moves an approved path into your Trash and hands
@@ -95,9 +97,9 @@ ownership of it back to you. It never deletes anything. The code is
 in [`PurgeHelper/HelperService.swift`](PurgeHelper/HelperService.swift), and
 it checks every request five ways:
 
-- **Only the real Purge app can connect.** macOS checks each connection
+- **Only the real Purgier app can connect.** macOS checks each connection
   through `NSXPCConnection.setCodeSigningRequirement` and refuses any caller
-  that is not the notarized Purge app signed by the same Apple developer team
+  that is not the notarized Purgier app signed by the same Apple developer team
   ([`PurgeHelper/HelperListenerDelegate.swift`](PurgeHelper/HelperListenerDelegate.swift)).
   The app runs the same check in reverse before it trusts the helper.
 - **Only with an administrator.** An administrator's own request goes ahead.
@@ -151,32 +153,32 @@ older copy running as root.
 
 ## Apple Intelligence models
 
-On macOS 27, Purge can remove the Apple Intelligence models and download them
-again (issue #133). This is the one place Purge uses private Apple interfaces
+On macOS 27, Purgier can remove the Apple Intelligence models and download them
+again (issue #133). This is the one place Purgier uses private Apple interfaces
 and the one change it makes that outlasts the app:
 
 - **Two private calls**, both to Apple's asset subscription service: one asks
   it to release the model sets, the other asks for them back. They run in a
-  separate helper, `io.getpurge.assetworker`, started once per call and gone
-  after it, so a change in a future macOS crashes that helper and not Purge.
+  separate helper, `io.github.grazysmash.purgier.assetworker`, started once per call and gone
+  after it, so a change in a future macOS crashes that helper and not Purgier.
   When that service refuses or drops the connection, the helper sends the
   same request once more through Apple's `com.apple.siri.uaf.service`, which
   passes it on. From macOS 27.3 the first service refuses every app Apple
   didn't sign, so there each request takes the second route.
-  Purge checks that macOS still names each set as expected before sending
+  Purgier checks that macOS still names each set as expected before sending
   anything, and never sends a release with an empty list, which macOS would
   read as every asset on the Mac.
 - **One configuration profile**, which you install yourself in System
   Settings. It only points the model downloads at a path on Apple's download
   server that has nothing under it, so macOS asks, gets refused, and does not
-  fetch them again. Purge itself sends nothing there. It stays in Device
+  fetch them again. Purgier itself sends nothing there. It stays in Device
   Management until you choose Download Again or remove it there. Download
   Again also asks macOS for the models back. When a removal took nothing, the
   same button reads Remove Profile and only removes the profile. Earlier
   versions used a dead local address instead, which macOS kept retrying,
-  and that made macOS updates get stuck. Purge offers Update Profile to
+  and that made macOS updates get stuck. Purgier offers Update Profile to
   replace that one.
-- **One log read, after a failure only.** When a request fails, Purge reads
+- **One log read, after a failure only.** When a request fails, Purgier reads
   what the asset service, `assetsubscriptiond`, logged meanwhile with
   `log show`, so the row's Details can show it. Private values stay redacted,
   and nothing leaves the Mac unless you copy it into a report.
@@ -185,66 +187,21 @@ and the one change it makes that outlasts the app:
 
 ## Updates
 
-Purge updates itself through [Sparkle](https://sparkle-project.org). Every
-update is signed with an EdDSA key that exists only on the developer's machine.
-The matching public key is built into the app (`SUPublicEDKey` in
-[`purge/Info.plist`](purge/Info.plist)), and Purge refuses any download whose
-signature does not match it. Someone who took over the download server, or
-updates.purgemac.com, still could not push an update Purge would install.
+Purgier doesn't update itself. The original's update feed and signing key are
+not in this fork, so nothing can replace the app through them. **Check for
+updates** opens the releases page in your browser.
 
 ## Network
 
-Purge connects on its own only for updates: the daily update check and, if you
-turn on Download and install updates automatically, the update download. Once a
-day it fetches a small XML file (the appcast) from updates.purgemac.com to see
-whether a newer version exists. That is a small server that passes on the
-appcast from this repo. It counts checks and downloads in aggregate, as daily
-totals by Purge version, and stores no IP address or anything else that
-identifies you. If it can't be reached, the next check fetches the appcast
-straight from this repo on GitHub. Apart from the Purge version, the check sends
-nothing about you, your files, or your Mac, and there is no analytics or crash
-reporting. With automatic installs on, a new version is downloaded when the
-check finds one. The download link goes through updates.purgemac.com so it can
-be counted, and the file itself still comes from GitHub releases. Its signature
-is checked before it is installed. You can turn the check off in Purge under
-Settings > Updates > Check for updates automatically, which also stops the
-downloads. Links in the app, such as the GitHub page, open in your browser only
-when you click them.
-
-One setting reaches GitHub, and it is off unless you turn it on: Show pull
-requests from GitHub, which only appears when the GitHub CLI (`gh`) is
-installed. While it is on, each Dev Tools scan runs `gh pr list` once for every
-repository with a github.com `origin` that has a worktree Purge can remove.
-That sends GitHub the repository's name through your own `gh` sign-in. Purge
-stores no GitHub token, and the answer only sets the icons in the git worktrees
-card. It never decides what Purge may remove.
+Purgier sends nothing about you, your Mac or your files. Links open in your
+browser. If you turn on **Show pull requests from GitHub**, the GitHub CLI asks
+GitHub about your repositories.
 
 ## Verifying your download
 
-Each release ships with a `.dmg.sha256` checksum file. Download it into the same
-folder as the DMG, then in Terminal:
-
-```
-shasum -a 256 -c Purgev*.dmg.sha256
-```
-
-This confirms the file you downloaded matches the published release.
-
-The release DMG is signed with a Developer ID Application certificate
-(Jithin Sabu, team BX83ZBV95B), notarized by Apple, and stapled.
-`scripts/make-dmg.sh` does that signing, notarization, and stapling. The
-official Homebrew cask installs the same DMG (`brew install --cask purge`) and
-checks its checksum. macOS opens that copy normally. The unsigned build in
-GitHub Actions only compiles and runs tests. It is not a download. A copy you
-build yourself is not notarized.
-
-To check the signature of the installed release:
-
-```
-spctl --assess --verbose /Applications/Purge.app
-```
-
-The output should say `accepted` and `source=Notarized Developer ID`.
+There are no ready-made builds yet. Build Purgier from this repo, as
+[README.md](README.md#install) says. That copy is signed only for your own Mac
+and is not notarized. A `Purgier.app` from anywhere else didn't come from here.
 
 ## Supported versions
 

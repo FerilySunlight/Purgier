@@ -149,7 +149,7 @@ struct CargoTargetDirScanPolicyTests {
                files: ["/Users/someone/.cargo/config.toml": "[build]\ntarget-dir = \"/x\"\n"], root: nil),
         Lookup(name: "no setting finds nothing", environment: [:], files: [:], root: nil),
         Lookup(
-            name: "a value Purge can't read for sure finds nothing",
+            name: "a value Purgier can't read for sure finds nothing",
             environment: [:],
             files: ["/Users/someone/.cargo/config.toml": "build.target-dir = \"/Users/someone/fromfile\"\n"],
             root: nil

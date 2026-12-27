@@ -33,7 +33,7 @@ enum EverythingElseStyle {
         case .mailAndMessages:
             return String(localized: "Mail's messages and attachments, and the photos and videos people send you in Messages.")
         case .protectedCaches:
-            return String(localized: "Cache folders that aren't on Purge's list of caches known to rebuild themselves, so Purge leaves them alone.")
+            return String(localized: "Cache folders that aren't on Purgier's list of caches known to rebuild themselves, so Purgier leaves them alone.")
         case .developer:
             return String(localized: "Code projects, Xcode's other data, and the toolchains, packages and AI agent data that developer tools keep in hidden folders in your home folder.")
         case .appData:
@@ -47,7 +47,7 @@ enum EverythingElseStyle {
         case .macOS:
             return String(localized: "The operating system, on its own read-only volume. It can't be changed or removed.")
         case .systemData:
-            return String(localized: "Snapshots, virtual memory, logs and other space macOS manages itself, plus anything Purge couldn't read.")
+            return String(localized: "Snapshots, virtual memory, logs and other space macOS manages itself, plus anything Purgier couldn't read.")
         }
     }
 
@@ -55,15 +55,15 @@ enum EverythingElseStyle {
     static func whyNotCleanable(_ group: EverythingElseGroup) -> String {
         switch group {
         case .otherApps:
-            return String(localized: "This is an installed app or game. The store that installed it knows how to remove it, so Purge leaves that to it.")
+            return String(localized: "This is an installed app or game. The store that installed it knows how to remove it, so Purgier leaves that to it.")
         case .mediaLibraries, .mailAndMessages:
-            return String(localized: "An app manages this library and expects every file in it. Removing parts of it from outside the app can corrupt the library, so Purge only ever shows it.")
+            return String(localized: "An app manages this library and expects every file in it. Removing parts of it from outside the app can corrupt the library, so Purgier only ever shows it.")
         case .protectedCaches:
-            return String(localized: "Purge cleans a cache only when it is on the list of caches known to rebuild themselves. This folder isn't on that list, so it could hold things the app can't get back.")
+            return String(localized: "Purgier cleans a cache only when it is on the list of caches known to rebuild themselves. This folder isn't on that list, so it could hold things the app can't get back.")
         case .appData:
             return String(localized: "App data holds settings, documents, databases and offline downloads. Only the cache folders inside it are known to be safe, and App Caches already lists those.")
         case .documents:
-            return String(localized: "These are your own files. Purge never cleans them on its own; Large Files lists the biggest so you can decide one by one.")
+            return String(localized: "These are your own files. Purgier never cleans them on its own; Large Files lists the biggest so you can decide one by one.")
         case .developer:
             return String(localized: "Projects and tool folders mix caches with source code, installed packages, keys and settings. Dev Tools lists the parts that are safe to clean; the rest stays.")
         case .otherUsers:
@@ -87,9 +87,9 @@ enum EverythingElseStyle {
         case .managedInApps:
             return String(localized: "Free this space from inside the app that keeps it.")
         case .yourFiles:
-            return String(localized: "Yours to keep or remove. Purge shows where they are and doesn't decide.")
+            return String(localized: "Yours to keep or remove. Purgier shows where they are and doesn't decide.")
         case .leftAlone:
-            return String(localized: "Purge doesn't consider these safe to delete, so it never touches them.")
+            return String(localized: "Purgier doesn't consider these safe to delete, so it never touches them.")
         case .managedByMacOS:
             return String(localized: "macOS creates and frees this space itself. There is nothing to do here.")
         }
@@ -208,7 +208,7 @@ struct OverviewEverythingElseRow: View {
         case .waiting, .measuring, .refreshing:
             return String(localized: "Measuring what it holds…")
         case .notMeasured, .ready:
-            return String(localized: "macOS, your documents and photos, and files Purge doesn't sort")
+            return String(localized: "macOS, your documents and photos, and files Purgier doesn't sort")
         }
     }
 }

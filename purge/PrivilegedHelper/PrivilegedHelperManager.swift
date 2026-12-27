@@ -60,7 +60,7 @@ final class PrivilegedHelperManager: ObservableObject {
             // call it when macOS still says "enabled" but dropped the launch job after
             // an app update, because that call loads the approved helper again.
             if statusBeforeRegistration != .enabled {
-                NSLog("Purge: helper register() threw — %@", error.localizedDescription)
+                NSLog("Purgier: helper register() threw — %@", error.localizedDescription)
             }
         }
         switch service.status {
@@ -76,7 +76,7 @@ final class PrivilegedHelperManager: ObservableObject {
             try await service.unregister()
             return true
         } catch {
-            NSLog("Purge: helper unregister() failed — %@", error.localizedDescription)
+            NSLog("Purgier: helper unregister() failed — %@", error.localizedDescription)
             return false
         }
     }
@@ -166,7 +166,7 @@ final class PrivilegedHelperManager: ObservableObject {
                 // more paths. Mark them indeterminate — same as the timeout path — so the
                 // caller keeps the honest original error instead of demoting an enabled
                 // helper to a "needs administrator setup" retry.
-                NSLog("Purge: helper XPC error — %@", error.localizedDescription)
+                NSLog("Purgier: helper XPC error — %@", error.localizedDescription)
                 box.resume(returning: PrivilegedMoveResult(moved: [], failed: [], indeterminate: urls))
             } as? PurgeHelperProtocol
 
@@ -252,7 +252,7 @@ final class PrivilegedHelperManager: ObservableObject {
 
     private func reloadRegistration() async {
         if await unregister() == false {
-            NSLog("Purge: could not remove the helper registration before reloading it")
+            NSLog("Purgier: could not remove the helper registration before reloading it")
         }
         try? await Task.sleep(for: .milliseconds(500))
         register()
@@ -322,13 +322,13 @@ enum HelperReconciler {
         guard let reload else {
             // This copy may not repair the registration (see `mayRepairRegistration`),
             // so report what it found without touching the helper.
-            NSLog("Purge: helper not ready and this copy of Purge may not reload it")
+            NSLog("Purgier: helper not ready and this copy of Purgier may not reload it")
             return installed == nil ? .unresponsive : .staleVersion
         }
         if let installed {
-            NSLog("Purge: stale helper %@ (want %@), reloading", installed, expectedVersion)
+            NSLog("Purgier: stale helper %@ (want %@), reloading", installed, expectedVersion)
         } else {
-            NSLog("Purge: enabled helper is unreachable, reloading")
+            NSLog("Purgier: enabled helper is unreachable, reloading")
         }
         await reload()
 
@@ -339,7 +339,7 @@ enum HelperReconciler {
         let afterReload = await probe()
         if afterReload == expectedVersion { return .ready }
         NSLog(
-            "Purge: helper not ready after reload (installed %@, want %@), not sending the move",
+            "Purgier: helper not ready after reload (installed %@, want %@), not sending the move",
             afterReload ?? "unreachable",
             expectedVersion
         )

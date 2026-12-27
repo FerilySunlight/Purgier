@@ -57,6 +57,11 @@ enum AppBootstrapper {
         }
         RemovedAppMonitor.shared.attach(store: env.store)
         env.store.startWatchingAppFolderDrives()
+        // While Purge stays in the menu bar the file list is always ready, as in
+        // a search utility. On demand it is read when File Search is opened.
+        if StartupPreferenceStore.persistedShowsMenuBarIcon(), !RemovedAppMonitor.startsWindowless {
+            FileSearchModel.shared.start()
+        }
         CleaningQuitGuard.isCleaningActive = { [weak store = env.store] in
             store?.isAnyCleanInProgress ?? false
         }

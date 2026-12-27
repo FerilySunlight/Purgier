@@ -213,7 +213,7 @@ nonisolated struct TrashedCopyRemover: Sendable {
         }
         guard !movable.isEmpty else { return result }
 
-        let stagingName = "Purge \(UUID().uuidString)"
+        let stagingName = "Purgier \(UUID().uuidString)"
         guard mkdirat(trash, stagingName, 0o700) == 0 else {
             result.keep(movable.map(\.copy), .failed)
             return result

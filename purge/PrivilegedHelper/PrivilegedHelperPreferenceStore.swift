@@ -43,7 +43,7 @@ final class PrivilegedHelperPreferenceStore: ObservableObject {
             // Only on a change: lets us confirm from Console what the app actually
             // reads after the user flips the switch, when a non-notarized dev build
             // makes SMAppService status hard to trust.
-            NSLog("Purge: helper status = %ld", latest.rawValue)
+            NSLog("Purgier: helper status = %ld", latest.rawValue)
             status = latest
         }
         if status == .enabled, lastRegistrationFailed { lastRegistrationFailed = false }
@@ -61,6 +61,7 @@ final class PrivilegedHelperPreferenceStore: ObservableObject {
     private var approvalMonitorTask: Task<Void, Never>?
 
     func setEnabled(_ enabled: Bool) {
+        guard PurgeHelperConstants.isAvailable || !enabled else { return }
         desiredEnabled = enabled
         lastRegistrationFailed = false
         if !enabled { stopWaitingForApproval() }
@@ -79,7 +80,7 @@ final class PrivilegedHelperPreferenceStore: ObservableObject {
                 case .failed(let detail):
                     stopWaitingForApproval()
                     lastRegistrationFailed = true
-                    NSLog("Purge: helper registration failed — %@", detail)
+                    NSLog("Purgier: helper registration failed — %@", detail)
                 }
             } else {
                 await manager.unregister()

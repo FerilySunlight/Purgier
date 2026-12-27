@@ -46,8 +46,8 @@ nonisolated enum BuildCacheInUseCheck {
         }
     }
 
-    static let inUseReasonKey = "An app or tool is using this, so Purge left it alone."
-    static let unavailableReasonKey = "Purge couldn't check whether an app or tool is using this, so it left it alone."
+    static let inUseReasonKey = "An app or tool is using this, so Purgier left it alone."
+    static let unavailableReasonKey = "Purgier couldn't check whether an app or tool is using this, so it left it alone."
 
     /// One process: its whole command line, and the program that starts it.
     struct RunningCommand: Equatable, Sendable {

@@ -19,7 +19,7 @@
 "All images, containers and volumes; some hold databases. To keep volumes, run docker --context desktop-linux system prune while Docker is open or quit Docker." = "Imagens, contêineres e volumes, alguns com bancos. Para manter volumes, rode docker --context desktop-linux system prune com o Docker aberto, ou encerre-o.";
 "An older Android NDK. Gradle downloads it again when a project needs it. A build without Gradle may fail until you reinstall it. The newest one stays." = "Um Android NDK antigo. O Gradle o baixa de novo se um projeto precisar. Um build sem Gradle pode falhar até você reinstalá-lo. O mais novo fica.";
 "An older Android SDK platform. Gradle downloads it again when a project needs it, or reinstall it in the SDK Manager. The newest and those your projects name stay." = "Plataforma antiga do Android SDK. O Gradle a baixa se um projeto pedir, ou reinstale no SDK Manager. Ficam a mais nova e as usadas nos projetos.";
-"An older Node.js from nvm. No alias, .nvmrc Purge found, global package or npm config uses it. The newest of each major stays. nvm install brings it back." = "Node.js antigo do nvm, sem uso por alias, .nvmrc achado pelo Purge, pacote global ou config npm. Fica o mais novo de cada major; nvm install o traz.";
+"An older Node.js from nvm. No alias, .nvmrc Purgier found, global package or npm config uses it. The newest of each major stays. nvm install brings it back." = "Node.js antigo do nvm, sem uso por alias, .nvmrc achado pelo Purgier, pacote global ou config npm. Fica o mais novo de cada major; nvm install o traz.";
 "Analysis results the Dart and Flutter language server keeps in ~/.dartServer so projects open faster. Safe to delete; the analyzer rebuilds them." = "Análises que o servidor de linguagem Dart e Flutter guarda em ~/.dartServer para abrir projetos rápido. Pode apagar; o analisador as recria.";
 "Android Build Cache" = "Cache de Build do Android";
 "Android Build Output" = "Saída de Build do Android";
@@ -308,7 +308,7 @@
 "Provider plugins and modules Terraform downloads for a workspace. Safe to delete and re-downloaded by terraform init." = "Plugins de providers e módulos que o Terraform baixa por workspace. Pode apagar; terraform init os baixa de novo.";
 "Proxyman Network Tool" = "Ferramenta de Rede Proxyman";
 "Puppeteer Browsers" = "Navegadores do Puppeteer";
-"Purge App" = "App Purge";
+"Purge App" = "App Purgier";
 "Python Bytecode Cache" = "Cache de Bytecode Python";
 "Python Environment" = "Ambiente Python";
 "Python packages uv downloaded and built. uv gets them again when needed, but tools running through uvx can stop, and environments in symlink mode break." = "Pacotes Python que o uv baixou e compilou. O uv os obtém se preciso, mas ferramentas via uvx podem parar e ambientes em modo symlink quebram.";
@@ -617,15 +617,15 @@
 "tox Environments" = "Ambientes do tox";
 "uv Package Cache" = "Cache de Pacotes do uv";
 "Vite+ Node.js Version" = "Versão do Node.js do Vite+";
-"An older Node.js from Vite+. No default, pin Purge found, global tool or npm config uses it. The newest of each major stays. vp env install brings it back." = "Node.js antigo do Vite+. Nenhum padrão, pin visto pelo Purge, ferramenta global ou config npm o usa. Fica o mais novo de cada major. vp env install o traz.";
+"An older Node.js from Vite+. No default, pin Purgier found, global tool or npm config uses it. The newest of each major stays. vp env install brings it back." = "Node.js antigo do Vite+. Nenhum padrão, pin visto pelo Purgier, ferramenta global ou config npm o usa. Fica o mais novo de cada major. vp env install o traz.";
 "Unfinished Vite+ Node Downloads" = "Downloads Incompletos do Node do Vite+";
 "Folders a stopped Vite+ install left while downloading Node.js. Only folders untouched for a day are listed. Installed versions stay." = "Pastas deixadas por uma instalação parada do Vite+ ao baixar o Node.js. Só lista as intocadas há um dia. Versões instaladas ficam.";
 "rustup Rust Toolchain" = "Toolchain Rust do rustup";
-"An older Rust toolchain from rustup. Not the default, and no override or rust-toolchain file Purge found names it. rustup toolchain install brings it back." = "Toolchain Rust antiga do rustup. Não é a padrão, e nenhum override ou arquivo rust-toolchain achado pelo Purge a cita. rustup toolchain install a restaura.";
+"An older Rust toolchain from rustup. Not the default, and no override or rust-toolchain file Purgier found names it. rustup toolchain install brings it back." = "Toolchain Rust antiga do rustup. Não é a padrão, e nenhum override ou arquivo rust-toolchain achado pelo Purgier a cita. rustup toolchain install a restaura.";
 "uv Python Version" = "Versão do Python do uv";
-"An older uv Python patch. No environment, .python-version or setting Purge found uses it. Tools that call it by path break until uv python install restores it." = "Patch antigo de Python do uv. Nenhum ambiente, .python-version ou ajuste visto pelo Purge o usa. Chamadas pelo caminho falham até uv python install o repor.";
+"An older uv Python patch. No environment, .python-version or setting Purgier found uses it. Tools that call it by path break until uv python install restores it." = "Patch antigo de Python do uv. Nenhum ambiente, .python-version ou ajuste visto pelo Purgier o usa. Chamadas pelo caminho falham até uv python install o repor.";
 "pyenv Python Version" = "Versão do Python do pyenv";
-"A Python from pyenv, not run for 90 days and not the newest of its minor. No pin, venv or config Purge found uses it. pyenv install brings it back." = "Python do pyenv sem uso há 90 dias e não o mais novo da sua minor. Nenhum pin, venv ou config achado pelo Purge o usa. pyenv install o restaura.";
+"A Python from pyenv, not run for 90 days and not the newest of its minor. No pin, venv or config Purgier found uses it. pyenv install brings it back." = "Python do pyenv sem uso há 90 dias e não o mais novo da sua minor. Nenhum pin, venv ou config achado pelo Purgier o usa. pyenv install o restaura.";
 "Xcode Build Files Elsewhere" = "Arquivos de Build do Xcode em Outros Locais";
 "Xcode makes these files again the next time you build the project." = "O Xcode recria esses arquivos no próximo build do projeto.";
 "Claude Cowork VM Disk" = "Disco da VM do Claude Cowork";

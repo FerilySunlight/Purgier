@@ -85,7 +85,7 @@ struct BuildFolderBackupExclusionTests {
         #expect(error == ENOATTR)
     }
 
-    @Test("tmutil reads a folder Purge marked as excluded")
+    @Test("tmutil reads a folder Purgier marked as excluded")
     func tmutilAgrees() async throws {
         let fixture = try Fixture()
         let modules = try fixture.folder("app/node_modules")
@@ -346,7 +346,7 @@ struct BuildFolderBackupExclusionTests {
         }
     }
 
-    @Test("Uninstall Purge clears Purge's marks and turns the switch off before anything moves")
+    @Test("Uninstall Purgier clears Purgier's marks and turns the switch off before anything moves")
     func uninstallClearsMarksFirst() async throws {
         let fixture = try Fixture()
         let modules = try fixture.folder("app/node_modules")
@@ -413,7 +413,7 @@ struct BuildFolderBackupExclusionTests {
         #expect(!SelfUninstaller.clearsTimeMachineMarks(bundleIdentifier: ""))
     }
 
-    @Test("Uninstall Purge leaves a folder the user excluded as it was")
+    @Test("Uninstall Purgier leaves a folder the user excluded as it was")
     func uninstallLeavesTheUsersOwnExclusion() async throws {
         let fixture = try Fixture()
         let modules = try fixture.folder("app/node_modules")
@@ -454,7 +454,7 @@ struct BuildFolderBackupExclusionTests {
         #expect(await controller.needsTurningOffForUninstall() == false)
     }
 
-    @Test("A list that can't be read stops Uninstall Purge before anything moves, and is left alone")
+    @Test("A list that can't be read stops Uninstall Purgier before anything moves, and is left alone")
     func uninstallStopsOnUnreadableList() async throws {
         let ledger = ledger()
         try FileManager.default.createDirectory(at: AppSupportFolder.url(), withIntermediateDirectories: true)
@@ -482,7 +482,7 @@ struct BuildFolderBackupExclusionTests {
         #expect(mover.dataMoves == 1)
     }
 
-    @Test("A marked folder that can't be read stops Uninstall Purge, and Try Again clears it once it can")
+    @Test("A marked folder that can't be read stops Uninstall Purgier, and Try Again clears it once it can")
     func uninstallStopsWhileAMarkCannotBeRead() async throws {
         let fixture = try Fixture()
         let parent = try fixture.folder("locked")
@@ -514,7 +514,7 @@ struct BuildFolderBackupExclusionTests {
         #expect(ledger.reload()?.isEmpty == true)
     }
 
-    @Test("A list in a folder that can't be searched reads as unreadable, not empty, and stops Uninstall Purge")
+    @Test("A list in a folder that can't be searched reads as unreadable, not empty, and stops Uninstall Purgier")
     func uninstallStopsWhileTheListCannotBeReached() async throws {
         let fixture = try Fixture()
         let modules = try fixture.folder("app/node_modules")
@@ -736,7 +736,7 @@ struct BuildFolderBackupLedgerTests {
         #expect(BuildFolderBackupExclusion.openFolder("\(boundary)/elsewhere/../code", below: boundary) == -1)
     }
 
-    @Test("Turning off clears a list restored after Purge last read it")
+    @Test("Turning off clears a list restored after Purgier last read it")
     func clearReadsTheListFromDisk() throws {
         let base = try base()
         defer { try? FileManager.default.removeItem(at: base) }
@@ -782,7 +782,7 @@ struct BuildFolderBackupLedgerTests {
         #expect(BuildFolderBackupExclusion.setExcluded(false, path: modules.path, identity: identity) == .done)
     }
 
-    @Test("A mark is confirmed on the list once Purge's own write succeeds")
+    @Test("A mark is confirmed on the list once Purgier's own write succeeds")
     func markIsConfirmed() throws {
         let base = try base()
         defer { try? FileManager.default.removeItem(at: base) }
@@ -801,7 +801,7 @@ struct BuildFolderBackupLedgerTests {
         #expect(BuildFolderBackupExclusion.clearAll(ledger: ledger).cleared == 1)
     }
 
-    @Test("Another app's mark set mid-pass drops Purge's entry, at any time of the second")
+    @Test("Another app's mark set mid-pass drops Purgier's entry, at any time of the second")
     func markSetMidPassDropsTheEntry() throws {
         let base = try base()
         defer { try? FileManager.default.removeItem(at: base) }
@@ -865,7 +865,7 @@ struct BuildFolderBackupLedgerTests {
         #expect(BuildFolderBackupExclusion.setExcluded(false, path: modules.path, identity: identity) == .done)
     }
 
-    @Test("A mark Purge never confirmed is left on the folder when the switch goes off")
+    @Test("A mark Purgier never confirmed is left on the folder when the switch goes off")
     func unconfirmedMarkIsNotCleared() throws {
         let base = try base()
         defer { try? FileManager.default.removeItem(at: base) }

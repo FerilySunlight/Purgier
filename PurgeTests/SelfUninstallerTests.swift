@@ -5,7 +5,7 @@ import Testing
 /// Uninstall Purge's run (#330), with fake parts and a fake mover: nothing here
 /// touches `SMAppService`, launchd, pbs, notifications or the Trash.
 @MainActor
-@Suite("Uninstall Purge run")
+@Suite("Uninstall Purgier run")
 struct SelfUninstallerTests {
     /// A background part that is on or off, and may refuse to turn off.
     final class FakePart: SelfUninstallPartControl {
@@ -403,7 +403,7 @@ struct SelfUninstallerTests {
 /// The store side of Uninstall Purge: while it runs, nothing else may start,
 /// and its sheet never opens over another.
 @MainActor
-@Suite("Uninstall Purge store gate")
+@Suite("Uninstall Purgier store gate")
 struct SelfUninstallStoreGateTests {
     @Test func runningHoldsCleansAndScheduledCleans() {
         let scans = FakeScans()

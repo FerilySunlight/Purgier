@@ -230,7 +230,7 @@ struct IntentRouterTests {
 
         let (kept, untouched, keptSession) = await run([row("busy"), row("unknown")])
         #expect(kept == .nothingMovedWithCacheInUse)
-        #expect(kept.dialog == "Nothing moved. Something safe to clean was in use, or Purge couldn't check it.")
+        #expect(kept.dialog == "Nothing moved. Something safe to clean was in use, or Purgier couldn't check it.")
         #expect(untouched.trashedPaths.isEmpty)
         let session = try #require(keptSession)
         #expect(session.outcome == .skippedOnly)
@@ -318,7 +318,7 @@ struct IntentRouterTests {
         #expect(IntentRouter.CleanOutcome.cleaned(bytes: 1_610_000_000, failedCount: 2).dialog
             == "Moved \(size) of junk to the Trash. 2 items couldn't be moved.")
         #expect(IntentRouter.CleanOutcome.cleaned(bytes: 0, failedCount: 3).dialog
-            == "Purge couldn't move the junk to the Trash. Open Purge to see why.")
+            == "Purgier couldn't move the junk to the Trash. Open Purgier to see why.")
     }
 
     // MARK: Uninstall an app
@@ -536,7 +536,7 @@ struct IntentRouterTests {
         )
     }
 
-    @Test("The app picker uses the uninstaller's ids and never lists system apps or Purge")
+    @Test("The app picker uses the uninstaller's ids and never lists system apps or Purgier")
     func appPickerMatchesUninstaller() {
         let discovered = AppUninstallScanner.discoverInstalledApps()
         // Resolved, because `/Applications/Safari.app` links into `/System` (#176).

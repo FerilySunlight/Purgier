@@ -8,6 +8,10 @@ import Foundation
 /// under Done covers big cleans in between, at most once a week, and the card
 /// restarts that week too. Once either link has been opened, neither returns.
 enum SupportNudge {
+    /// Off in this fork: its cleans don't ask for money. The link to the author
+    /// of Purge stays on the About page.
+    static let showsAfterCleans = false
+
     static let url = URL(string: "https://buymeacoffee.com/jithinsabu")!
 
     /// Milestones in decimal gigabytes, matching how `formatBytes` reports sizes:
@@ -91,7 +95,7 @@ enum SupportNudge {
 
     static func lines(for facts: CleanFacts) -> [Line] {
         var lines = [
-            Line(id: "free", prefix: String(localized: "Purge is free. "), linkText: String(localized: "Buy me a coffee")),
+            Line(id: "free", prefix: String(localized: "Purgier is free. "), linkText: String(localized: "Buy me a coffee")),
             Line(id: "noAds", prefix: String(localized: "No ads, no subscription. "), linkText: String(localized: "Buy me a coffee")),
         ]
         if facts.itemCount >= 2 {
@@ -105,7 +109,7 @@ enum SupportNudge {
         if facts.lifetimeBytes > facts.bytes {
             lines.append(Line(
                 id: "lifetime",
-                prefix: String(localized: "\(formatBytesRoundedDown(facts.lifetimeBytes)) cleaned up with Purge so far. "),
+                prefix: String(localized: "\(formatBytesRoundedDown(facts.lifetimeBytes)) cleaned up with Purgier so far. "),
                 linkText: String(localized: "Buy me a coffee")
             ))
         }

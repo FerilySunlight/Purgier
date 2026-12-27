@@ -16,13 +16,13 @@ struct OnboardingWelcomeStep: View {
           .font(AppStyle.Typography.sectionTitle.weight(.medium))
           .foregroundStyle(AppColors.textPrimary.opacity(0.8))
 
-        Text("Purge")
+        Text("Purgier")
           .font(AppStyle.Typography.display.weight(.semibold))
           .foregroundStyle(AppColors.textPrimary)
       }
       .multilineTextAlignment(.center)
       .accessibilityElement(children: .combine)
-      .accessibilityLabel("Welcome to Purge")
+      .accessibilityLabel("Welcome to Purgier")
     }
     .frame(maxWidth: OnboardingLayout.contentMaxWidth, maxHeight: .infinity)
   }

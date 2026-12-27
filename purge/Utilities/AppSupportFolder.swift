@@ -8,6 +8,6 @@ nonisolated enum AppSupportFolder {
     static func url() -> URL {
         if TestHost.isActive() { return TestHost.supportDirectory() }
         return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("io.getpurge.app", isDirectory: true)
+            .appendingPathComponent("io.github.grazysmash.purgier", isDirectory: true)
     }
 }

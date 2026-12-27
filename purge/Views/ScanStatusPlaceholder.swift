@@ -75,7 +75,7 @@ struct ScanWaitCopy {
         scanning: Scanning(
             symbol: "hammer",
             title: String(localized: "Looking for developer folders"),
-            detail: String(localized: "Purge is checking tool caches, simulators, and your projects.")
+            detail: String(localized: "Purgier is checking tool caches, simulators, and your projects.")
         ),
         waitingTitle: String(localized: "Waiting to look for developer folders"),
         notScannedTitle: String(localized: "Dev Tools not scanned yet"),
@@ -161,7 +161,7 @@ struct ScanStatusPlaceholder: View {
         case .waiting(let behind):
             guard let behind else { return String(localized: "Starts in a moment.") }
             let name = behind.displayName
-            return String(localized: "Starts after Purge finishes scanning \(name).")
+            return String(localized: "Starts after Purgier finishes scanning \(name).")
         case .notScanned:
             return copy.notScannedDetail
         }

@@ -6,7 +6,7 @@ import Foundation
 /// requirement string — a drift that would surface only as a silent XPC failure.
 enum PurgeHelperConstants {
     /// launchd label, Mach service name, and helper bundle identifier — all one string.
-    static let machServiceName = "io.getpurge.helper"
+    static let machServiceName = "io.github.grazysmash.purgier.helper"
 
     /// The helper's build version, shared so the app and the daemon agree on it.
     /// Bump it whenever the helper's behaviour changes: the app compares this against
@@ -40,7 +40,7 @@ enum PurgeHelperConstants {
 
     /// The authorization right the helper asks for before it moves anything for a
     /// standard account (#314). An administrator approves it in the macOS dialog.
-    static let removalRightName = "io.getpurge.helper.remove-admin-locked-app"
+    static let removalRightName = "io.github.grazysmash.purgier.helper.remove-admin-locked-app"
 
     /// What `removalRightName` requires: an administrator's name and password, typed
     /// for this request alone. `shared` false keeps a password typed elsewhere in the
@@ -63,18 +63,18 @@ enum PurgeHelperConstants {
             "allow-root": false,
             "session-owner": false,
             "tries": 10_000,
-            "comment": "Lets Purge move apps an administrator installed, and their files, to the Trash of a standard account.",
+            "comment": "Lets Purgier move apps an administrator installed, and their files, to the Trash of a standard account.",
             // A request can hold several apps, their leftovers in system folders, or
             // a finished macOS update's files, so the prompt names no single app.
             "default-prompt": [
-                "": "Purge wants to move apps or files an administrator installed to the Trash.",
-                "ru": "Purge хочет переместить в Корзину приложения или файлы, установленные администратором.",
-                "zh-Hans": "Purge 想要将管理员安装的应用或文件移到废纸篓。",
-                "zh_CN": "Purge 想要将管理员安装的应用或文件移到废纸篓。",
-                "tr": "Purge, bir yönetici tarafından yüklenen uygulamaları veya dosyaları Çöp Sepeti'ne taşımak istiyor.",
-                "ar": "يريد Purge نقل تطبيقات أو ملفات ثبّتها المسؤول إلى سلة المهملات.",
-                "pt-BR": "O Purge quer mover para o Lixo apps ou arquivos que um administrador instalou.",
-                "pt_BR": "O Purge quer mover para o Lixo apps ou arquivos que um administrador instalou."
+                "": "Purgier wants to move apps or files an administrator installed to the Trash.",
+                "ru": "Purgier хочет переместить в Корзину приложения или файлы, установленные администратором.",
+                "zh-Hans": "Purgier 想要将管理员安装的应用或文件移到废纸篓。",
+                "zh_CN": "Purgier 想要将管理员安装的应用或文件移到废纸篓。",
+                "tr": "Purgier, bir yönetici tarafından yüklenen uygulamaları veya dosyaları Çöp Sepeti'ne taşımak istiyor.",
+                "ar": "يريد Purgier نقل تطبيقات أو ملفات ثبّتها المسؤول إلى سلة المهملات.",
+                "pt-BR": "O Purgier quer mover para o Lixo apps ou arquivos que um administrador instalou.",
+                "pt_BR": "O Purgier quer mover para o Lixo apps ou arquivos que um administrador instalou."
             ]
         ]
     }
@@ -85,7 +85,11 @@ enum PurgeHelperConstants {
 
     /// The daemon property list bundled at `Contents/Library/LaunchDaemons/`, named
     /// to `SMAppService.daemon(plistName:)`.
-    static let daemonPlistName = "io.getpurge.helper.plist"
+    static let daemonPlistName = "io.github.grazysmash.purgier.helper.plist"
+
+    /// Off in this fork: it is signed without a developer team, so the helper and
+    /// the app refuse each other. Put a team of your own below to use it.
+    static let isAvailable = false
 
     /// The team the app and helper are both signed by. Baked into the requirements
     /// below so a differently-signed binary can neither impersonate the app to the
@@ -95,7 +99,7 @@ enum PurgeHelperConstants {
     /// What the helper demands of whoever connects: the genuine, Apple-notarized,
     /// same-team Purge app. Applied with `NSXPCConnection.setCodeSigningRequirement`.
     static let clientRequirement =
-        "identifier \"io.getpurge.app\" and anchor apple generic and " +
+        "identifier \"io.github.grazysmash.purgier\" and anchor apple generic and " +
         "certificate leaf[subject.OU] = \"\(teamIdentifier)\""
 
     /// What the app demands of the helper it dials, so a planted binary answering on

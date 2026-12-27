@@ -374,7 +374,7 @@ struct SettingsGuideView: View {
                         .resizable()
                         .frame(width: 18, height: 18)
                         .accessibilityHidden(true)
-                    Text(verbatim: "Purge")
+                    Text(verbatim: "Purgier")
                         .font(AppStyle.Typography.rowTitle)
                         .foregroundStyle(AppColors.textPrimary)
                     Spacer(minLength: AppStyle.Spacing.xSmall)
@@ -466,7 +466,7 @@ struct SettingsGuideView: View {
     /// take it off with the minus button. The row above can be dragged onto the
     /// list, which adds the app as dropping it from Finder does.
     private var dragHint: some View {
-        Text("Not in the list? Drag the Purge row above into it.")
+        Text("Not in the list? Drag the Purgier row above into it.")
             .font(AppStyle.Typography.metadata)
             .foregroundStyle(AppColors.textTertiary)
             .fixedSize(horizontal: false, vertical: true)
@@ -475,7 +475,7 @@ struct SettingsGuideView: View {
     private var footer: some View {
         HStack(spacing: AppStyle.Spacing.xSmall) {
             if model.isDone {
-                Text("Back to Purge…")
+                Text("Back to Purgier…")
                     .font(AppStyle.Typography.metadata)
                     .foregroundStyle(AppColors.textTertiary)
             } else {
@@ -498,9 +498,9 @@ struct SettingsGuideView: View {
     private var title: String {
         switch guide {
         case .fullDiskAccess: return String(localized: "Allow Full Disk Access")
-        case .allowInBackground: return String(localized: "Allow Purge in the background")
-        case .installProfile: return String(localized: "Install the Purge profile")
-        case .removeProfile: return String(localized: "Remove the Purge profile")
+        case .allowInBackground: return String(localized: "Allow Purgier in the background")
+        case .installProfile: return String(localized: "Install the Purgier profile")
+        case .removeProfile: return String(localized: "Remove the Purgier profile")
         }
     }
 
@@ -508,8 +508,8 @@ struct SettingsGuideView: View {
         switch guide {
         case .fullDiskAccess:
             return [
-                String(localized: "Switch Purge on."),
-                String(localized: "If macOS offers to reopen Purge, go ahead."),
+                String(localized: "Switch Purgier on."),
+                String(localized: "If macOS offers to reopen Purgier, go ahead."),
             ]
         case .allowInBackground:
             // macOS 27 renamed the section; 13 through 26 call it Allow in the Background.
@@ -518,7 +518,7 @@ struct SettingsGuideView: View {
                 renamed
                     ? String(localized: "Scroll down to Background App Activity.")
                     : String(localized: "Scroll down to Allow in the Background."),
-                String(localized: "Switch Purge on."),
+                String(localized: "Switch Purgier on."),
             ]
         case .installProfile:
             return [
@@ -544,7 +544,7 @@ struct SettingsGuideView: View {
     private var doneText: String {
         switch guide {
         case .fullDiskAccess: return String(localized: "Full Disk Access is on")
-        case .allowInBackground: return String(localized: "Purge is allowed in the background")
+        case .allowInBackground: return String(localized: "Purgier is allowed in the background")
         case .installProfile: return String(localized: "Profile installed")
         case .removeProfile: return String(localized: "Profile removed")
         }
@@ -580,7 +580,7 @@ private struct DragsPurgeApp: ViewModifier {
             content
                 .contentShape(Rectangle())
                 .onDrag { NSItemProvider(object: Bundle.main.bundleURL as NSURL) }
-                .help(String(localized: "Drag Purge into the Full Disk Access list"))
+                .help(String(localized: "Drag Purgier into the Full Disk Access list"))
         } else {
             content
         }

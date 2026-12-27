@@ -266,16 +266,18 @@ struct NeedsAdministratorPanel: View {
             statusLine
 
             VStack(spacing: AppStyle.Spacing.small) {
-                Button(action: onPrimaryAction) {
-                    if isWorking {
-                        ProgressView()
-                            .controlSize(.small)
-                    } else {
-                        Text(primaryTitle)
+                if PurgeHelperConstants.isAvailable {
+                    Button(action: onPrimaryAction) {
+                        if isWorking {
+                            ProgressView()
+                                .controlSize(.small)
+                        } else {
+                            Text(primaryTitle)
+                        }
                     }
+                    .buttonStyle(.purge(.primary, size: .large, width: .fill))
+                    .disabled(isWorking)
                 }
-                .buttonStyle(.purge(.primary, size: .large, width: .fill))
-                .disabled(isWorking)
 
                 // Not for macOS's own files: Finder would only ask for a password,
                 // and the issue rules out any route but the helper.
@@ -306,13 +308,13 @@ struct NeedsAdministratorPanel: View {
     @ViewBuilder
     private var statusLine: some View {
         if isHelperEnabled && isHelperUnresponsive && apps.isEmpty {
-            Text("Purge's secure removal helper isn't responding. Try again later.")
+            Text("Purgier's secure removal helper isn't responding. Try again later.")
                 .font(AppStyle.Typography.body)
                 .foregroundStyle(AppColors.textSecondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         } else if isHelperEnabled && isHelperUnresponsive {
-            Text("Purge's secure removal helper isn't responding. Move the app to the Trash in Finder instead.")
+            Text("Purgier's secure removal helper isn't responding. Move the app to the Trash in Finder instead.")
                 .font(AppStyle.Typography.body)
                 .foregroundStyle(AppColors.textSecondary)
                 .multilineTextAlignment(.center)
@@ -322,7 +324,7 @@ struct NeedsAdministratorPanel: View {
                 .font(AppStyle.Typography.rowTitle)
                 .foregroundStyle(AppColors.statusSafeText)
         } else if needsApproval {
-            Text("In System Settings ▸ Login Items, switch Purge on under \"Background App Activity,\" then come back.")
+            Text("In System Settings ▸ Login Items, switch Purgier on under \"Background App Activity,\" then come back.")
                 .font(AppStyle.Typography.body)
                 .foregroundStyle(AppColors.textSecondary)
                 .multilineTextAlignment(.center)

@@ -243,7 +243,7 @@ struct TrashedCopyTests {
 
         let kept = try #require(result.remaining.first)
         let folder = kept.url.deletingLastPathComponent().lastPathComponent
-        #expect(folder.hasPrefix("Purge ") && kept.url.lastPathComponent == "cache")
+        #expect(folder.hasPrefix("Purgier ") && kept.url.lastPathComponent == "cache")
         #expect(result.reasons == [kept.url: .stranded(folder: folder)])
         #expect(TrashedCopy.Identity(at: kept.url) == copy.identity)
         #expect(!TrashedCopyRemover.KeptReason.stranded(folder: folder).canRetry)
@@ -573,7 +573,7 @@ struct TrashedCopyAccountingTests {
     }
 
     @Test func aStrandedCopyNamesItsFolderAheadOfOtherReasons() {
-        let stranded = TrashedCopyRemover.KeptReason.stranded(folder: "Purge 1")
+        let stranded = TrashedCopyRemover.KeptReason.stranded(folder: "Purgier 1")
         #expect(KeptInTrash.merged([.failed, .locked, stranded]) == stranded)
         #expect(KeptInTrash.merged([.failed, .locked]) == .locked)
         #expect(KeptInTrash.merged([.failed]) == .failed)

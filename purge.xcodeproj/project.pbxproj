@@ -9,13 +9,13 @@
 /* Begin PBXBuildFile section */
 		122233445566778899AABBCC /* PurgeWatchMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C6D7E8F901A2B3C4D5E6F70 /* PurgeWatchMain.swift */; };
 		2333445566778899AABBCCDD /* ApplicationsFolderWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = C01D2E3F405162738495A6B7 /* ApplicationsFolderWatcher.swift */; };
-		293A4B5C6D7E8F901A2B3C4D /* io.getpurge.watch in Embed Watch Agent */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5C /* io.getpurge.watch */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		293A4B5C6D7E8F901A2B3C4D /* io.github.grazysmash.purgier.watch in Embed Watch Agent */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5C /* io.github.grazysmash.purgier.watch */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		2D0A09B2DECC5CEE05BE564A /* HelperListenerDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86D564549D65B3EC84798D9F /* HelperListenerDelegate.swift */; };
 		34445566778899AABBCCDDEE /* RemovedAppWatchPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = D01E2F30415263748596A7B8 /* RemovedAppWatchPolicy.swift */; };
-		3A4B5C6D7E8F901A2B3C4D5E /* io.getpurge.watch.plist in Copy Watch LaunchAgent plist */ = {isa = PBXBuildFile; fileRef = 7E8F901A2B3C4D5E6F708192 /* io.getpurge.watch.plist */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		3A4B5C6D7E8F901A2B3C4D5E /* io.github.grazysmash.purgier.watch.plist in Copy Watch LaunchAgent plist */ = {isa = PBXBuildFile; fileRef = 7E8F901A2B3C4D5E6F708192 /* io.github.grazysmash.purgier.watch.plist */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		455566778899AABBCCDDEEFF /* RemovedAppHandoff.swift in Sources */ = {isa = PBXBuildFile; fileRef = E01F2031425364758697A8B9 /* RemovedAppHandoff.swift */; };
 		50A1F20DF87D12D3DF8F7DF5 /* HelperService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEA85A6094291A6BEC3B68F5 /* HelperService.swift */; };
-		5368CFB286758549978735D8 /* io.getpurge.helper.plist in Copy LaunchDaemon plist */ = {isa = PBXBuildFile; fileRef = D4EC98BBF7E30D5C32FFB67D /* io.getpurge.helper.plist */; };
+		5368CFB286758549978735D8 /* io.github.grazysmash.purgier.helper.plist in Copy LaunchDaemon plist */ = {isa = PBXBuildFile; fileRef = D4EC98BBF7E30D5C32FFB67D /* io.github.grazysmash.purgier.helper.plist */; };
 		5666778899AABBCCDDEEFF00 /* InstalledApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0102132435465768798A9BA /* InstalledApp.swift */; };
 		5AB9306A2FAF6F5400EB0EBD /* purge.icon in Resources */ = {isa = PBXBuildFile; fileRef = 5AB930692FAF6F5400EB0EBD /* purge.icon */; };
 		5AD314EE2FFB1DB500AEB32F /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 5AD314ED2FFB1DB500AEB32F /* Sparkle */; };
@@ -27,12 +27,12 @@
 		AA10C0DE0001000000000005 /* PurgeAssetWorkerMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA10C0DE0001000000000002 /* PurgeAssetWorkerMain.swift */; };
 		AA10C0DE0001000000000006 /* UnifiedAssetCalls.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA10C0DE0001000000000003 /* UnifiedAssetCalls.swift */; };
 		AA10C0DE0001000000000020 /* AppleIntelligenceModelRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA10C0DE0001000000000021 /* AppleIntelligenceModelRoute.swift */; };
-		AA10C0DE0001000000000007 /* io.getpurge.assetworker in Embed Asset Worker */ = {isa = PBXBuildFile; fileRef = AA10C0DE0001000000000001 /* io.getpurge.assetworker */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		AA10C0DE0001000000000007 /* io.github.grazysmash.purgier.assetworker in Embed Asset Worker */ = {isa = PBXBuildFile; fileRef = AA10C0DE0001000000000001 /* io.github.grazysmash.purgier.assetworker */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		AB099A00000000000000B001 /* AppFolders.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB099A00000000000000F001 /* AppFolders.swift */; };
 		AB127A00000000000000B001 /* MacOSInstallLeftovers.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB127A00000000000000F001 /* MacOSInstallLeftovers.swift */; };
 		AB143A00000000000000B001 /* AppBundleReach.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB143A00000000000000F001 /* AppBundleReach.swift */; };
 		AB143A00000000000000B002 /* AppBundleReach.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB143A00000000000000F001 /* AppBundleReach.swift */; };
-		D4437D8BF273B9C7C9FC5A96 /* io.getpurge.helper in Embed Privileged Helper */ = {isa = PBXBuildFile; fileRef = 23866D74E1EC150691D3E969 /* io.getpurge.helper */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		D4437D8BF273B9C7C9FC5A96 /* io.github.grazysmash.purgier.helper in Embed Privileged Helper */ = {isa = PBXBuildFile; fileRef = 23866D74E1EC150691D3E969 /* io.github.grazysmash.purgier.helper */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		ED195DD5938B9599AB353C08 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 49C4D8E8868801EE41EAE019 /* Cocoa.framework */; };
 /* End PBXBuildFile section */
 
@@ -74,7 +74,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 6;
 			files = (
-				293A4B5C6D7E8F901A2B3C4D /* io.getpurge.watch in Embed Watch Agent */,
+				293A4B5C6D7E8F901A2B3C4D /* io.github.grazysmash.purgier.watch in Embed Watch Agent */,
 			);
 			name = "Embed Watch Agent";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -85,7 +85,7 @@
 			dstPath = Contents/Library/LaunchAgents;
 			dstSubfolderSpec = 1;
 			files = (
-				3A4B5C6D7E8F901A2B3C4D5E /* io.getpurge.watch.plist in Copy Watch LaunchAgent plist */,
+				3A4B5C6D7E8F901A2B3C4D5E /* io.github.grazysmash.purgier.watch.plist in Copy Watch LaunchAgent plist */,
 			);
 			name = "Copy Watch LaunchAgent plist";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -96,7 +96,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 6;
 			files = (
-				D4437D8BF273B9C7C9FC5A96 /* io.getpurge.helper in Embed Privileged Helper */,
+				D4437D8BF273B9C7C9FC5A96 /* io.github.grazysmash.purgier.helper in Embed Privileged Helper */,
 			);
 			name = "Embed Privileged Helper";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -107,7 +107,7 @@
 			dstPath = Contents/Library/LaunchDaemons;
 			dstSubfolderSpec = 1;
 			files = (
-				5368CFB286758549978735D8 /* io.getpurge.helper.plist in Copy LaunchDaemon plist */,
+				5368CFB286758549978735D8 /* io.github.grazysmash.purgier.helper.plist in Copy LaunchDaemon plist */,
 			);
 			name = "Copy LaunchDaemon plist";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -118,7 +118,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 6;
 			files = (
-				AA10C0DE0001000000000007 /* io.getpurge.assetworker in Embed Asset Worker */,
+				AA10C0DE0001000000000007 /* io.github.grazysmash.purgier.assetworker in Embed Asset Worker */,
 			);
 			name = "Embed Asset Worker";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -127,19 +127,19 @@
 
 /* Begin PBXFileReference section */
 		012132435465768798A9BACB /* ByteFormatter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ByteFormatter.swift; path = purge/Utilities/ByteFormatter.swift; sourceTree = SOURCE_ROOT; };
-		23866D74E1EC150691D3E969 /* io.getpurge.helper */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = file; path = io.getpurge.helper; sourceTree = BUILT_PRODUCTS_DIR; };
+		23866D74E1EC150691D3E969 /* io.github.grazysmash.purgier.helper */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = file; path = "io.github.grazysmash.purgier.helper"; sourceTree = BUILT_PRODUCTS_DIR; };
 		49C4D8E8868801EE41EAE019 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
 		5AB930692FAF6F5400EB0EBD /* purge.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = purge.icon; sourceTree = "<group>"; };
-		5AF380452FAA15E4001693A0 /* Purge.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Purge.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5AF380452FAA15E4001693A0 /* Purgier.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Purgier.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		5AF381002FAA15E4001693A0 /* PurgeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PurgeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5C6D7E8F901A2B3C4D5E6F70 /* PurgeWatchMain.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PurgeWatchMain.swift; sourceTree = "<group>"; };
 		6D7E8F901A2B3C4D5E6F7081 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		7E8F901A2B3C4D5E6F708192 /* io.getpurge.watch.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = io.getpurge.watch.plist; sourceTree = "<group>"; };
+		7E8F901A2B3C4D5E6F708192 /* io.github.grazysmash.purgier.watch.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "io.github.grazysmash.purgier.watch.plist"; sourceTree = "<group>"; };
 		818D84C8D5D21B95ABA44BDA /* main.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		86D564549D65B3EC84798D9F /* HelperListenerDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HelperListenerDelegate.swift; sourceTree = "<group>"; };
 		8A21D7856EC3D4A4B450ABCB /* HelperSupport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HelperSupport.swift; path = purge/PrivilegedHelper/HelperSupport.swift; sourceTree = "<group>"; };
-		A1B2C3D4E5F60718293A4B5C /* io.getpurge.watch */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = file; path = io.getpurge.watch; sourceTree = BUILT_PRODUCTS_DIR; };
-		AA10C0DE0001000000000001 /* io.getpurge.assetworker */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = file; path = io.getpurge.assetworker; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F60718293A4B5C /* io.github.grazysmash.purgier.watch */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = file; path = "io.github.grazysmash.purgier.watch"; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA10C0DE0001000000000001 /* io.github.grazysmash.purgier.assetworker */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = file; path = "io.github.grazysmash.purgier.assetworker"; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA10C0DE0001000000000002 /* PurgeAssetWorkerMain.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PurgeAssetWorkerMain.swift; sourceTree = "<group>"; };
 		AA10C0DE0001000000000003 /* UnifiedAssetCalls.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UnifiedAssetCalls.swift; sourceTree = "<group>"; };
 		AA10C0DE0001000000000004 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -151,7 +151,7 @@
 		C01D2E3F405162738495A6B7 /* ApplicationsFolderWatcher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ApplicationsFolderWatcher.swift; path = purge/Services/ApplicationsFolderWatcher.swift; sourceTree = SOURCE_ROOT; };
 		CF5E4BD24C3225025049005F /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		D01E2F30415263748596A7B8 /* RemovedAppWatchPolicy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RemovedAppWatchPolicy.swift; path = purge/Services/RemovedAppWatchPolicy.swift; sourceTree = SOURCE_ROOT; };
-		D4EC98BBF7E30D5C32FFB67D /* io.getpurge.helper.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = io.getpurge.helper.plist; sourceTree = "<group>"; };
+		D4EC98BBF7E30D5C32FFB67D /* io.github.grazysmash.purgier.helper.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "io.github.grazysmash.purgier.helper.plist"; sourceTree = "<group>"; };
 		D7C4796D7FF373363BCFFB9D /* PurgeHelperProtocol.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PurgeHelperProtocol.swift; path = purge/PrivilegedHelper/PurgeHelperProtocol.swift; sourceTree = "<group>"; };
 		E01F2031425364758697A8B9 /* RemovedAppHandoff.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RemovedAppHandoff.swift; path = purge/Services/RemovedAppHandoff.swift; sourceTree = SOURCE_ROOT; };
 		F0102132435465768798A9BA /* InstalledApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = InstalledApp.swift; path = purge/Models/InstalledApp.swift; sourceTree = SOURCE_ROOT; };
@@ -241,7 +241,7 @@
 				818D84C8D5D21B95ABA44BDA /* main.swift */,
 				86D564549D65B3EC84798D9F /* HelperListenerDelegate.swift */,
 				BEA85A6094291A6BEC3B68F5 /* HelperService.swift */,
-				D4EC98BBF7E30D5C32FFB67D /* io.getpurge.helper.plist */,
+				D4EC98BBF7E30D5C32FFB67D /* io.github.grazysmash.purgier.helper.plist */,
 				CF5E4BD24C3225025049005F /* Info.plist */,
 			);
 			path = PurgeHelper;
@@ -265,11 +265,11 @@
 		5AF380462FAA15E4001693A0 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				5AF380452FAA15E4001693A0 /* Purge.app */,
+				5AF380452FAA15E4001693A0 /* Purgier.app */,
 				5AF381002FAA15E4001693A0 /* PurgeTests.xctest */,
-				23866D74E1EC150691D3E969 /* io.getpurge.helper */,
-				A1B2C3D4E5F60718293A4B5C /* io.getpurge.watch */,
-				AA10C0DE0001000000000001 /* io.getpurge.assetworker */,
+				23866D74E1EC150691D3E969 /* io.github.grazysmash.purgier.helper */,
+				A1B2C3D4E5F60718293A4B5C /* io.github.grazysmash.purgier.watch */,
+				AA10C0DE0001000000000001 /* io.github.grazysmash.purgier.assetworker */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -279,7 +279,7 @@
 			children = (
 				5C6D7E8F901A2B3C4D5E6F70 /* PurgeWatchMain.swift */,
 				6D7E8F901A2B3C4D5E6F7081 /* Info.plist */,
-				7E8F901A2B3C4D5E6F708192 /* io.getpurge.watch.plist */,
+				7E8F901A2B3C4D5E6F708192 /* io.github.grazysmash.purgier.watch.plist */,
 				C01D2E3F405162738495A6B7 /* ApplicationsFolderWatcher.swift */,
 				D01E2F30415263748596A7B8 /* RemovedAppWatchPolicy.swift */,
 				AB143A00000000000000F001 /* AppBundleReach.swift */,
@@ -350,7 +350,7 @@
 				5AD314ED2FFB1DB500AEB32F /* Sparkle */,
 			);
 			productName = Purge;
-			productReference = 5AF380452FAA15E4001693A0 /* Purge.app */;
+			productReference = 5AF380452FAA15E4001693A0 /* Purgier.app */;
 			productType = "com.apple.product-type.application";
 		};
 		5AF381022FAA15E4001693A0 /* PurgeTests */ = {
@@ -385,8 +385,8 @@
 			dependencies = (
 			);
 			name = PurgeHelper;
-			productName = io.getpurge.helper;
-			productReference = 23866D74E1EC150691D3E969 /* io.getpurge.helper */;
+			productName = "io.github.grazysmash.purgier.helper";
+			productReference = 23866D74E1EC150691D3E969 /* io.github.grazysmash.purgier.helper */;
 			productType = "com.apple.product-type.tool";
 		};
 		AA10C0DE000100000000000B /* PurgeAssetWorker */ = {
@@ -401,8 +401,8 @@
 			dependencies = (
 			);
 			name = PurgeAssetWorker;
-			productName = io.getpurge.assetworker;
-			productReference = AA10C0DE0001000000000001 /* io.getpurge.assetworker */;
+			productName = "io.github.grazysmash.purgier.assetworker";
+			productReference = AA10C0DE0001000000000001 /* io.github.grazysmash.purgier.assetworker */;
 			productType = "com.apple.product-type.tool";
 		};
 		B2C3D4E5F60718293A4B5C6D /* PurgeWatch */ = {
@@ -417,8 +417,8 @@
 			dependencies = (
 			);
 			name = PurgeWatch;
-			productName = io.getpurge.watch;
-			productReference = A1B2C3D4E5F60718293A4B5C /* io.getpurge.watch */;
+			productName = "io.github.grazysmash.purgier.watch";
+			productReference = A1B2C3D4E5F60718293A4B5C /* io.github.grazysmash.purgier.watch */;
 			productType = "com.apple.product-type.tool";
 		};
 /* End PBXNativeTarget section */
@@ -621,7 +621,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = BX83ZBV95B;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -685,7 +685,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = BX83ZBV95B;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -713,12 +713,12 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				AUTOMATION_APPLE_EVENTS = NO;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Developer ID Application";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 53;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = BX83ZBV95B;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = "";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -731,16 +731,17 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = purge/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Purge;
-				INFOPLIST_KEY_CFBundleName = Purge;
+				INFOPLIST_KEY_CFBundleDisplayName = "Purgier";
+				INFOPLIST_KEY_CFBundleName = "Purgier";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.22.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.getpurge.app;
-				PRODUCT_NAME = Purge;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.grazysmash.purgier";
+				PRODUCT_MODULE_NAME = Purge;
+				PRODUCT_NAME = "Purgier";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
@@ -748,7 +749,7 @@
 				RUNTIME_EXCEPTION_ALLOW_UNSIGNED_EXECUTABLE_MEMORY = NO;
 				RUNTIME_EXCEPTION_DEBUGGING_TOOL = NO;
 				RUNTIME_EXCEPTION_DISABLE_EXECUTABLE_PAGE_PROTECTION = NO;
-				RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION = NO;
+				RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -765,12 +766,12 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				AUTOMATION_APPLE_EVENTS = NO;
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Developer ID Application";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 53;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = BX83ZBV95B;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = "";
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -783,16 +784,17 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = purge/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Purge;
-				INFOPLIST_KEY_CFBundleName = Purge;
+				INFOPLIST_KEY_CFBundleDisplayName = "Purgier";
+				INFOPLIST_KEY_CFBundleName = "Purgier";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.22.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.getpurge.app;
-				PRODUCT_NAME = Purge;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.grazysmash.purgier";
+				PRODUCT_MODULE_NAME = Purge;
+				PRODUCT_NAME = "Purgier";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
@@ -800,7 +802,7 @@
 				RUNTIME_EXCEPTION_ALLOW_UNSIGNED_EXECUTABLE_MEMORY = NO;
 				RUNTIME_EXCEPTION_DEBUGGING_TOOL = NO;
 				RUNTIME_EXCEPTION_DISABLE_EXECUTABLE_PAGE_PROTECTION = NO;
-				RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION = NO;
+				RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -816,7 +818,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = BX83ZBV95B;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_TESTING_SEARCH_PATHS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -826,13 +828,13 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.getpurge.app.PurgeTests;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.grazysmash.purgier.PurgeTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Purge.app/Contents/MacOS/Purge";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Purgier.app/Contents/MacOS/Purgier";
 			};
 			name = Debug;
 		};
@@ -842,7 +844,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = BX83ZBV95B;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_TESTING_SEARCH_PATHS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -852,31 +854,31 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.getpurge.app.PurgeTests;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.grazysmash.purgier.PurgeTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Purge.app/Contents/MacOS/Purge";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Purgier.app/Contents/MacOS/Purgier";
 			};
 			name = Release;
 		};
 		901A2B3C4D5E6F708192A3B4 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Developer ID Application";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Manual;
 				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = BX83ZBV95B;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = PurgeWatch/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited)";
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.getpurge.watch;
-				PRODUCT_NAME = io.getpurge.watch;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.grazysmash.purgier.watch";
+				PRODUCT_NAME = "io.github.grazysmash.purgier.watch";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -887,18 +889,18 @@
 		A01B2C3D4E5F60718293A4B5 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Developer ID Application";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Manual;
 				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = BX83ZBV95B;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = PurgeWatch/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited)";
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.getpurge.watch;
-				PRODUCT_NAME = io.getpurge.watch;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.grazysmash.purgier.watch";
+				PRODUCT_NAME = "io.github.grazysmash.purgier.watch";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -909,18 +911,18 @@
 		AA10C0DE000100000000000F /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Developer ID Application";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Manual;
 				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = BX83ZBV95B;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = PurgeAssetWorker/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited)";
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.getpurge.assetworker;
-				PRODUCT_NAME = io.getpurge.assetworker;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.grazysmash.purgier.assetworker";
+				PRODUCT_NAME = "io.github.grazysmash.purgier.assetworker";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -931,18 +933,18 @@
 		AA10C0DE0001000000000010 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Developer ID Application";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Manual;
 				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = BX83ZBV95B;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = PurgeAssetWorker/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited)";
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.getpurge.assetworker;
-				PRODUCT_NAME = io.getpurge.assetworker;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.grazysmash.purgier.assetworker";
+				PRODUCT_NAME = "io.github.grazysmash.purgier.assetworker";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -953,18 +955,18 @@
 		AB0583FE69D60244D63BD842 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Developer ID Application";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Manual;
 				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = BX83ZBV95B;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = PurgeHelper/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited)";
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.getpurge.helper;
-				PRODUCT_NAME = io.getpurge.helper;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.grazysmash.purgier.helper";
+				PRODUCT_NAME = "io.github.grazysmash.purgier.helper";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -975,18 +977,18 @@
 		DB22D42D36AB51574D283C9A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Developer ID Application";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Manual;
 				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
 				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=macosx*]" = BX83ZBV95B;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = PurgeHelper/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited)";
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				PRODUCT_BUNDLE_IDENTIFIER = io.getpurge.helper;
-				PRODUCT_NAME = io.getpurge.helper;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.grazysmash.purgier.helper";
+				PRODUCT_NAME = "io.github.grazysmash.purgier.helper";
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;

@@ -338,7 +338,7 @@ nonisolated enum AppleIntelligenceDownloadBlock {
     /// English: an installed profile keeps the name it was installed with, and
     /// every earlier release used this one, so a translated name could send the
     /// user looking for a profile System Settings doesn't list.
-    static let profileDisplayName = "Purge: Apple Intelligence models removed"
+    static let profileDisplayName = "Purgier: Apple Intelligence models removed"
 
     /// The types a new profile has to block: the ones already in force plus the
     /// ones being removed now. The profile keeps one identifier and UUID, so
@@ -367,8 +367,8 @@ nonisolated enum AppleIntelligenceDownloadBlock {
             "PayloadUUID": stableUUID(profileIdentifier),
             "PayloadDisplayName": profileDisplayName,
             "PayloadDescription": String(localized:
-                "Stops macOS downloading the Apple Intelligence models Purge removed. Remove this profile, or choose Download Again in Purge, to let them come back."),
-            "PayloadOrganization": "Purge",
+                "Stops macOS downloading the Apple Intelligence models Purgier removed. Remove this profile, or choose Download Again in Purgier, to let them come back."),
+            "PayloadOrganization": "Purgier",
             "PayloadScope": "System",
             "PayloadRemovalDisallowed": false,
             "PayloadContent": [payload],
@@ -450,7 +450,7 @@ nonisolated enum AppleIntelligenceDownloadBlock {
         FileManager.default.temporaryDirectory.appendingPathComponent("io.getpurge.app.profiles", isDirectory: true)
     }
 
-    static let profileFileName = "Purge Apple Intelligence Models.mobileconfig"
+    static let profileFileName = "Purgier Apple Intelligence Models.mobileconfig"
 
     /// Writes the profile and returns where. The write is atomic: it lands in a
     /// temporary file that then replaces whatever is at the path, so a link
@@ -581,7 +581,7 @@ nonisolated enum AppleIntelligenceWorker {
         case NSXPCConnectionInvalid:
             return String(localized: "macOS's asset service couldn't be reached")
         case NSXPCConnectionReplyInvalid:
-            return String(localized: "macOS's asset service sent an answer Purge couldn't read")
+            return String(localized: "macOS's asset service sent an answer Purgier couldn't read")
         default:
             return nil
         }
@@ -597,7 +597,7 @@ nonisolated enum AppleIntelligenceWorker {
                         system: String = ProcessInfo.processInfo.operatingSystemVersionString) -> String? {
         guard !lines.isEmpty else { return nil }
         // A blank line between requests: each one wraps over several lines.
-        var parts = ["Purge \(purge), macOS \(system)"] + lines
+        var parts = ["Purgier \(purge), macOS \(system)"] + lines
         if !serviceLog.isEmpty {
             parts.append((["assetsubscriptiond log:"] + serviceLog).joined(separator: "\n"))
         }
@@ -635,7 +635,7 @@ nonisolated enum AppleIntelligenceWorker {
     static let ignoredFailures: Set<String> = ["unsubscribe"]
 
     static var executableURL: URL {
-        Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/io.getpurge.assetworker")
+        Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/io.github.grazysmash.purgier.assetworker")
     }
 
     /// Runs one call and writes a failed one to the log.
@@ -679,13 +679,13 @@ nonisolated enum AppleIntelligenceWorker {
     private static func call(_ op: String, _ input: [String: Any], timeout: TimeInterval) async -> Outcome {
         let path = executableURL.path
         guard FileManager.default.isExecutableFile(atPath: path) else {
-            return Outcome(ok: false, result: [:], error: String(localized: "Purge's asset worker is missing from the app"))
+            return Outcome(ok: false, result: [:], error: String(localized: "Purgier's asset worker is missing from the app"))
         }
         guard let payload = try? JSONSerialization.data(withJSONObject: input),
               let json = String(data: payload, encoding: .utf8)
         else { return Outcome(ok: false, result: [:], error: String(localized: "request could not be encoded")) }
         guard let output = await ProcessRunner.runAsync(executablePath: path, arguments: [op, json], timeout: timeout + 10)
-        else { return Outcome(ok: false, result: [:], error: String(localized: "Purge's asset worker could not be started")) }
+        else { return Outcome(ok: false, result: [:], error: String(localized: "Purgier's asset worker could not be started")) }
         if output.timedOut {
             return Outcome(ok: false, result: [:], error: String(localized: "No answer in \(Int(timeout)) seconds"))
         }

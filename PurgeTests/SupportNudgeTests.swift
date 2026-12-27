@@ -77,7 +77,7 @@ struct SupportNudgeTests {
     @Test func itemAndLifetimeLinesCarryTheNumbers() {
         let lines = SupportNudge.lines(for: .init(bytes: 3 * gb, itemCount: 128, lifetimeBytes: 362 * gb))
         #expect(lines.first { $0.id == "items" }?.prefix == "128 items cleaned up, on the house. ")
-        #expect(lines.first { $0.id == "lifetime" }?.prefix.hasPrefix("362 GB cleaned up with Purge so far") == true)
+        #expect(lines.first { $0.id == "lifetime" }?.prefix.hasPrefix("362 GB cleaned up with Purgier so far") == true)
     }
 
     @Test func selectedLineNeverRepeatsBackToBack() {

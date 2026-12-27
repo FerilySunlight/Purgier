@@ -168,7 +168,7 @@ struct OverviewAppleIntelligenceRow: View {
             Button(store.isStopping ? "Stopping..." : "Stop") { store.stop() }
                 .buttonStyle(.purge(.quiet, size: .small))
                 .disabled(store.isStopping)
-                .help("Stop before Purge asks macOS to release the next set")
+                .help("Stop before Purgier asks macOS to release the next set")
         } else if store.isBusy {
             Button {} label: {
                 CleaningButtonLabel(title: "Working...", systemImage: nil, isCleaning: true)
@@ -250,7 +250,7 @@ struct OverviewAppleIntelligenceRow: View {
         case .waitingForProfileInstall:
             return String(localized: "Install the profile in System Settings to continue")
         case .waitingForProfileRemoval:
-            return String(localized: "Remove the Purge profile in System Settings to continue")
+            return String(localized: "Remove the Purgier profile in System Settings to continue")
         case .releasing:
             return store.isStopping
                 ? String(localized: "Stopping after this set...")
@@ -467,9 +467,9 @@ struct OverviewAppleIntelligenceConfirmation: View {
     /// Under the breakdown, which shows Apple's figure.
     private var sizeLine: String {
         guard plan.bytes != nil else {
-            return String(localized: "Apple doesn't say how much space these take. Purge will show what you got back after removing them.")
+            return String(localized: "Apple doesn't say how much space these take. Purgier will show what you got back after removing them.")
         }
-        return String(localized: "Apple's figure. You'll likely get back less, because macOS already counts some of it as free space. Purge shows what you actually got back.")
+        return String(localized: "Apple's figure. You'll likely get back less, because macOS already counts some of it as free space. Purgier shows what you actually got back.")
     }
 
     private var accountsLine: String {

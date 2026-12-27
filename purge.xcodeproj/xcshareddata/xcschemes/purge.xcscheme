@@ -16,7 +16,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "5AF380442FAA15E4001693A0"
-               BuildableName = "Purge.app"
+               BuildableName = "Purgier.app"
                BlueprintName = "purge"
                ReferencedContainer = "container:purge.xcodeproj">
             </BuildableReference>
@@ -74,7 +74,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "5AF380442FAA15E4001693A0"
-            BuildableName = "Purge.app"
+            BuildableName = "Purgier.app"
             BlueprintName = "purge"
             ReferencedContainer = "container:purge.xcodeproj">
          </BuildableReference>
@@ -91,7 +91,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "5AF380442FAA15E4001693A0"
-            BuildableName = "Purge.app"
+            BuildableName = "Purgier.app"
             BlueprintName = "purge"
             ReferencedContainer = "container:purge.xcodeproj">
          </BuildableReference>

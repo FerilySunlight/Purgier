@@ -42,7 +42,7 @@ struct GitWorktreeRegistrationTests {
         process.executableURL = URL(fileURLWithPath: "/usr/bin/git")
         process.arguments = [
             "-C", directory.path,
-            "-c", "user.name=Purge Tests",
+            "-c", "user.name=Purgier Tests",
             "-c", "user.email=tests@purge.invalid",
             "-c", "commit.gpgsign=false",
             "-c", "init.defaultBranch=main"
@@ -146,7 +146,7 @@ struct GitWorktreeRegistrationTests {
     func repositoryOnAnUnpluggedDriveIsKept() throws {
         let fixture = try makeFixture()
         defer { fixture.remove() }
-        let volume = "Purge-Not-Mounted-\(UUID().uuidString)"
+        let volume = "Purgier-Not-Mounted-\(UUID().uuidString)"
         try "gitdir: /Volumes/\(volume)/repo/.git/worktrees/abc\n"
             .write(to: fixture.worktree.appendingPathComponent(".git"), atomically: true, encoding: .utf8)
 

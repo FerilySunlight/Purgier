@@ -3648,7 +3648,7 @@
     "key": "nvm-node-version",
     "display_name": "nvm Node.js Version",
     "tag": "medium",
-    "explanation": "An older Node.js from nvm. No alias, .nvmrc Purge found, global package or npm config uses it. The newest of each major stays. nvm install brings it back.",
+    "explanation": "An older Node.js from nvm. No alias, .nvmrc Purgier found, global package or npm config uses it. The newest of each major stays. nvm install brings it back.",
     "bundle_ids": [],
     "aliases": [],
     "kind": "packages"
@@ -3657,7 +3657,7 @@
     "key": "vite-plus-node-version",
     "display_name": "Vite+ Node.js Version",
     "tag": "medium",
-    "explanation": "An older Node.js from Vite+. No default, pin Purge found, global tool or npm config uses it. The newest of each major stays. vp env install brings it back.",
+    "explanation": "An older Node.js from Vite+. No default, pin Purgier found, global tool or npm config uses it. The newest of each major stays. vp env install brings it back.",
     "bundle_ids": [],
     "aliases": [],
     "kind": "packages"
@@ -3675,7 +3675,7 @@
     "key": "pyenv-python-version",
     "display_name": "pyenv Python Version",
     "tag": "medium",
-    "explanation": "A Python from pyenv, not run for 90 days and not the newest of its minor. No pin, venv or config Purge found uses it. pyenv install brings it back.",
+    "explanation": "A Python from pyenv, not run for 90 days and not the newest of its minor. No pin, venv or config Purgier found uses it. pyenv install brings it back.",
     "bundle_ids": [],
     "aliases": [],
     "kind": "packages"
@@ -3684,7 +3684,7 @@
     "key": "rustup-toolchain",
     "display_name": "rustup Rust Toolchain",
     "tag": "medium",
-    "explanation": "An older Rust toolchain from rustup. Not the default, and no override or rust-toolchain file Purge found names it. rustup toolchain install brings it back.",
+    "explanation": "An older Rust toolchain from rustup. Not the default, and no override or rust-toolchain file Purgier found names it. rustup toolchain install brings it back.",
     "bundle_ids": [],
     "aliases": [],
     "kind": "packages"
@@ -3693,7 +3693,7 @@
     "key": "uv-python-version",
     "display_name": "uv Python Version",
     "tag": "medium",
-    "explanation": "An older uv Python patch. No environment, .python-version or setting Purge found uses it. Tools that call it by path break until uv python install restores it.",
+    "explanation": "An older uv Python patch. No environment, .python-version or setting Purgier found uses it. Tools that call it by path break until uv python install restores it.",
     "bundle_ids": [],
     "aliases": [],
     "kind": "packages"
