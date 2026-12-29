@@ -27,7 +27,7 @@ enum YearRecapCopy {
     static var brand: String { "Purgier" }
     /// Between the recap's name and Purge's, in the line under every screen.
     static var by: String { String(localized: "by") }
-    static var address: String { "github.com/GrazySmash/Purgier" }
+    static var address: String { "github.com/FerilySunlight/Purgier" }
 
     static func bandName(_ band: YearRecap.Band) -> String {
         switch band.kind {

@@ -77,7 +77,7 @@ struct SafetyAllowlistSummaryTests {
     @Test
     func allowlistLinkFollowsTheInstalledVersion() {
         #expect(AboutView.allowlistPolicyURL(version: "1.13.1").absoluteString
-            == "https://github.com/GrazySmash/Purgier/blob/v1.13.1/purge/Services/DeletionSafetyPolicy.swift")
+            == "https://github.com/FerilySunlight/Purgier/blob/v1.13.1/purge/Services/DeletionSafetyPolicy.swift")
         for version in [nil, "", "1.14.0 beta", "1.0b2"] {
             #expect(AboutView.allowlistPolicyURL(version: version).absoluteString.contains("/blob/main/"), "\(version ?? "nil")")
         }

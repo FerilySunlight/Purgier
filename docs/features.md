@@ -189,7 +189,7 @@ Choose **Not now** to skip it. You can turn the access off anytime in System Set
 
 ## Updating
 
-Purgier doesn't update itself. **Check for updates** opens the [releases page](https://github.com/GrazySmash/Purgier/releases). Your settings, cleaning schedule and history live separately from the app and are kept.
+Purgier doesn't update itself. **Check for updates** opens the [releases page](https://github.com/FerilySunlight/Purgier/releases). Your settings, cleaning schedule and history live separately from the app and are kept.
 
 ## Uninstalling
 

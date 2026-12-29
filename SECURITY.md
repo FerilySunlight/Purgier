@@ -9,7 +9,7 @@ runs as root, what it sends off your Mac, and how to report a problem.
 If you find a security issue, a safety gap in the deletion logic, or a path
 that could be deleted when it shouldn't be, please report it.
 
-- Open a [private security advisory](https://github.com/GrazySmash/Purgier/security/advisories/new), or
+- Open a [private security advisory](https://github.com/FerilySunlight/Purgier/security/advisories/new), or
 - Email the maintainer at the address listed on the GitHub profile.
 
 Please do not open a public issue for a security or data-loss vulnerability
@@ -200,7 +200,7 @@ GitHub about your repositories.
 ## Verifying your download
 
 Download Purgier only from this repo's
-[releases page](https://github.com/GrazySmash/Purgier/releases). Each DMG has a
+[releases page](https://github.com/FerilySunlight/Purgier/releases). Each DMG has a
 `.sha256` file. Put both in one folder and run this there:
 
 ```bash

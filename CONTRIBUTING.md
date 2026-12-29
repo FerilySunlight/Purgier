@@ -83,7 +83,7 @@ Dependencies are resolved by Swift Package Manager when you first build. The onl
 ### Step 1: Clone the repo
 
 ```bash
-git clone https://github.com/GrazySmash/Purgier.git
+git clone https://github.com/FerilySunlight/Purgier.git
 cd Purgier
 ```
 

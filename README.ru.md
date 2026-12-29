@@ -46,14 +46,14 @@
 
 Нужна macOS 13 или новее, подходит Mac с Apple silicon или Intel.
 
-1. Скачайте `Purgier-1.0.0.dmg` в [Releases](https://github.com/GrazySmash/Purgier/releases), откройте и перетащите Purgier в «Программы».
+1. Скачайте `Purgier-1.0.0.dmg` в [Releases](https://github.com/FerilySunlight/Purgier/releases), откройте и перетащите Purgier в «Программы».
 2. Откройте Purgier. macOS сообщит, что не может проверить приложение: Purgier не заверен в Apple. Нажмите **Готово**.
 3. Откройте **Системные настройки → Конфиденциальность и безопасность**, прокрутите вниз и нажмите **Всё равно открыть** рядом с Purgier. Это нужно один раз для каждой версии.
 
 Или соберите сами в Xcode 26 или новее:
 
 ```bash
-git clone https://github.com/GrazySmash/Purgier.git
+git clone https://github.com/FerilySunlight/Purgier.git
 cd Purgier
 xcodebuild -project purge.xcodeproj -scheme purge -configuration Release -derivedDataPath build build
 open build/Build/Products/Release
@@ -67,4 +67,4 @@ open build/Build/Products/Release
 
 ## Лицензия
 
-[MIT](LICENSE) © 2026 Jithin Sabu (Purge), GrazySmash (Purgier). Спасибо Jithin Sabu и всем [участникам Purge](https://github.com/jithin-sabu/purge-app/graphs/contributors). Purgier использует [Sparkle](https://github.com/sparkle-project/Sparkle) (MIT).
+[MIT](LICENSE) © 2026 Jithin Sabu (Purge), Ferily (Purgier). Спасибо Jithin Sabu и всем [участникам Purge](https://github.com/jithin-sabu/purge-app/graphs/contributors). Purgier использует [Sparkle](https://github.com/sparkle-project/Sparkle) (MIT).

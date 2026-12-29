@@ -46,14 +46,14 @@ Every feature is described in [docs/features.md](docs/features.md).
 
 Purgier needs macOS 13 or later, on Apple silicon or Intel.
 
-1. Download `Purgier-1.0.0.dmg` from [Releases](https://github.com/GrazySmash/Purgier/releases), open it and drag Purgier to Applications.
+1. Download `Purgier-1.0.0.dmg` from [Releases](https://github.com/FerilySunlight/Purgier/releases), open it and drag Purgier to Applications.
 2. Open Purgier. macOS says it can't check the app, because Purgier isn't notarized by Apple. Choose **Done**.
 3. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to Purgier. This is needed once for each version.
 
 Or build it yourself with Xcode 26 or later:
 
 ```bash
-git clone https://github.com/GrazySmash/Purgier.git
+git clone https://github.com/FerilySunlight/Purgier.git
 cd Purgier
 xcodebuild -project purge.xcodeproj -scheme purge -configuration Release -derivedDataPath build build
 open build/Build/Products/Release
@@ -67,4 +67,4 @@ The project, its folders and the code still use the name `purge`, which makes it
 
 ## License
 
-[MIT](LICENSE) © 2026 Jithin Sabu (Purge) and GrazySmash (Purgier). Thanks to Jithin Sabu and everyone who [contributed to Purge](https://github.com/jithin-sabu/purge-app/graphs/contributors). Purgier uses [Sparkle](https://github.com/sparkle-project/Sparkle) (MIT).
+[MIT](LICENSE) © 2026 Jithin Sabu (Purge) and Ferily (Purgier). Thanks to Jithin Sabu and everyone who [contributed to Purge](https://github.com/jithin-sabu/purge-app/graphs/contributors). Purgier uses [Sparkle](https://github.com/sparkle-project/Sparkle) (MIT).

@@ -28,4 +28,4 @@ body:
       value: |
         Purgier is intentionally scoped around trash-by-default, allowlist-based
         cleanup, and no destructive shortcuts. Features that fit that model are
-        more likely to land — see [CONTRIBUTING.md](https://github.com/GrazySmash/Purgier/blob/main/CONTRIBUTING.md).
+        more likely to land — see [CONTRIBUTING.md](https://github.com/FerilySunlight/Purgier/blob/main/CONTRIBUTING.md).

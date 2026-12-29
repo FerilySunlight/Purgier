@@ -32,7 +32,7 @@ struct UpdateFeedTests {
         let url = URL(string: UpdateFeed.gitHubFallbackURL)
         #expect(url?.scheme == "https")
         #expect(url?.host == "raw.githubusercontent.com")
-        #expect(url?.path == "/GrazySmash/Purgier/main/appcast.xml")
+        #expect(url?.path == "/FerilySunlight/Purgier/main/appcast.xml")
     }
 
     @Test

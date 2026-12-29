@@ -287,7 +287,7 @@ struct AboutView: View {
     /// The app this one is a fork of.
     static let originalRepoURL = URL(string: "https://github.com/jithin-sabu/purge-app")!
 
-    static let repoBaseURL = URL(string: "https://github.com/GrazySmash/Purgier")!
+    static let repoBaseURL = URL(string: "https://github.com/FerilySunlight/Purgier")!
 
     static var allowlistPolicyURL: URL {
         allowlistPolicyURL(version: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String)

@@ -555,7 +555,7 @@ struct YearRecapTests {
         #expect(url.host == "x.com")
         // The website is in the text, two empty lines below the sentence.
         #expect(items.first { $0.name == "text" }?.value
-            == "Cleared 725 GB of junk off my Mac in 2026 with Purgier.\n\n\nhttps://github.com/GrazySmash/Purgier")
+            == "Cleared 725 GB of junk off my Mac in 2026 with Purgier.\n\n\nhttps://github.com/FerilySunlight/Purgier")
         #expect(items.count == 1)
     }
 

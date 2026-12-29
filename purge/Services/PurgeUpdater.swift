@@ -173,7 +173,7 @@ final class PurgeUpdater: NSObject, ObservableObject, SPUUpdaterDelegate {
 /// "No update found" is a normal result, never a failure: Sparkle reports it as
 /// `SUNoUpdateError` after the appcast has loaded.
 nonisolated enum UpdateFeed {
-    static let gitHubFallbackURL = "https://raw.githubusercontent.com/GrazySmash/Purgier/main/appcast.xml"
+    static let gitHubFallbackURL = "https://raw.githubusercontent.com/FerilySunlight/Purgier/main/appcast.xml"
 
     /// True while the next check should use `gitHubFallbackURL`.
     static let fallbackPendingKey = "updates.useGitHubFeedForNextCheck"
